@@ -1,0 +1,30 @@
+{
+  "articles_per_edition": 3,
+  "max_age_days": 21,
+  "min_words": 180,
+  "skip_words": ["suicide", "rape", "murder", "massacre", "torture", "beheaded"],
+  "sources": [
+    {
+      "name": "Global Voices",
+      "feed": "https://globalvoices.org/feed/",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "terms": "https://globalvoices.org/about/global-voices-attribution-policy/",
+      "skip_phrases": ["republished", "originally published", "first published", "content-sharing", "media partnership", "partnership agreement"]
+    },
+    {
+      "name": "Futurity",
+      "feed": "https://www.futurity.org/feed/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms": "https://www.futurity.org/about/"
+    },
+    {
+      "name": "NASA",
+      "feed": "https://www.nasa.gov/feed/",
+      "license": "domínio público",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    }
+  ]
+}
