@@ -36,4 +36,4 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Ler os feeds de verdade (sem IA e sem gravar nada)
-        run: python -m pipeline --check
+        run: python probe.py
