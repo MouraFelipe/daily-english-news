@@ -5,6 +5,7 @@ formato da API da OpenAI. Por isso não há chave nem custo, e qualquer servidor
 
 Cada nível vira pedidos pequenos, porque um modelo compacto erra menos assim:
 texto com a tradução -> comparação com a notícia -> vocabulário e perguntas -> conferência do gabarito.
+Primeiro saem os textos dos três níveis e só depois o estudo: assim o servidor lê a notícia uma vez só.
 """
 from __future__ import annotations
 
@@ -18,13 +19,12 @@ from collections.abc import Callable
 
 from .checks import (
     LEVELS,
-    MAX_VOCABULARY,
     MIN_VOCABULARY,
     QUESTIONS_PER_LEVEL,
     check_level,
     check_questions,
     check_text,
-    check_vocabulary,
+    choose_vocabulary,
     level_text,
     sentences_of,
     shuffled_questions,
@@ -48,7 +48,7 @@ CATEGORIES = (
 ATTEMPTS = 3  # vezes que cada pedido pode ser feito antes de a notícia ser descartada
 
 DEFAULT_URL = "http://127.0.0.1:8080/v1/chat/completions"
-DEFAULT_MODEL = "Gemma 4"
+DEFAULT_MODEL = "Gemma 4 12B"
 TIMEOUT_SECONDS = 900  # sem placa de vídeo, uma resposta longa leva alguns minutos
 
 
@@ -87,13 +87,13 @@ def _text_schema(paragraphs: tuple[int, int], sentences: tuple[int, int]) -> dic
 
 CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
 TEXT_SCHEMAS = {
-    "A1": _text_schema(paragraphs=(2, 3), sentences=(4, 5)),
+    "A1": _text_schema(paragraphs=(2, 3), sentences=(3, 5)),
     "A2": _text_schema(paragraphs=(3, 3), sentences=(3, 4)),
     "B1": _text_schema(paragraphs=(3, 4), sentences=(3, 4)),
 }
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
 STUDY_SCHEMA = _object(
-    vocabulary=_array(_object(word=_TEXT, pt=_TEXT, example=_TEXT), 6, 6),
+    vocabulary=_array(_object(word=_TEXT, pt=_TEXT, example=_TEXT), 7, 7),
     questions=_array(
         _object(question=_TEXT, right=_TEXT, wrong=_array(_TEXT, 2, 2), explanation_pt=_TEXT),
         QUESTIONS_PER_LEVEL + 1,
@@ -103,7 +103,7 @@ STUDY_SCHEMA = _object(
 
 
 def _wrong_sentences_schema(amount: int) -> dict:
-    return _object(wrong_sentences=_array({"type": "integer", "enum": list(range(1, amount + 1))}, 0, 3))
+    return _object(wrong_sentences=_array({"type": "integer", "enum": list(range(1, amount + 1))}, 0, 5))
 
 
 def _answers_schema(amount: int) -> dict:
@@ -200,22 +200,30 @@ class Editor:
     def _text(self, name: str, story: str, source: str) -> dict:
         def check(raw: dict) -> tuple[dict, list[str]]:
             level, problems = check_text(name, raw, source)
-            return level, problems or self._unfaithful(story, level)
+            return (level, problems) if problems else self._only_faithful(name, story, level)
 
         return self._ask_until_good(f"{name} texto", WRITER, text_prompt(story, name), TEXT_SCHEMAS[name], check)
 
-    def _unfaithful(self, story: str, level: dict) -> list[str]:
-        """Relê a notícia original e aponta as frases que ela não sustenta."""
+    def _only_faithful(self, name: str, story: str, level: dict) -> tuple[dict, list[str]]:
+        """Compara com a notícia original e corta as frases que ela não sustenta. Se sobrar pouco, tem que refazer."""
         sentences = [sentence["en"] for sentence in sentences_of(level)]
         schema = _wrong_sentences_schema(len(sentences))
         numbers = self._ask(WRITER, fidelity_prompt(story, sentences), schema, limit=100)["wrong_sentences"]
-        return [f'the article does not say this: "{sentences[number - 1]}"' for number in sorted(set(numbers))]
+        wrong = [sentences[number - 1] for number in sorted(set(numbers))]
+        if not wrong:
+            return level, []
+        kept = [[sentence for sentence in paragraph if sentence["en"] not in wrong] for paragraph in level["paragraphs"]]
+        shorter, problems = check_text(name, {**level, "paragraphs": kept})
+        if problems:
+            return level, [f'the article does not say this: "{sentence}"' for sentence in wrong]
+        self._log(f"  {name} texto: cortei o que a notícia não diz: {' '.join(wrong)}")
+        return shorter, []
 
     def _study_material(self, name: str, level: dict, seed: str) -> dict:
         text = level_text(level)
 
         def check(raw: dict) -> tuple[dict, list[str]]:
-            vocabulary = check_vocabulary(raw["vocabulary"], text)[:MAX_VOCABULARY]
+            vocabulary = choose_vocabulary(raw["vocabulary"], text)
             questions = self._confirmed(check_questions(shuffled_questions(raw["questions"], seed)), text)
             problems = []
             if len(vocabulary) < MIN_VOCABULARY:
@@ -238,11 +246,10 @@ class Editor:
         story = build_story(article)
         source = f"{article.title} {article.text} {article.published}"
         category = self._category(story)
-        levels = {}
-        for name in LEVELS:
-            level = self._text(name, story, source)
-            levels[name] = {**level, **self._study_material(name, level, f"{article.link} {name}")}
-            problems = check_level(name, levels[name])
+        levels = {name: self._text(name, story, source) for name in LEVELS}
+        for name, level in levels.items():
+            level.update(self._study_material(name, level, f"{article.link} {name}"))
+            problems = check_level(name, level)
             if problems:
                 raise AdaptationError("; ".join(problems))
         return {"category": category, "levels": levels, "adapted_by": self.model}

@@ -572,5 +572,8 @@ new ResizeObserver(() => {
 
 render();
 
-// sem isto o site funciona igual, só não abre sem internet nem pode ser instalado
-navigator.serviceWorker?.register("sw.js").catch((error) => console.info("Leitura sem internet indisponível:", error));
+try {
+  await navigator.serviceWorker?.register("sw.js");
+} catch (error) {
+  console.info("Sem leitura offline neste navegador:", error); // o resto do site funciona igual
+}

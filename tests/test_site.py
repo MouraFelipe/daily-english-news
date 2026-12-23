@@ -291,6 +291,16 @@ def test_newest_edition_opens_without_internet(open_page, site):
     assert page.locator("h1").text_content() == "Second park for A2"
 
 
+def test_site_works_where_the_browser_forbids_storage(open_page, site):
+    forbid = "Object.defineProperty({}, '{}', {{ get() {{ throw new Error('proibido'); }} }})"
+    script = ";".join([forbid.format("window", "localStorage"), forbid.format("navigator", "serviceWorker")])
+    page = open_page(site.url, script=script)
+    page.locator('input[value="A1"]').check()
+    page.locator(".story h2 a", has_text="New park for A1").click()
+    page.locator(".question .option").first.click()
+    page.locator(".explanation", has_text="perto do rio").wait_for()
+
+
 def test_new_edition_replaces_the_saved_copy(open_page, site):
     page = open_page(site.url, offline_copy=True)
     page.wait_for_function("navigator.serviceWorker.controller !== null")

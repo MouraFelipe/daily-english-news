@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deixa a IA atendendo em http://127.0.0.1:8080, sem chave: baixa (se ainda não houver) o programa llama.cpp e um
 # modelo aberto, confere os dois e espera o servidor responder. As versões são fixas para a edição de amanhã não
-# mudar sozinha; para trocar o modelo, troque o endereço, o SHA-256 e o AI_MODEL do edicao.yml.
+# mudar sozinha. Para trocar o modelo, mude o endereço e o SHA-256 aqui e o DEFAULT_MODEL em pipeline/adaptation.py.
 set -euo pipefail
 
 PASTA=ia
@@ -12,7 +12,8 @@ declare -A LLAMA_SHA256=(
   [arm64]=1dac5aace75d467695e7ce18b34a3e49c1b9fe6c2900bff3f03841aefdc7098a
   [x64]=62c807f09f4450e346cbd288115e13950ff49f4ff8ad6bf86650ed4eb7aa09e4
 )
-# Gemma 4 12B, do Google, licença Apache 2.0, na versão compacta oficial (7 GB)
+# Gemma 4 12B, do Google, licença Apache 2.0, na versão compacta oficial (7 GB). Foi o melhor texto entre os que
+# cabem com folga nos 16 GB da máquina: o de 26B escreve parecido, mas encosta no limite da memória.
 MODELO=https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf
 MODELO_SHA256=93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b
 
@@ -38,9 +39,10 @@ baixar "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA_VERSAO/$p
 baixar "$MODELO" "$PASTA/modelo.gguf" "$MODELO_SHA256"
 tar --extract --gzip --file "$PASTA/$programa" --directory "$PASTA/llama" --strip-components=1
 
+# cache-ram 0: sem isso o servidor guarda pedidos antigos na memória até ela acabar
 LD_LIBRARY_PATH="$PASTA/llama" nohup "$PASTA/llama/llama-server" \
   --model "$PASTA/modelo.gguf" --host 127.0.0.1 --port 8080 \
-  --ctx-size 8192 --parallel 1 --threads "$(nproc)" > "$REGISTRO" 2>&1 &
+  --ctx-size 8192 --parallel 1 --cache-ram 0 --threads "$(nproc)" > "$REGISTRO" 2>&1 &
 servidor=$!
 
 for _ in $(seq 1 150); do

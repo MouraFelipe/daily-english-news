@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import random
 import re
+import unicodedata
+from difflib import SequenceMatcher
 
 LEVELS = ("A1", "A2", "B1")
 WORD_LIMITS = {"A1": (45, 120), "A2": (75, 180), "B1": (120, 270)}  # mínimo e máximo aceitos em cada nível
@@ -53,6 +55,23 @@ def _portuguese_score(text: str) -> int:
     return sum(word in _PORTUGUESE for word in words) - sum(word in _ENGLISH for word in words)
 
 
+def _breaks(text: str) -> int:
+    """Quantas vezes uma frase termina e outra começa."""
+    return len(re.findall(r"[.!?]\s+[A-ZÀ-Ú]", text))
+
+
+def _translation_problem(english: str, portuguese: str) -> str:
+    """O que há de errado na tradução de uma frase; vazio quando ela parece boa."""
+    if not portuguese or portuguese == english:
+        return "has no Portuguese translation"
+    length, translated = len(english.split()), len(portuguese.split())
+    if translated > 2 * length + 3 or length > 2 * translated + 3 or _breaks(portuguese) > _breaks(english):
+        return "has a translation that does not match it"
+    if _portuguese_score(portuguese) < 0:
+        return "has a translation that is not in Portuguese"
+    return ""
+
+
 def sentences_of(level: dict) -> list[dict]:
     return [sentence for paragraph in level["paragraphs"] for sentence in paragraph]
 
@@ -79,10 +98,10 @@ def check_text(name: str, raw: dict, source: str = "") -> tuple[dict, list[str]]
         problems.append(f"the text has {count} words, it must have between {low} and {high}")
     elif count / len(sentences) > LONGEST_AVERAGE[name]:
         problems.append(f"the sentences are too long for {name}, use at most {LONGEST_AVERAGE[name]} words on average")
-    if any(not sentence["pt"] or sentence["pt"] == sentence["en"] for sentence in sentences):
-        problems.append("a sentence has no Portuguese translation")
-    elif _portuguese_score(" ".join(sentence["pt"] for sentence in sentences)) < 0:
-        problems.append('every "pt" must be in Brazilian Portuguese')
+    for sentence in sentences:
+        problem = _translation_problem(sentence["en"], sentence["pt"])
+        if problem:
+            problems.append(f'"{sentence["en"]}" {problem}')
     if _portuguese_score(text) > 0:
         problems.append('every "en" must be in English')
     invented = sorted(_digits(f"{level['title']} {text}") - _known_numbers(source)) if source else []
@@ -100,6 +119,22 @@ def check_vocabulary(raw: list[dict], text: str) -> list[dict]:
             found.setdefault(entry["word"].lower(), entry)
     position = {word: re.search(rf"(?<!\w){re.escape(word)}(?!\w)", text, re.IGNORECASE).start() for word in found}
     return [found[word] for word in sorted(found, key=position.get)]
+
+
+def _obvious(entry: dict) -> bool:
+    """"Discrimination" e "discriminação" quase não mudam: a palavra ensina pouco a um brasileiro."""
+    word, meaning = (
+        unicodedata.normalize("NFD", entry[key].lower()).encode("ascii", "ignore").decode() for key in ("word", "pt")
+    )
+    return SequenceMatcher(None, word, meaning).ratio() > 0.75
+
+
+def choose_vocabulary(raw: list[dict], text: str) -> list[dict]:
+    """Até cinco palavras do texto. As óbvias só entram se faltar palavra para o mínimo."""
+    entries = check_vocabulary(raw, text)
+    useful = [entry for entry in entries if not _obvious(entry)][:MAX_VOCABULARY]
+    obvious = [entry for entry in entries if _obvious(entry)][: max(0, MIN_VOCABULARY - len(useful))]
+    return [entry for entry in entries if entry in useful or entry in obvious]
 
 
 def check_questions(raw: list[dict]) -> list[dict]:

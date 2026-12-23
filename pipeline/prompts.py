@@ -22,8 +22,9 @@ person would tell a friend. Each sentence follows from the one before and adds s
 
 LEVEL_GUIDE = {
     "A1": """CEFR level A1, for beginners.
-- 10 to 13 very short sentences, 65 to 95 words in total. Each sentence has 4 to 9 words and only one idea.
-- Use only the most common English words, the present simple and "can".
+- 10 to 12 short sentences, 70 to 95 words in total. Each sentence has 5 to 10 words.
+- Use only the most common English words, the present simple and "can". Use "and", "but" and "because" sometimes, so \
+that the text does not sound like a list.
 - No passive voice, no "which" or "who" clauses, no "have been".
 - Say what a difficult thing is in a separate short sentence.""",
     "A2": """CEFR level A2, for elementary learners.
@@ -116,7 +117,7 @@ Title: {title}
 {text}
 </text>
 
-"vocabulary": 6 words or expressions from the text that a Brazilian learner at this level probably does not know.
+"vocabulary": 7 words or expressions from the text that a Brazilian learner at this level probably does not know.
 - "word": copied from the text, in exactly the same form. No names of people, places or organisations, and no words \
 that look like Portuguese, such as "museum" or "culture".
 - "pt": its meaning in this text, in Brazilian Portuguese, with 1 to 4 words.

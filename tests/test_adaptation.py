@@ -20,6 +20,7 @@ from pipeline.checks import (
     check_questions,
     check_text,
     check_vocabulary,
+    choose_vocabulary,
     shuffled_questions,
 )
 from pipeline.prompts import EXAMPLES, build_story
@@ -48,7 +49,10 @@ def test_good_text_passes_and_is_cleaned():
         (lambda raw: raw.update(paragraphs=[]), "0 words"),
         (lambda raw: raw["paragraphs"][0][0].update(pt=""), "no Portuguese translation"),
         (lambda raw: raw["paragraphs"][0][0].update(pt=raw["paragraphs"][0][0]["en"]), "no Portuguese translation"),
-        (lambda raw: [s.update(pt=s["en"] + "!") for p in raw["paragraphs"] for s in p], '"pt" must be in Brazilian'),
+        (lambda raw: raw["paragraphs"][0][0].update(pt="The new park is near the big river!"), "is not in Portuguese"),
+        (lambda raw: raw["paragraphs"][0][0].update(pt="Ele ajuda com fotoscoura. Ele estuda history."), "does not match"),
+        (lambda raw: raw["paragraphs"][0][0].update(pt="Um parque " + "muito grande " * 9), "does not match"),
+        (lambda raw: raw["paragraphs"][0][0].update(pt="Parque."), "does not match"),
         (lambda raw: [s.update(en=s["pt"] + "!") for p in raw["paragraphs"] for s in p], '"en" must be in English'),
         (lambda raw: raw["paragraphs"][0][0].update(en="The new park has 999 trees near the big river."), "article: 999"),
         (lambda raw: raw.update(paragraphs=[[{"en": "The park is big " * 20, "pt": "O parque é muito grande."}]]), "too long"),
@@ -71,6 +75,16 @@ def test_vocabulary_is_ordered_and_needs_the_exact_word_of_the_text():
     entries = [{"word": word, "pt": "x", "example": "y"} for word in ("river", "park", "cit", "Park", "")]
     words = [entry["word"] for entry in check_vocabulary(entries, "The city has a park near the river.")]
     assert words == ["park", "river"]
+
+
+def test_words_that_look_like_portuguese_are_only_a_last_resort():
+    text = "The specialist will hire a professor for the new job because of discrimination."
+    pairs = {"specialist": "especialista", "hire": "contratar", "professor": "professor", "job": "emprego"}
+    pairs |= {"discrimination": "discriminação"}
+    entries = [{"word": word, "pt": pt, "example": "x"} for word, pt in pairs.items()]
+    assert [entry["word"] for entry in choose_vocabulary(entries, text)] == ["specialist", "hire", "job"]
+    more = [{"word": "will", "pt": "vai", "example": "x"}, {"word": "because of", "pt": "por causa de", "example": "x"}]
+    assert [entry["word"] for entry in choose_vocabulary(entries + more, text)] == ["will", "hire", "job", "because of"]
 
 
 @pytest.mark.parametrize(
@@ -110,7 +124,8 @@ def test_final_period_never_gives_the_answer_away():
 
 @pytest.mark.parametrize("name", LEVELS)
 def test_examples_given_to_the_ai_follow_the_rules_of_their_level(name):
-    sentences = [{"en": text + ".", "pt": "Uma frase que não é igual."} for text in EXAMPLES[name].split(".") if text.strip()]
+    english = [f"{text.strip()}." for text in EXAMPLES[name].split(".") if text.strip()]
+    sentences = [{"en": text, "pt": "que " * len(text.split())} for text in english]
     assert check_text(name, {"title": "a", "title_pt": "b", "paragraphs": [sentences]})[1] == []
 
 
@@ -207,7 +222,8 @@ def test_story_is_adapted_to_the_three_levels():
     assert result["category"] == "Society"
     assert result["adapted_by"] == "Modelo de teste"
     assert all(check_level(name, level) == [] for name, level in result["levels"].items())
-    assert [ai.kind(payload) for _, _, payload in ai.requests] == ["category", *ANSWERS[1:] * len(LEVELS)]
+    kinds = [ai.kind(payload) for _, _, payload in ai.requests]
+    assert kinds == ["category", *["paragraphs", "wrong_sentences"] * 3, *["vocabulary", "answers"] * 3]
 
 
 def test_refused_text_is_asked_again_with_the_reason():
@@ -222,11 +238,22 @@ def test_refused_text_is_asked_again_with_the_reason():
     assert temperatures == sorted(set(temperatures))
 
 
-def test_sentence_the_article_does_not_support_is_asked_again():
-    ai = FakeAi(wrong_sentences=[{"wrong_sentences": [2, 2]}])
+def test_sentence_the_article_does_not_support_is_cut():
+    answer = text_answer("A2")
+    answer["paragraphs"].append([{"en": "This is a very big problem.", "pt": "Isto é um problema muito grande."}])
+    ai = FakeAi(paragraphs=[None, answer], wrong_sentences=[None, {"wrong_sentences": [12, 12]}])
+    levels = ai.editor().adapt(article())["levels"]
+    assert levels["A2"]["paragraphs"] == text_answer("A2")["paragraphs"]
+    assert len(ai.prompts("paragraphs")) == len(LEVELS)
+
+
+def test_text_that_gets_too_short_after_the_cut_is_asked_again():
+    answer = text_answer("A1")
+    answer["paragraphs"][0][0] = {"en": "This is a very big problem.", "pt": "Isto é um problema muito grande."}
+    answer["paragraphs"][0].pop()
+    ai = FakeAi(paragraphs=[answer], wrong_sentences=[{"wrong_sentences": [1]}])
     assert ai.editor().adapt(article())["levels"]
-    sentence = text_answer("A1")["paragraphs"][0][1]["en"]
-    assert ai.prompts("paragraphs")[1].endswith(f'- the article does not say this: "{sentence}"')
+    assert ai.prompts("paragraphs")[1].endswith('- the article does not say this: "This is a very big problem."')
 
 
 def test_text_that_never_passes_drops_the_story():
