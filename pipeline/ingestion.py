@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import calendar
 import re
+import time
 import unicodedata
 import urllib.request
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -12,7 +14,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
 
-USER_AGENT = "daily-english-news/1.0 (+https://github.com/MouraFelipe/daily-english-news)"
+USER_AGENT = "english-news/1.0 (+https://github.com/MouraFelipe/english-news)"
 TIMEOUT_SECONDS = 30
 MAX_FEED_BYTES = 15 * 1024 * 1024
 
@@ -78,13 +80,30 @@ class _TextExtractor(HTMLParser):
 
 
 def html_to_text(html: str) -> str:
-    """Texto puro, um parágrafo por linha, sem legendas de foto nem o rodapé automático do WordPress."""
+    """Texto puro, um parágrafo por linha, sem legendas de foto."""
     extractor = _TextExtractor()
     extractor.feed(html or "")
     extractor.close()
     lines = (re.sub(r"\s+", " ", line).strip() for line in "".join(extractor.parts).split(_BREAK))
-    footer = re.compile(r"^The post .+ appeared first on .+$", re.IGNORECASE)
-    return "\n".join(line for line in lines if line and not footer.match(line))
+    return "\n".join(line for line in lines if line)
+
+
+# linhas que qualquer site coloca em volta da notícia: rodapé do WordPress, tempo de leitura e links "veja mais →"
+_NOISE = re.compile(r"^(the post .+ appeared first on .+|\d+ min read|.*→)$", re.IGNORECASE)
+
+
+def clean_text(text: str, source: dict) -> str:
+    """Deixa só a notícia. `drop_lines` e `stop_at` vêm do sources.json, porque cada site tem as suas sobras."""
+    drop = tuple(prefix.lower() for prefix in source.get("drop_lines", []))
+    stop = {line.lower() for line in source.get("stop_at", [])}
+    kept = []
+    for line in text.split("\n"):
+        lowered = line.lower()
+        if lowered in stop:
+            break
+        if not _NOISE.match(line) and not (drop and lowered.startswith(drop)):
+            kept.append(line)
+    return "\n".join(kept)
 
 
 def normalize_link(url: str) -> str:
@@ -99,10 +118,18 @@ def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", plain.lower()).strip()
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, attempts: int = 3, opener=urllib.request.urlopen, sleep=time.sleep) -> bytes:
+    """Baixa o feed. Os sites às vezes não respondem de primeira, então tenta de novo antes de desistir."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, */*"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        return response.read(MAX_FEED_BYTES)
+    for attempt in range(1, attempts + 1):
+        try:
+            with opener(request, timeout=TIMEOUT_SECONDS) as response:
+                return response.read(MAX_FEED_BYTES)
+        except OSError:
+            if attempt == attempts:
+                raise
+            sleep(5 * attempt)
+    raise AssertionError("attempts precisa ser pelo menos 1")
 
 
 def _published(entry) -> date | None:
@@ -125,6 +152,7 @@ def parse_feed(data: bytes, source: dict) -> list[Article]:
             continue
         # alguns feeds trazem o texto inteiro em "content" e outros só em "summary": fica o maior
         bodies = [part.get("value", "") for part in entry.get("content", [])] + [entry.get("summary", "")]
+        text = max((html_to_text(body) for body in bodies), key=len)
         articles.append(
             Article(
                 title=title,
@@ -133,7 +161,7 @@ def parse_feed(data: bytes, source: dict) -> list[Article]:
                 license=source["license"],
                 license_url=source["license_url"],
                 published=_published(entry),
-                text=max((html_to_text(body) for body in bodies), key=len),
+                text=clean_text(text, source),
                 author=html_to_text(entry.get("author", "")).replace("\n", " "),
                 tags=[tag["term"] for tag in entry.get("tags", []) if tag.get("term")],
             )
@@ -151,9 +179,11 @@ def skip_reason(article: Article, config: dict, source: dict, used_links: set[st
         return "antiga"
     if article.words < config["min_words"]:
         return "texto curto"
+    if any(phrase.lower() in article.title.lower() for phrase in source.get("skip_titles", [])):
+        return "não é notícia"
     haystack = f"{article.title}\n{article.text}".lower()
     if any(phrase.lower() in haystack for phrase in source.get("skip_phrases", [])):
-        return "de outro veículo"
+        return "texto de terceiros"
     if any(re.search(rf"\b{re.escape(word)}", haystack, re.IGNORECASE) for word in config.get("skip_words", [])):
         return "assunto evitado"
     return ""
@@ -191,16 +221,17 @@ def collect(config: dict, used_links: set[str], today: date, fetcher=fetch) -> t
     return articles, reports
 
 
-def rank(articles: list[Article], last_used: dict[str, str]) -> list[Article]:
+def rank(articles: list[Article], last_used: dict[str, str], every_day: Collection[str] = ()) -> list[Article]:
     """Alterna as fontes para a edição ficar variada.
 
-    A fonte que apareceu há mais tempo abre a fila e, dentro de cada fonte, a notícia mais nova vem primeiro.
-    `last_used` traz a data (AAAA-MM-DD) da última edição em que cada fonte apareceu.
+    As fontes de `every_day` abrem a fila todo dia e as outras se revezam: a que apareceu há mais tempo vem antes.
+    Dentro de cada fonte, a notícia mais nova vem primeiro. `last_used` traz a data (AAAA-MM-DD) da última edição
+    em que cada fonte apareceu.
     """
     pools: dict[str, list[Article]] = {}
     for article in sorted(articles, key=lambda item: item.published or date.min, reverse=True):
         pools.setdefault(article.source, []).append(article)
-    order = sorted(pools, key=lambda name: last_used.get(name, ""))
+    order = sorted(pools, key=lambda name: (name not in every_day, last_used.get(name, "")))
     ranked = []
     while any(pools.values()):
         for name in order:
