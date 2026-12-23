@@ -10,15 +10,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nome: gemma-12b-qat, maquina: ubuntu-24.04-arm, url: "google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", extra: "" }
-          - { nome: gemma-12b-qat-x64, maquina: ubuntu-latest, url: "google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", extra: "" }
-          - { nome: gemma-26b-a4b-q3, maquina: ubuntu-24.04-arm, url: "unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf", extra: "" }
-          - { nome: gemma-26b-a4b-qat, maquina: ubuntu-24.04-arm, url: "google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf", extra: "" }
-          - { nome: gemma-e4b-qat, maquina: ubuntu-24.04-arm, url: "unsloth/gemma-4-E4B-it-qat-GGUF/resolve/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf", extra: "" }
-          - { nome: qwen35-9b, maquina: ubuntu-24.04-arm, url: "unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_0.gguf", extra: "" }
+          - { nome: 26b-qat, url: "google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf", mtp: "", extra: "--cache-ram 0" }
+          - { nome: 26b-qat-swafull, url: "google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf", mtp: "", extra: "--cache-ram 0 --swa-full" }
+          - { nome: 26b-q3, url: "unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf", mtp: "", extra: "--cache-ram 0" }
+          - { nome: 26b-qat-mtp, url: "google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf", mtp: "unsloth/gemma-4-26B-A4B-it-qat-GGUF/resolve/main/mtp-gemma-4-26B-A4B-it.gguf", extra: "--cache-ram 0 --spec-type draft-mtp" }
+          - { nome: 12b-qat-mtp, url: "google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", mtp: "unsloth/gemma-4-12B-it-qat-GGUF/resolve/main/mtp-gemma-4-12B-it.gguf", extra: "--cache-ram 0 --spec-type draft-mtp" }
     name: ${{ matrix.nome }}
-    runs-on: ${{ matrix.maquina }}
-    timeout-minutes: 80
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -26,28 +25,26 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Baixar
         run: |
-          arq=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo x64)
-          mkdir -p ia/llama && curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-$arq.tar.gz" | tar xz -C ia/llama --strip-components=1
-          ls ia/llama | head -40
-          time curl -fsSL -o ia/modelo.gguf "https://huggingface.co/${{ matrix.url }}"
-          ls -la ia/modelo.gguf
+          mkdir -p ia/llama && curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-arm64.tar.gz" | tar xz -C ia/llama --strip-components=1
+          curl -fsSL -o ia/modelo.gguf "https://huggingface.co/${{ matrix.url }}"
+          if [ -n "${{ matrix.mtp }}" ]; then curl -fsSL -o ia/mtp.gguf "https://huggingface.co/${{ matrix.mtp }}"; fi
+          ls -la ia
       - name: Ligar
         run: |
-          cd ia/llama && export LD_LIBRARY_PATH=$PWD
-          if [ "${{ matrix.nome }}" = gemma-e4b-qat ]; then ./llama-server --help 2>&1 | grep -iE -A2 '^\s*-.*(reason|spec-|draft|cache-reuse|repack|mlock|mmap|ctx-check|cache-ram|webui|--ui|swa)' | cut -c1-200 | head -120; fi
-          nohup ./llama-server -m ../modelo.gguf --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 ${{ matrix.extra }} > ../servidor.log 2>&1 &
+          (while true; do free -m | awk '/Mem:/{m=$3} /Swap:/{s=$3} END{print m, s}'; sleep 5; done > ia/memoria.txt) &
+          export LD_LIBRARY_PATH=$PWD/ia/llama
+          if [ "${{ matrix.nome }}" = 26b-qat ]; then ia/llama/llama-server --help 2>&1 | grep -E -A4 'cache-ram|ctx-checkpoints|load-mode|checkpoint-every|-ub,|--cache-reuse|reasoning-budget' | cut -c1-200; fi
+          extra="${{ matrix.extra }}"; if [ -f ia/mtp.gguf ]; then extra="$extra --model-draft ia/mtp.gguf"; fi
+          nohup ia/llama/llama-server -m ia/modelo.gguf --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 $extra > ia/servidor.log 2>&1 &
           for i in $(seq 1 150); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
-          curl -s http://127.0.0.1:8080/health; echo; free -m | head -2; grep -iE 'repack|buffer size|system_info|error|fail' ../servidor.log | cut -c1-260 | head -20
+          curl -s http://127.0.0.1:8080/health; echo; free -m | head -3; tail -5 ia/servidor.log | cut -c1-300
       - name: Gerar
         run: |
-          python - <<'PY'
-          import json, pathlib
-          p = pathlib.Path("sources.json"); c = json.loads(p.read_text()); c["articles_per_edition"] = 2; p.write_text(json.dumps(c))
-          PY
-          time AI_MODEL="${{ matrix.nome }}" timeout 65m python -u -m pipeline --force || true
+          time AI_MODEL="${{ matrix.nome }}" timeout 90m python -u -m pipeline --force || true
           free -m | head -3
-          grep -E 'eval time|tokens per second' ia/servidor.log | sed -E 's/^.*(prompt eval|eval) time/\1 time/' | cut -c1-140 | head -60
-          tail -5 ia/servidor.log | cut -c1-300
+          echo "PICO memoria: $(sort -n ia/memoria.txt | tail -1) | swap: $(sort -k2 -n ia/memoria.txt | tail -1)"
+          grep -E ' eval time' ia/servidor.log | sed -E 's/^.*print_timing: //' | cut -c1-150 | tail -40
+          grep -iE 'accept|draft' ia/servidor.log | tail -5 | cut -c1-240
       - name: Resultado
         if: always()
         run: |

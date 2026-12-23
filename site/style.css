@@ -574,6 +574,21 @@ button.link {
 .dock .translate {
   margin-left: auto;
 }
+@media (max-width: 374px) {
+  .dock {
+    gap: 6px;
+  }
+  .dock .action {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  .dock .plain {
+    padding-inline: 8px;
+  }
+  .dock .speed {
+    min-width: 58px;
+  }
+}
 .voice-error {
   max-width: 48ch;
   padding-top: 10px;

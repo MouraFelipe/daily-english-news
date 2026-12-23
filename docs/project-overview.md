@@ -1,7 +1,7 @@
 # Visão do produto
 
 ## Resumo
-O English News será uma aplicação web para aprender inglês por meio de notícias. A experiência combinará leitura graduada, vocabulário, compreensão textual e, futuramente, áudio e episódios em formato de podcast.
+O English News é uma aplicação web para aprender inglês por meio de notícias. A experiência combina leitura graduada, vocabulário, compreensão textual, leitura em voz alta e, futuramente, episódios em formato de podcast.
 
 A referência inicial de experiência é o News in Levels: uma mesma notícia pode ser apresentada em versões com complexidade linguística diferente.
 
@@ -9,19 +9,19 @@ A referência inicial de experiência é o News in Levels: uma mesma notícia po
 O primeiro uso será como ferramenta pessoal de estudo, mantendo a possibilidade de disponibilização pública no futuro. Os níveis iniciais propostos são A1, A2 e B1.
 
 ## Experiência de leitura
-Cada notícia poderá apresentar:
+Cada notícia apresenta:
 - Título adaptado.
 - Categoria, data, fonte e link original.
 - Texto adaptado ao nível escolhido.
 - Vocabulário com significado e exemplo.
 - Tradução opcional em português.
 - Perguntas de compreensão.
-- Áudio com controle de velocidade.
+- Leitura em voz alta com controle de velocidade.
 
 ## Áudio: dois modos
 
 ### Leitor de notícias
-O texto aprovado é convertido em áudio por Text-to-Speech. O áudio pode ser armazenado e reproduzido depois sem chamar IA generativa a cada reprodução.
+No MVP, a voz do próprio aparelho lê o texto. Depois, o texto aprovado será convertido em áudio por Text-to-Speech. O áudio pode ser armazenado e reproduzido depois sem chamar IA generativa a cada reprodução.
 
 ### Programa de notícias / podcast
 Uma redação assistida por IA prepara um roteiro com abertura, notícias, explicações de contexto, comentários identificados, vocabulário e encerramento.

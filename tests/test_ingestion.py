@@ -119,6 +119,11 @@ def test_stories_that_cannot_be_used_are_left_out_with_a_reason(bad_item, reason
     assert skipped == {reason: 1}
 
 
+def test_posts_that_are_not_news_are_left_out_by_the_title():
+    config = {**CONFIG, "sources": [{**SOURCE, "skip_titles": ["My Job"]}]}
+    assert reasons(config, item(title="My job: Ana Lima")) == ([], {"não é notícia": 1})
+
+
 def test_story_already_published_is_left_out():
     assert reasons(CONFIG, item(), used={"https://news.example/park"}) == ([], {"já publicada": 1})
 
@@ -126,7 +131,7 @@ def test_story_already_published_is_left_out():
 def test_story_republished_from_another_outlet_is_left_out():
     config = {**CONFIG, "sources": [{**SOURCE, "skip_phrases": ["originally published"]}]}
     partner = item(body="This story was Originally Published by a partner. " + LONG_TEXT)
-    assert reasons(config, partner) == ([], {"de outro veículo": 1})
+    assert reasons(config, partner) == ([], {"texto de terceiros": 1})
 
 
 def test_global_voices_signature_line_is_not_taken_for_a_republication():
@@ -142,7 +147,7 @@ def test_global_voices_signature_line_is_not_taken_for_a_republication():
     articles, skipped = reasons({**config, "sources": [source]}, own, partner)
     assert [article.title for article in articles] == ["A new park"]
     assert articles[0].text == LONG_TEXT.strip()
-    assert skipped == {"de outro veículo": 1}
+    assert skipped == {"texto de terceiros": 1}
 
 
 def test_one_broken_source_does_not_stop_the_others():
@@ -167,5 +172,6 @@ def test_rank_alternates_sources_and_starts_with_the_one_unused_for_longer():
         article("b", "B", published=old),
         article("c", "C", published=old),
     ]
-    order = rank(stories, {"A": "2026-12-20", "B": "2026-12-19"})
-    assert [story.title for story in order] == ["c", "b", "a new", "a old"]
+    last_used = {"A": "2026-12-20", "B": "2026-12-19"}
+    assert [story.title for story in rank(stories, last_used)] == ["c", "b", "a new", "a old"]
+    assert [story.title for story in rank(stories, last_used, every_day={"A"})] == ["a new", "c", "b", "a old"]

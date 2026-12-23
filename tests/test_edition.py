@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.adaptation import AdaptationError, ProviderUnavailable, check_adaptation
+from pipeline.adaptation import AdaptationError, AiUnavailable
+from pipeline.checks import LEVELS, check_level
 from pipeline.edition import adapt_edition, candidates, edition_article, index_entry, read_index, save, slug
 
 from helpers import CONFIG, TODAY, adaptation, article, feed, item
@@ -12,15 +13,14 @@ SITE_EDITIONS = Path(__file__).resolve().parent.parent / "site" / "editions"
 
 
 class FakeEditor:
-    def __init__(self, name, *results):
-        self.name = name
+    def __init__(self, *results):
         self.results = list(results)
 
     def adapt(self, story):
         result = self.results.pop(0)
         if isinstance(result, Exception):
             raise result
-        return {**adaptation(), "adapted_by": self.name}
+        return {**adaptation(), "adapted_by": "test"}
 
 
 def make_edition(day, *titles):
@@ -62,25 +62,32 @@ def test_remaking_today_can_use_the_same_stories(tmp_path):
     assert [story.title for story in ranked] == ["A new park"]
 
 
+def adapt(titles, *results, amount=3, **options):
+    stories = [article(title) for title in titles.split()]
+    ready = adapt_edition(stories, FakeEditor(*results), amount, log=lambda text: None, **options)
+    return [story["id"] for story in ready]
+
+
 def test_story_with_a_problem_is_replaced_by_the_next_one():
-    stories = [article(title) for title in ("one", "two", "three", "four")]
-    editor = FakeEditor("gemini", "ok", AdaptationError("ruim"), "ok", "ok")
-    ready = adapt_edition(stories, [editor], 3, log=lambda text: None)
-    assert [story["id"] for story in ready] == ["one", "three", "four"]
+    assert adapt("one two three four", "ok", AdaptationError("ruim"), "ok", "ok") == ["one", "three", "four"]
 
 
-def test_second_provider_takes_over_when_the_first_one_stops():
-    stories = [article(title) for title in ("one", "two")]
-    first = FakeEditor("gemini", "ok", ProviderUnavailable("cota do dia"))
-    second = FakeEditor("groq", "ok")
-    ready = adapt_edition(stories, [first, second], 2, log=lambda text: None)
-    assert [story["adapted_by"] for story in ready] == ["gemini", "groq"]
+def test_edition_does_not_try_the_whole_queue():
+    assert adapt("a b c d e f g h", *[AdaptationError("ruim")] * 6) == []
 
 
-def test_no_provider_left_returns_what_is_ready():
-    stories = [article(title) for title in ("one", "two", "three")]
-    editor = FakeEditor("gemini", "ok", ProviderUnavailable("cota do dia"))
-    assert len(adapt_edition(stories, [editor], 3, log=lambda text: None)) == 1
+def test_edition_goes_out_with_what_is_ready_when_the_ai_stops():
+    assert adapt("one two three", "ok", AiUnavailable("caiu")) == ["one"]
+
+
+def test_edition_goes_out_with_what_is_ready_when_time_is_over():
+    times = iter([0, 50 * 60, 80 * 60])
+    assert adapt("one two three", "ok", "ok", minutes=75, clock=lambda: next(times)) == ["one", "two"]
+
+
+def test_first_story_is_awaited_even_when_it_takes_too_long():
+    times = iter([0, 100 * 60])
+    assert adapt("one two", AdaptationError("ruim"), "ok", minutes=75, clock=lambda: next(times)) == ["two"]
 
 
 # --- edições publicadas no site ---
@@ -100,8 +107,7 @@ def test_published_edition_is_complete(path):
     assert 1 <= len(edition["articles"]) <= 3
     assert len({story["id"] for story in edition["articles"]}) == len(edition["articles"])
     for story in edition["articles"]:
-        content, problems, _ = check_adaptation(story)
-        assert problems == []
-        assert content["levels"] == story["levels"]
+        assert list(story["levels"]) == list(LEVELS)
+        assert [problem for name in LEVELS for problem in check_level(name, story["levels"][name])] == []
         assert story["source"]["url"].startswith("https://")
-        assert story["source"]["license"] and story["source"]["published"]
+        assert story["source"]["license"] and story["source"]["published"] and story["adapted_by"]

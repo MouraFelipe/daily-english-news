@@ -4,6 +4,7 @@ import { Player } from "./player.js";
 const LEVELS = { A1: "iniciante", A2: "básico", B1: "intermediário" };
 const SPEEDS = [0.7, 0.85, 1];
 const FIRST_SPEED = { A1: 0.7, A2: 0.85, B1: 1 };
+const RECENT_EDITIONS = 12; // quantas edições antigas a primeira página mostra de início
 
 const main = document.getElementById("main");
 const dateLine = document.getElementById("date");
@@ -129,22 +130,28 @@ function storyCard(edition, article, position) {
 function archive(editions, current) {
   const others = editions.filter((entry) => entry.date !== current);
   if (!others.length) return null;
+  const items = (entries) =>
+    entries.map((entry) =>
+      h(
+        "li",
+        { lang: "en" },
+        h("a", { href: `#${entry.date}` }, englishDate(entry.date)),
+        h("p", {}, entry.articles.map((article) => article.title).join(". ")),
+      ),
+    );
+  const list = h("ul", {}, items(others.slice(0, RECENT_EDITIONS)));
+  const showAll = (event) => {
+    list.append(...items(others.slice(RECENT_EDITIONS)));
+    list.children[RECENT_EDITIONS].querySelector("a").focus();
+    event.target.remove();
+  };
   return h(
     "nav",
     { class: "archive", "aria-labelledby": "archive-title" },
     h("h2", { id: "archive-title" }, "Outras edições"),
-    h(
-      "ul",
-      {},
-      others.map((entry) =>
-        h(
-          "li",
-          { lang: "en" },
-          h("a", { href: `#${entry.date}` }, englishDate(entry.date)),
-          h("p", {}, entry.articles.map((article) => article.title).join(". ")),
-        ),
-      ),
-    ),
+    list,
+    others.length > RECENT_EDITIONS &&
+      h("button", { class: "link", type: "button", onclick: showAll }, `Ver todas as ${others.length}`),
   );
 }
 
@@ -158,7 +165,7 @@ function frontPage(edition, editions) {
         "p",
         {},
         newest
-          ? "Três notícias reais por dia, no seu nível de inglês. Tudo em azul é português."
+          ? "Notícias reais no seu nível de inglês, com uma edição nova por dia. Tudo em azul é português."
           : [`Edição de ${portugueseDate(edition.date)}. `, h("a", { class: "link", href: "#" }, "Ver a mais nova")],
       ),
       levelPicker(),
@@ -170,7 +177,8 @@ function frontPage(edition, editions) {
 
 // --- leitura ---
 
-function markVocabulary(text, vocabulary, onWord) {
+// Marca cada palavra só na primeira vez que ela aparece na notícia; `waiting` guarda as que ainda faltam.
+function markVocabulary(text, vocabulary, waiting, onWord) {
   const words = vocabulary.map((entry) => entry.word).sort((a, b) => b.length - a.length);
   if (!words.length) return [text];
   const escaped = words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -178,6 +186,7 @@ function markVocabulary(text, vocabulary, onWord) {
   return text.split(pattern).map((part, index) => {
     if (index % 2 === 0) return part;
     const entry = vocabulary.find((item) => item.word.toLowerCase() === part.toLowerCase());
+    if (!waiting.delete(entry)) return part;
     return h("button", { class: "word", type: "button", onclick: (event) => onWord(event, entry) }, part);
   });
 }
@@ -189,6 +198,7 @@ function sayButton(label, onclick) {
 function readingText(level, player) {
   let position = 0;
   const elements = [];
+  const waiting = new Set(level.vocabulary);
   const paragraphs = level.paragraphs.map((paragraph) =>
     h(
       "p",
@@ -218,7 +228,7 @@ function readingText(level, player) {
         const english = h(
           "span",
           { class: "en", lang: "en", onclick: toggle },
-          markVocabulary(sentence.en, level.vocabulary, showWord),
+          markVocabulary(sentence.en, level.vocabulary, waiting, showWord),
         );
         const element = h("span", { class: "sentence" }, english, gloss);
         elements.push(element);
@@ -561,3 +571,6 @@ new ResizeObserver(() => {
 }).observe(main);
 
 render();
+
+// sem isto o site funciona igual, só não abre sem internet nem pode ser instalado
+navigator.serviceWorker?.register("sw.js").catch((error) => console.info("Leitura sem internet indisponível:", error));

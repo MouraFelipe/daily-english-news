@@ -92,7 +92,8 @@ def candidates(
         for article in entry["articles"]:
             last_used[article["source"]] = max(entry["date"], last_used.get(article["source"], ""))
     articles, reports = collect(config, used_links, today, fetcher)
-    return rank(articles, last_used), reports
+    every_day = {source["name"] for source in config["sources"] if source.get("every_day")}
+    return rank(articles, last_used, every_day), reports
 
 
 def adapt_edition(

@@ -54,31 +54,52 @@ def article(title="A new park", source="Test News", link=None, published=date(20
     )
 
 
-def _level(sentences: int) -> dict:
-    sentence = {"en": "The new park is near the big river in the city.", "pt": "O novo parque fica perto do rio grande."}
+_SENTENCE = {"en": "The new park is near the big river.", "pt": "O novo parque é perto de um rio grande."}
+_SENTENCES = {"A1": 7, "A2": 11, "B1": 16}
+_VOCABULARY = [
+    {"word": "park", "pt": "parque", "example": "I walk in the park."},
+    {"word": "near", "pt": "perto de", "example": "My house is near the school."},
+    {"word": "river", "pt": "rio", "example": "The river is long."},
+]
+_WHERE = ("Where is the park?", "What is near the park?", "Where can you walk?", "Where is the new place?")
+
+
+def text_answer(level: str) -> dict:
+    """Resposta da IA ao pedido do texto de um nível."""
     return {
         "title": "A new park in the city",
         "title_pt": "Um novo parque na cidade",
-        "paragraphs": [[dict(sentence) for _ in range(sentences)]],
-        "vocabulary": [
-            {"word": "park", "pt": "parque", "example": "I walk in the park."},
-            {"word": "river", "pt": "rio", "example": "The river is long."},
-            {"word": "near", "pt": "perto de", "example": "My house is near the school."},
-        ],
-        "questions": [
-            {
-                "question": f"Where is the park? ({number})",
-                "options": ["Near the river", "Near the sea", "Near the airport"],
-                "answer": 0,
-                "explanation_pt": "O texto diz que o parque fica perto do rio.",
-            }
-            for number in range(3)
-        ],
+        "paragraphs": [[dict(_SENTENCE) for _ in range(_SENTENCES[level])]],
     }
 
 
-_ADAPTATION = {"category": "Society", "levels": {"A1": _level(7), "A2": _level(11), "B1": _level(16)}}
+def study_answer() -> dict:
+    """Resposta da IA ao pedido de vocabulário e perguntas."""
+    questions = [
+        {
+            "question": question,
+            "right": "Near the river",
+            "wrong": ["Near the sea", "Near the airport"],
+            "explanation_pt": "O texto diz que o parque fica perto do rio.",
+        }
+        for question in _WHERE
+    ]
+    return {"vocabulary": copy.deepcopy(_VOCABULARY), "questions": questions}
 
 
 def adaptation() -> dict:
-    return copy.deepcopy(_ADAPTATION)
+    """Notícia adaptada, no formato em que vai para o site."""
+    questions = [
+        {
+            "question": question,
+            "options": ["Near the river", "Near the sea", "Near the airport"],
+            "answer": 0,
+            "explanation_pt": "O texto diz que o parque fica perto do rio.",
+        }
+        for question in _WHERE[:3]
+    ]
+    levels = {
+        level: {**text_answer(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
+        for level in _SENTENCES
+    }
+    return {"category": "Society", "levels": levels}

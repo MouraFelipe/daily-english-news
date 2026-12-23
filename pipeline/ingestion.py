@@ -6,6 +6,7 @@ import re
 import time
 import unicodedata
 import urllib.request
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -178,9 +179,11 @@ def skip_reason(article: Article, config: dict, source: dict, used_links: set[st
         return "antiga"
     if article.words < config["min_words"]:
         return "texto curto"
+    if any(phrase.lower() in article.title.lower() for phrase in source.get("skip_titles", [])):
+        return "não é notícia"
     haystack = f"{article.title}\n{article.text}".lower()
     if any(phrase.lower() in haystack for phrase in source.get("skip_phrases", [])):
-        return "de outro veículo"
+        return "texto de terceiros"
     if any(re.search(rf"\b{re.escape(word)}", haystack, re.IGNORECASE) for word in config.get("skip_words", [])):
         return "assunto evitado"
     return ""
@@ -218,16 +221,17 @@ def collect(config: dict, used_links: set[str], today: date, fetcher=fetch) -> t
     return articles, reports
 
 
-def rank(articles: list[Article], last_used: dict[str, str]) -> list[Article]:
+def rank(articles: list[Article], last_used: dict[str, str], every_day: Collection[str] = ()) -> list[Article]:
     """Alterna as fontes para a edição ficar variada.
 
-    A fonte que apareceu há mais tempo abre a fila e, dentro de cada fonte, a notícia mais nova vem primeiro.
-    `last_used` traz a data (AAAA-MM-DD) da última edição em que cada fonte apareceu.
+    As fontes de `every_day` abrem a fila todo dia e as outras se revezam: a que apareceu há mais tempo vem antes.
+    Dentro de cada fonte, a notícia mais nova vem primeiro. `last_used` traz a data (AAAA-MM-DD) da última edição
+    em que cada fonte apareceu.
     """
     pools: dict[str, list[Article]] = {}
     for article in sorted(articles, key=lambda item: item.published or date.min, reverse=True):
         pools.setdefault(article.source, []).append(article)
-    order = sorted(pools, key=lambda name: last_used.get(name, ""))
+    order = sorted(pools, key=lambda name: (name not in every_day, last_used.get(name, "")))
     ranked = []
     while any(pools.values()):
         for name in order:
