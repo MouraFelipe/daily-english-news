@@ -1,0 +1,1078 @@
+{
+  "date": "2026-12-23",
+  "articles": [
+    {
+      "id": "from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria",
+      "category": "Technology",
+      "source": {
+        "name": "Global Voices",
+        "title": "From Lagos to Abuja, Wikipedia volunteers are making Nigeria visible online",
+        "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online",
+        "author": "Guest Contributor",
+        "published": "2026-12-23",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "Volunteers put Nigeria on the internet",
+          "title_pt": "Voluntários colocam a Nigéria na internet",
+          "paragraphs": [
+            [
+              {
+                "en": "Nigeria is not visible on the internet.",
+                "pt": "A Nigéria não é visível na internet."
+              },
+              {
+                "en": "This is a difficult thing.",
+                "pt": "Isso é uma coisa difícil."
+              },
+              {
+                "en": "Volunteers want to change this now.",
+                "pt": "Voluntários querem mudar isso agora."
+              },
+              {
+                "en": "They work for Wikipedia and Wikimedia Commons.",
+                "pt": "Eles trabalham para a Wikipedia e o Wikimedia Commons."
+              }
+            ],
+            [
+              {
+                "en": "The Wikimedia User Group Nigeria helps people.",
+                "pt": "O Grupo de Usuários Wikimedia Nigéria ajuda as pessoas."
+              },
+              {
+                "en": "They take photos of many places.",
+                "pt": "Eles tiram fotos de muitos lugares."
+              },
+              {
+                "en": "People can use these photos for free.",
+                "pt": "As pessoas podem usar essas fotos de graça."
+              },
+              {
+                "en": "The group works with the Lagos government.",
+                "pt": "O grupo trabalha com o governo de Lagos."
+              },
+              {
+                "en": "They want to show Nigerian culture online.",
+                "pt": "Eles querem mostrar a cultura nigeriana online."
+              }
+            ],
+            [
+              {
+                "en": "Volunteers also help people in Abuja.",
+                "pt": "Voluntários também ajudam pessoas em Abuja."
+              },
+              {
+                "en": "They teach people to upload new photos.",
+                "pt": "Eles ensinam as pessoas a enviar novas fotos."
+              },
+              {
+                "en": "Now the world can see Nigeria.",
+                "pt": "Agora o mundo pode ver a Nigéria."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "visible",
+              "pt": "visível",
+              "example": "The mountain is visible from here."
+            },
+            {
+              "word": "change",
+              "pt": "mudar",
+              "example": "I want to change my room."
+            },
+            {
+              "word": "places",
+              "pt": "lugares",
+              "example": "There are many places to visit."
+            },
+            {
+              "word": "free",
+              "pt": "grátis",
+              "example": "The water is free."
+            },
+            {
+              "word": "government",
+              "pt": "governo",
+              "example": "The government builds roads."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is Nigeria's problem on the internet?",
+              "options": [
+                "It is very famous",
+                "It is not visible",
+                "It is very big"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a Nigéria não é visível na internet."
+            },
+            {
+              "question": "Who wants to change this?",
+              "options": [
+                "Volunteers",
+                "Tourists",
+                "Students"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que voluntários querem mudar isso."
+            },
+            {
+              "question": "What do the volunteers take?",
+              "options": [
+                "Videos",
+                "Books",
+                "Photos"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que eles tiram fotos de muitos lugares."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Volunteers put Nigeria on the internet",
+          "title_pt": "Voluntários colocam a Nigéria na internet",
+          "paragraphs": [
+            [
+              {
+                "en": "Volunteers in Nigeria want to show their country online.",
+                "pt": "Voluntários na Nigéria querem mostrar seu país online."
+              },
+              {
+                "en": "Many places in Africa are not on the internet.",
+                "pt": "Muitos lugares na África não estão na internet."
+              },
+              {
+                "en": "The Wikimedia User Group Nigeria helps people with this.",
+                "pt": "O Grupo de Usuários Wikimedia Nigéria ajuda as pessoas com isso."
+              },
+              {
+                "en": "They work with Wikipedia and Wikimedia Commons.",
+                "pt": "Eles trabalham com a Wikipedia e o Wikimedia Commons."
+              }
+            ],
+            [
+              {
+                "en": "Wikimedia Commons is a site for free photos.",
+                "pt": "O Wikimedia Commons é um site para fotos gratuitas."
+              },
+              {
+                "en": "People can share and use these photos for free.",
+                "pt": "As pessoas podem compartilhar e usar essas fotos de graça."
+              },
+              {
+                "en": "The group works with the Lagos State Government.",
+                "pt": "O grupo trabalha com o Governo do Estado de Lagos."
+              },
+              {
+                "en": "They want to save the culture of the state.",
+                "pt": "Eles querem preservar a cultura do estado."
+              }
+            ],
+            [
+              {
+                "en": "The project has photo contests and writing events.",
+                "pt": "O projeto tem concursos de fotos e eventos de escrita."
+              },
+              {
+                "en": "Volunteers also hold edit-a-thons to improve Wikipedia pages.",
+                "pt": "Os voluntários também realizam edit-a-thons para melhorar as páginas da Wikipedia."
+              },
+              {
+                "en": "An edit-a-thon is a meeting to change information.",
+                "pt": "Um edit-a-thon é uma reunião para alterar informações."
+              },
+              {
+                "en": "Now people around the world can see Nigeria.",
+                "pt": "Agora as pessoas ao redor do mundo podem ver a Nigéria."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "online",
+              "pt": "na internet",
+              "example": "I study online every day."
+            },
+            {
+              "word": "share",
+              "pt": "compartilhar",
+              "example": "Can you share your photos?"
+            },
+            {
+              "word": "save",
+              "pt": "salvar/preservar",
+              "example": "We need to save the forest."
+            },
+            {
+              "word": "contests",
+              "pt": "concursos",
+              "example": "There are many photo contests."
+            },
+            {
+              "word": "hold",
+              "pt": "realizar/promover",
+              "example": "They hold a meeting today."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who wants to show Nigeria online?",
+              "options": [
+                "Students",
+                "Tourists",
+                "Volunteers"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que voluntários querem mostrar a Nigéria online."
+            },
+            {
+              "question": "What is Wikimedia Commons?",
+              "options": [
+                "A site for free photos",
+                "A news site",
+                "A social network"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o Wikimedia Commons é um site para fotos gratuitas."
+            },
+            {
+              "question": "Who does the group work with?",
+              "options": [
+                "Lagos State Government",
+                "Local schools",
+                "Private companies"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o grupo trabalha com o governo do estado de Lagos."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Volunteers are putting Nigeria on the internet",
+          "title_pt": "Voluntários estão colocando a Nigéria na internet",
+          "paragraphs": [
+            [
+              {
+                "en": "The Wikimedia User Group Nigeria is a group of volunteers who manage content on Wikipedia.",
+                "pt": "O Grupo de Usuários Wikimedia da Nigéria é um grupo de voluntários que gerencia conteúdo na Wikipedia."
+              },
+              {
+                "en": "These people work to make Nigeria more visible on the internet for everyone around the world.",
+                "pt": "Essas pessoas trabalham para tornar a Nigéria mais visível na internet para todos ao redor do mundo."
+              },
+              {
+                "en": "Africa is often underrepresented online because many people do not take the time to upload photos.",
+                "pt": "A África é frequentemente sub-representada online porque muitas pessoas não dedicam tempo para enviar fotos."
+              }
+            ],
+            [
+              {
+                "en": "In Lagos, over 70 percent of tourism sites need more media attention to be known.",
+                "pt": "Em Lagos, mais de 70 por cento dos locais turísticos precisam de mais atenção da mídia para serem conhecidos."
+              },
+              {
+                "en": "The group is working with the Lagos State Government to preserve the state's culture and heritage.",
+                "pt": "O grupo está trabalhando com o Governo do Estado de Lagos para preservar a cultura e o patrimônio do estado."
+              },
+              {
+                "en": "They use Wikimedia Commons, which is a website where anyone can share photos for free.",
+                "pt": "Eles usam o Wikimedia Commons, que é um site onde qualquer pessoa pode compartilhar fotos gratuitamente."
+              },
+              {
+                "en": "This platform allows schools and researchers to use high-quality images without paying any money.",
+                "pt": "Esta plataforma permite que escolas e pesquisadores usem imagens de alta qualidade sem pagar nenhum dinheiro."
+              }
+            ],
+            [
+              {
+                "en": "The project includes photo contests and edit-a-thons, which are events where people edit Wikipedia pages.",
+                "pt": "O projeto inclui concursos de fotos e edit-a-thons, que são eventos onde as pessoas editam páginas da Wikipedia."
+              },
+              {
+                "en": "They also place plaques at tourist sites with links to the related Wikipedia pages.",
+                "pt": "Eles também colocam placas em locais turísticos com links para as páginas da Wikipedia relacionadas."
+              },
+              {
+                "en": "In Abuja, the Igala Wikimedia Community taught people how to upload photos and audio files.",
+                "pt": "Em Abuja, a Comunidade Wikimedia Igala ensinou as pessoas como enviar fotos e arquivos de áudio."
+              },
+              {
+                "en": "More than 230 files were uploaded to show everyday life and rituals in Nigeria.",
+                "pt": "Mais de 230 arquivos foram enviados para mostrar a vida cotidiana e os rituais na Nigéria."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "underrepresented",
+              "pt": "sub-representados",
+              "example": "Women are underrepresented in science."
+            },
+            {
+              "word": "heritage",
+              "pt": "patrimônio",
+              "example": "The city wants to protect its heritage."
+            },
+            {
+              "word": "edit-a-thons",
+              "pt": "maratonas de edição",
+              "example": "They organized an edit-a-thon for history."
+            },
+            {
+              "word": "plaques",
+              "pt": "placas",
+              "example": "They put plaques on the buildings."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who manages content on Wikipedia in Nigeria?",
+              "options": [
+                "Students",
+                "Volunteers",
+                "Tourists"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que voluntários gerenciam o conteúdo."
+            },
+            {
+              "question": "Why is Africa often underrepresented online?",
+              "options": [
+                "Internet is slow",
+                "People don't upload photos",
+                "WiFi is expensive"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que muitas pessoas não tiram tempo para enviar fotos."
+            },
+            {
+              "question": "What can schools use from Wikimedia Commons?",
+              "options": [
+                "High-quality images",
+                "Video games",
+                "Free travel"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que escolas podem usar imagens de alta qualidade."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "new-tech-can-diagnose-4-deadly-diseases-in-an-hour",
+      "category": "Health",
+      "source": {
+        "name": "Futurity",
+        "title": "New tech can diagnose 4 deadly diseases in an hour",
+        "url": "https://www.futurity.org/new-tech-diagnoses-4-deadly-diseases-3357012",
+        "author": "Brandi Wampler-Notre Dame",
+        "published": "2026-12-22",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "A new test for four diseases",
+          "title_pt": "Um novo teste para quatro doenças",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers at Notre Dame make a new test.",
+                "pt": "Pesquisadores da Notre Dame criam um novo teste."
+              },
+              {
+                "en": "The test finds four different diseases.",
+                "pt": "O teste encontra quatro doenças diferentes."
+              },
+              {
+                "en": "It finds cancer and Alzheimer's disease.",
+                "pt": "Ele encontra câncer e a doença de Alzheimer."
+              },
+              {
+                "en": "The test uses a small amount of blood.",
+                "pt": "O teste usa uma pequena quantidade de sangue."
+              },
+              {
+                "en": "It works in only one hour.",
+                "pt": "Ele funciona em apenas uma hora."
+              }
+            ],
+            [
+              {
+                "en": "The test looks for tiny parts in blood.",
+                "pt": "O teste procura por partes minúsculas no sangue."
+              },
+              {
+                "en": "These parts show signs of sickness.",
+                "pt": "Essas partes mostram sinais de doença."
+              },
+              {
+                "en": "The test is very fast and cheap.",
+                "pt": "O teste é muito rápido e barato."
+              },
+              {
+                "en": "It is very accurate for patients.",
+                "pt": "Ele é muito preciso para os pacientes."
+              },
+              {
+                "en": "Early tests help people live longer.",
+                "pt": "Testes precoces ajudam as pessoas a viverem mais."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "researchers",
+              "pt": "pesquisadores",
+              "example": "The researchers study plants."
+            },
+            {
+              "word": "diseases",
+              "pt": "doenças",
+              "example": "Some diseases are common."
+            },
+            {
+              "word": "amount",
+              "pt": "quantidade",
+              "example": "I need a small amount of water."
+            },
+            {
+              "word": "tiny",
+              "pt": "minúsculas",
+              "example": "The insects are tiny."
+            },
+            {
+              "word": "signs",
+              "pt": "sinais",
+              "example": "There are signs of rain."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who made a new test?",
+              "options": [
+                "Researchers",
+                "Doctors",
+                "Patients"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que pesquisadores fizeram um novo teste."
+            },
+            {
+              "question": "What does the test find?",
+              "options": [
+                "Four diseases",
+                "Three diseases",
+                "Five diseases"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o teste encontra quatro doenças diferentes."
+            },
+            {
+              "question": "How much blood does it use?",
+              "options": [
+                "No blood",
+                "A lot of blood",
+                "A small amount"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o teste usa uma pequena quantidade de sangue."
+            }
+          ]
+        },
+        "A2": {
+          "title": "New blood test finds four diseases",
+          "title_pt": "Novo exame de sangue encontra quatro doenças",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers at the University of Notre Dame created a new technology.",
+                "pt": "Pesquisadores da Universidade de Notre Dame criaram uma nova tecnologia."
+              },
+              {
+                "en": "This platform can find four different diseases in one hour.",
+                "pt": "Esta plataforma pode encontrar quatro doenças diferentes em uma hora."
+              },
+              {
+                "en": "The test looks for cancer and Alzheimer’s disease in blood.",
+                "pt": "O teste procura por câncer e doença de Alzheimer no sangue."
+              },
+              {
+                "en": "The team used small blood samples from many different people.",
+                "pt": "A equipe usou pequenas amostras de sangue de muitas pessoas diferentes."
+              }
+            ],
+            [
+              {
+                "en": "The technology detects tiny particles called exosomes in the blood.",
+                "pt": "A tecnologia detecta partículas minúsculas chamadas exossomos no sangue."
+              },
+              {
+                "en": "Exosomes carry proteins that show signs of a disease early.",
+                "pt": "Exossomos carregam proteínas que mostram sinais de uma doença cedo."
+              },
+              {
+                "en": "The lab made special spheres with antibodies and bright lights.",
+                "pt": "O laboratório fez esferas especiais com anticorpos e luzes brilhantes."
+              },
+              {
+                "en": "These spheres lock onto the proteins when they find them.",
+                "pt": "Essas esferas se prendem às proteínas quando as encontram."
+              }
+            ],
+            [
+              {
+                "en": "A computer program watches the movement of these small spheres.",
+                "pt": "Um programa de computador observa o movimento dessas pequenas esferas."
+              },
+              {
+                "en": "The program tells the researchers if a disease is present.",
+                "pt": "O programa diz aos pesquisadores se uma doença está presente."
+              },
+              {
+                "en": "The test is very accurate and it is also very fast.",
+                "pt": "O teste é muito preciso e também é muito rápido."
+              },
+              {
+                "en": "Professor Chang says this helps patients have a better chance.",
+                "pt": "O professor Chang diz que isso ajuda os pacientes a terem uma chance melhor."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "samples",
+              "pt": "amostras",
+              "example": "The doctor took three blood samples."
+            },
+            {
+              "word": "spheres",
+              "pt": "esferas",
+              "example": "The children played with small spheres."
+            },
+            {
+              "word": "antibodies",
+              "pt": "anticorpos",
+              "example": "The body makes antibodies to fight germs."
+            },
+            {
+              "word": "accurate",
+              "pt": "preciso",
+              "example": "The new clock is very accurate."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who created the new technology?",
+              "options": [
+                "Doctors",
+                "Patients",
+                "Researchers"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que pesquisadores criaram a tecnologia."
+            },
+            {
+              "question": "What can the platform find in one hour?",
+              "options": [
+                "Three diseases",
+                "Four diseases",
+                "Five diseases"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a plataforma pode encontrar quatro doenças em uma hora."
+            },
+            {
+              "question": "How does the technology detect diseases?",
+              "options": [
+                "By looking for vitamins",
+                "By looking for cells",
+                "By looking for exosomes"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a tecnologia detecta partículas chamadas exossomos."
+            }
+          ]
+        },
+        "B1": {
+          "title": "New blood test detects four deadly diseases",
+          "title_pt": "Novo exame de sangue detecta quatro doenças fatais",
+          "paragraphs": [
+            [
+              {
+                "en": "A new diagnostic platform can identify four different diseases using only a small blood sample.",
+                "pt": "Uma nova plataforma de diagnóstico pode identificar quatro doenças diferentes usando apenas uma pequena amostra de sangue."
+              },
+              {
+                "en": "The technology was developed by a team of researchers at the University of Notre Dame.",
+                "pt": "A tecnologia foi desenvolvida por uma equipe de pesquisadores na Universidade de Notre Dame."
+              },
+              {
+                "en": "This platform can screen for colorectal cancer, glioblastoma, pancreatic cancer, and Alzheimer’s disease.",
+                "pt": "Esta plataforma pode fazer a triagem de câncer colorretal, glioblastoma, câncer de pâncreas e doença de Alzheimer."
+              }
+            ],
+            [
+              {
+                "en": "The researchers tested the platform using 87 plasma samples from healthy people and sick patients.",
+                "pt": "Os pesquisadores testaram a plataforma usando 87 amostras de plasma de pessoas saudáveis e pacientes doentes."
+              },
+              {
+                "en": "The results showed that the platform was 90 to 99% accurate for each disease type.",
+                "pt": "Os resultados mostraram que a plataforma teve entre 90% e 99% de precisão para cada tipo de doença."
+              },
+              {
+                "en": "The system works by detecting exosomes, which are tiny particles found in the human blood.",
+                "pt": "O sistema funciona detectando exossomos, que são pequenas partículas encontradas no sangue humano."
+              },
+              {
+                "en": "These particles carry proteins that can provide an early indication of a serious medical condition.",
+                "pt": "Essas partículas carregam proteínas que podem fornecer uma indicação precoce de uma condição médica grave."
+              }
+            ],
+            [
+              {
+                "en": "The team created immunojanus particles, which are tiny spheres with two different halves.",
+                "pt": "A equipe criou partículas immunojanus, que são pequenas esferas com duas metades diferentes."
+              },
+              {
+                "en": "One half has antibodies and the other half is fluorescent to signal the presence of disease.",
+                "pt": "Uma metade possui anticorpos e a outra metade é fluorescente para sinalizar a presença da doença."
+              },
+              {
+                "en": "The blood is mixed with these particles for 10 to 60 minutes before the analysis.",
+                "pt": "O sangue é misturado com essas partículas por 10 a 60 minutos antes da análise."
+              },
+              {
+                "en": "A computer program analyzes the random movement of the particles to find disease markers.",
+                "pt": "Um programa de computador analisa o movimento aleatório das partículas para encontrar marcadores de doenças."
+              }
+            ],
+            [
+              {
+                "en": "Professor Hsueh-Chia Chang says that early screening may help patients have a better chance.",
+                "pt": "O professor Hsueh-Chia Chang diz que a triagem precoce pode ajudar os pacientes a terem uma chance melhor."
+              },
+              {
+                "en": "The researchers designed this method to be both very fast and low-cost for medical use.",
+                "pt": "Os pesquisadores projetaram este método para ser tanto muito rápido quanto de baixo custo para uso médico."
+              },
+              {
+                "en": "The study was funded by the National Institutes of Health and published in a medical journal.",
+                "pt": "O estudo foi financiado pelos Institutos Nacionais de Saúde e publicado em um periódico médico."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "screen",
+              "pt": "rastrear",
+              "example": "Doctors screen patients for viruses."
+            },
+            {
+              "word": "accurate",
+              "pt": "preciso",
+              "example": "The new clock is very accurate."
+            },
+            {
+              "word": "markers",
+              "pt": "marcadores",
+              "example": "The test looks for disease markers."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What can the new platform identify?",
+              "options": [
+                "Three common colds",
+                "Five different viruses",
+                "Four deadly diseases"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a plataforma pode identificar quatro doenças mortais."
+            },
+            {
+              "question": "Who developed the technology?",
+              "options": [
+                "A team of researchers",
+                "A large company",
+                "A group of doctors"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que a tecnologia foi desenvolvida por uma equipe de pesquisadores."
+            },
+            {
+              "question": "How accurate was the platform?",
+              "options": [
+                "95 to 100%",
+                "90 to 99%",
+                "70 to 80%"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a plataforma foi de 90 a 99% precisa."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "yusef-komunyakaas-lifetime-in-poetry-the-2026-rebekah",
+      "category": "Culture",
+      "source": {
+        "name": "Library of Congress",
+        "title": "Yusef Komunyakaa’s Lifetime in Poetry: The 2026 Rebekah Johnson Bobbitt National Prize for Poetry",
+        "url": "https://blogs.loc.gov/loc/2026/12/yusef-komunyakaas-lifetime-in-poetry-the-2026-rebekah-johnson-bobbitt-national-prize-for-poetry",
+        "author": "Neely Tucker",
+        "published": "2026-12-16",
+        "license": "uso livre com crédito",
+        "license_url": "https://blogs.loc.gov/?p=2"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "A poet wins a big prize",
+          "title_pt": "Um poeta ganha um grande prêmio",
+          "paragraphs": [
+            [
+              {
+                "en": "Yusef Komunyakaa is a famous American poet.",
+                "pt": "Yusef Komunyakaa é um famoso poeta americano."
+              },
+              {
+                "en": "The Library of Congress gives him the award.",
+                "pt": "A Biblioteca do Congresso lhe dá o prêmio."
+              },
+              {
+                "en": "He writes poems about his life and war.",
+                "pt": "Ele escreve poemas sobre sua vida e guerra."
+              }
+            ],
+            [
+              {
+                "en": "He talks to a big crowd at the library.",
+                "pt": "Ele fala para uma grande multidão na biblioteca."
+              },
+              {
+                "en": "He reads a poem about a tree and a bullet.",
+                "pt": "Ele lê um poema sobre uma árvore e uma bala."
+              },
+              {
+                "en": "The committee likes his beautiful and sad words.",
+                "pt": "O comitê gosta de suas palavras bonitas e tristes."
+              },
+              {
+                "en": "He also works as a teacher at many schools.",
+                "pt": "Ele também trabalha como professor em muitas escolas."
+              },
+              {
+                "en": "He is a very important man in American poetry.",
+                "pt": "Ele é um homem muito importante na poesia americana."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "award",
+              "pt": "prêmio",
+              "example": "He won a gold award."
+            },
+            {
+              "word": "crowd",
+              "pt": "multidão",
+              "example": "The crowd is very big."
+            },
+            {
+              "word": "bullet",
+              "pt": "bala",
+              "example": "The bullet is small."
+            },
+            {
+              "word": "beautiful",
+              "pt": "bonito",
+              "example": "The flower is beautiful."
+            },
+            {
+              "word": "poetry",
+              "pt": "poesia",
+              "example": "I love American poetry."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who is Yusef Komunyakaa?",
+              "options": [
+                "A famous teacher",
+                "A famous American poet",
+                "A famous soldier"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que Yusef Komunyakaa é um famoso poeta americano."
+            },
+            {
+              "question": "What does the Library of Congress give him?",
+              "options": [
+                "The award",
+                "A new book",
+                "A big school"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que a Biblioteca do Congresso dá a ele o prêmio."
+            },
+            {
+              "question": "What does he talk about at the library?",
+              "options": [
+                "A big crowd",
+                "A new tree",
+                "A small group"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que ele fala para uma grande multidão na biblioteca."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Yusef Komunyakaa wins a big poetry prize",
+          "title_pt": "Yusef Komunyakaa ganha um grande prêmio de poesia",
+          "paragraphs": [
+            [
+              {
+                "en": "Yusef Komunyakaa received a special prize for his poetry.",
+                "pt": "Yusef Komunyakaa recebeu um prêmio especial por sua poesia."
+              },
+              {
+                "en": "The Library of Congress gave him this award last week.",
+                "pt": "A Biblioteca do Congresso deu a ele este prêmio na semana passada."
+              },
+              {
+                "en": "He won the prize for his long life of work.",
+                "pt": "Ele ganhou o prêmio por sua longa vida de trabalho."
+              }
+            ],
+            [
+              {
+                "en": "The poet spoke and read poems at the event.",
+                "pt": "O poeta falou e leu poemas no evento."
+              },
+              {
+                "en": "He wrote about his childhood and the Vietnam War.",
+                "pt": "Ele escreveu sobre sua infância e a Guerra do Vietnã."
+              },
+              {
+                "en": "His books have many different styles and beautiful words.",
+                "pt": "Seus livros têm muitos estilos diferentes e palavras bonitas."
+              },
+              {
+                "en": "He also worked as a professor at many universities.",
+                "pt": "Ele também trabalhou como professor em muitas universidades."
+              }
+            ],
+            [
+              {
+                "en": "The prize money is ten thousand dollars for the poet.",
+                "pt": "O dinheiro do prêmio é de dez mil dólares para o poeta."
+              },
+              {
+                "en": "The family of Rebekah Johnson Bobbitt created this prize.",
+                "pt": "A família de Rebekah Johnson Bobbitt criou este prêmio."
+              },
+              {
+                "en": "They started the award in 1990 for American poets.",
+                "pt": "Eles começaram o prêmio em 1990 para poetas americanos."
+              },
+              {
+                "en": "A committee chose him because his work is very influential.",
+                "pt": "Um comitê o escolheu porque seu trabalho é muito influente."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "poetry",
+              "pt": "poesia",
+              "example": "I love reading poetry in the morning."
+            },
+            {
+              "word": "award",
+              "pt": "prêmio",
+              "example": "She received an award for her art."
+            },
+            {
+              "word": "childhood",
+              "pt": "infância",
+              "example": "He has many photos of his childhood."
+            },
+            {
+              "word": "styles",
+              "pt": "estilos",
+              "example": "The house has many different styles."
+            },
+            {
+              "word": "money",
+              "pt": "dinheiro",
+              "example": "He needs some money for the bus."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who received a special prize?",
+              "options": [
+                "A committee",
+                "Rebekah Johnson",
+                "Yusef Komunyakaa"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que Yusef Komunyakaa recebeu um prêmio especial."
+            },
+            {
+              "question": "When did he receive the award?",
+              "options": [
+                "Last week",
+                "Last month",
+                "In 1990"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que ele recebeu o prêmio na semana passada."
+            },
+            {
+              "question": "What did he write about?",
+              "options": [
+                "His books",
+                "Childhood and the Vietnam War",
+                "His family"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que ele escreveu sobre sua infância e a Guerra do Vietnã."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Yusef Komunyakaa receives a national poetry prize",
+          "title_pt": "Yusef Komunyakaa recebe um prêmio nacional de poesia",
+          "paragraphs": [
+            [
+              {
+                "en": "Yusef Komunyakaa received the 2026 Rebekah Johnson Bobbitt National Prize for Poetry.",
+                "pt": "Yusef Komunyakaa recebeu o Prêmio Nacional de Poesia Rebekah Johnson Bobbitt de 2026."
+              },
+              {
+                "en": "The award was given for his lifetime of work over the past fifty years.",
+                "pt": "O prêmio foi concedido por sua obra de uma vida ao longo dos últimos cinquenta anos."
+              },
+              {
+                "en": "The event took place at the Library of Congress in the Jefferson Building.",
+                "pt": "O evento ocorreu na Biblioteca do Congresso no Edifício Jefferson."
+              },
+              {
+                "en": "Komunyakaa read several poems and spoke on stage with fellow poet Dante Micheaux.",
+                "pt": "Komunyakaa leu vários poemas e falou no palco com o colega poeta Dante Micheaux."
+              }
+            ],
+            [
+              {
+                "en": "His books often focus on his childhood in the South during the segregation.",
+                "pt": "Seus livros frequentemente focam em sua infância no Sul durante a segregação."
+              },
+              {
+                "en": "He also wrote about his personal experiences while serving in the Vietnam War.",
+                "pt": "Ele também escreveu sobre suas experiências pessoais enquanto servia na Guerra do Vietnã."
+              },
+              {
+                "en": "The committee praised his work for its deep attention to jazz and rhythm.",
+                "pt": "O comitê elogiou seu trabalho pela profunda atenção ao jazz e ao ritmo."
+              },
+              {
+                "en": "The committee said his writing shows a unique beauty in violent historical corners.",
+                "pt": "O comitê disse que sua escrita mostra uma beleza única em cantos históricos violentos."
+              }
+            ],
+            [
+              {
+                "en": "The prize was created by the family of Rebekah Johnson Bobbitt.",
+                "pt": "O prêmio foi criado pela família de Rebekah Johnson Bobbitt."
+              },
+              {
+                "en": "It is given every other year to an American poet for major achievements.",
+                "pt": "Ele é concedido a cada dois anos a um poeta americano por grandes conquistas."
+              },
+              {
+                "en": "Komunyakaa has also won the Pulitzer Prize for Poetry in 1994.",
+                "pt": "Komunyakaa também ganhou o Prêmio Pulitzer de Poesia em 1994."
+              },
+              {
+                "en": "He has had a distinguished career as a professor and a chancellor.",
+                "pt": "Ele teve uma carreira distinta como professor e chanceler."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "lifetime",
+              "pt": "carreira inteira",
+              "example": "She dedicated her lifetime to music."
+            },
+            {
+              "word": "fellow",
+              "pt": "colega",
+              "example": "He spoke with a fellow student."
+            },
+            {
+              "word": "praised",
+              "pt": "elogiou",
+              "example": "The teacher praised my essay."
+            },
+            {
+              "word": "corners",
+              "pt": "ângulos",
+              "example": "The room has many dark corners."
+            },
+            {
+              "word": "achievements",
+              "pt": "conquistas",
+              "example": "She won many awards for her achievements."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What award did Yusef Komunyakaa receive?",
+              "options": [
+                "Lifetime Achievement Award",
+                "National Prize for Poetry",
+                "Pulitzer Prize"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que ele recebeu o National Prize for Poetry."
+            },
+            {
+              "question": "Where did the event take place?",
+              "options": [
+                "Library of Congress",
+                "Jefferson Building",
+                "Southern Library"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o evento ocorreu na Library of Congress."
+            },
+            {
+              "question": "What did the committee praise his work for?",
+              "options": [
+                "violent stories",
+                "attention to jazz and rhythm",
+                "historical facts"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o comitê elogiou sua atenção ao jazz e ao ritmo."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

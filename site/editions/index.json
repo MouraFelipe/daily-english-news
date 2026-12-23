@@ -1,6 +1,32 @@
 {
   "editions": [
     {
+      "date": "2026-12-23",
+      "articles": [
+        {
+          "id": "from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria",
+          "category": "Technology",
+          "title": "Volunteers put Nigeria on the internet",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online"
+        },
+        {
+          "id": "new-tech-can-diagnose-4-deadly-diseases-in-an-hour",
+          "category": "Health",
+          "title": "New blood test finds four diseases",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/new-tech-diagnoses-4-deadly-diseases-3357012"
+        },
+        {
+          "id": "yusef-komunyakaas-lifetime-in-poetry-the-2026-rebekah",
+          "category": "Culture",
+          "title": "Yusef Komunyakaa wins a big poetry prize",
+          "source": "Library of Congress",
+          "url": "https://blogs.loc.gov/loc/2026/12/yusef-komunyakaas-lifetime-in-poetry-the-2026-rebekah-johnson-bobbitt-national-prize-for-poetry"
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "articles": [
         {
