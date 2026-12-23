@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore: ["site/editions/**"]
   workflow_dispatch:
 
 permissions:
@@ -19,9 +20,10 @@ jobs:
         with:
           python-version: "3.13"
 
-      - run: pip install -r requirements-dev.txt
+      - run: pip install --quiet -r requirements-dev.txt
 
-      - run: python -m pytest -q
+      - name: Programa e site (no Chrome que já vem na máquina)
+        run: python -m pytest -q
 
   fontes:
     name: Fontes no ar
@@ -33,7 +35,7 @@ jobs:
         with:
           python-version: "3.13"
 
-      - run: pip install -r requirements.txt
+      - run: pip install --quiet -r requirements.txt
 
       - name: Ler os feeds de verdade (sem IA e sem gravar nada)
         run: python -m pipeline --check
