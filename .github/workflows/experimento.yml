@@ -6,19 +6,16 @@ permissions:
   contents: read
 jobs:
   reconhecimento:
-    strategy:
-      matrix:
-        maquina: [ubuntu-24.04-arm, ubuntu-latest]
-    runs-on: ${{ matrix.maquina }}
+    runs-on: ubuntu-24.04-arm
     steps:
-      - name: Maquina e modelos
+      - name: Arquivos do llama.cpp
         run: |
-          lscpu | grep -E 'Model name|^CPU\(s\)|Flags|BIOS Model' | cut -c1-900
-          free -m | head -2; df -h / /mnt 2>/dev/null
-          if [ "${{ matrix.maquina }}" = "ubuntu-latest" ]; then exit 0; fi
-          curl -sS https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | jq -r '.tag_name, .published_at, (.assets[] | select(.name|test("ubuntu")) | "\(.name) \(.size) \(.digest)")'
-          for r in unsloth/gemma-4-12B-it-qat-GGUF unsloth/gemma-4-12B-it-GGUF unsloth/gemma-4-E4B-it-qat-GGUF unsloth/gemma-4-E4B-it-GGUF unsloth/gemma-4-26B-A4B-it-qat-GGUF unsloth/gemma-4-26B-A4B-it-GGUF google/gemma-4-12B-it-qat-q4_0-gguf google/gemma-4-26B-A4B-it-qat-q4_0-gguf ggml-org/gemma-4-12B-it-GGUF unsloth/Qwen3.5-9B-GGUF unsloth/Qwen4-35B-A3B-GGUF LiquidAI/LFM2.5-8B-A1B-GGUF ggml-org/gpt-oss-20b-GGUF; do
-            echo "=== $r"
-            curl -sS "https://huggingface.co/api/models/$r/tree/main?recursive=true" | jq -r 'if type=="array" then (.[] | select(.path|test("gguf$")) | "\(.path) \((.size/1e9*100|round)/100)GB") else tostring end' | grep -vE 'BF16|F16|F32|Q8|Q6|Q5|00[0-9]-of' | head -24
-          done
-          for q in "gemma-4-12B-it-qat" "gemma-4-26B-A4B-it-qat" "Qwen4" "Qwen3.8"; do echo "### busca $q"; curl -sS "https://huggingface.co/api/models?search=$q&filter=gguf&sort=downloads&direction=-1&limit=8" | jq -r '.[]|"\(.id) \(.downloads)"'; done
+          curl -sS "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6" | jq -r '.[] | "## \(.tag_name) \(.published_at) pre=\(.prerelease) n=\(.assets|length)"'
+          curl -sS "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6" | jq -r '[.[]|select((.assets|length)>5)][0] | .tag_name, (.assets[] | "\(.name) \(.size) \(.digest)")' | grep -viE 'windows|win-|macos|xcframework'
+          curl -sS "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf/tree/main" | jq -r '.[] | "\(.path) \(.size) \(.lfs.oid)"'
+          curl -sS "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
+          curl -sS "https://huggingface.co/api/models/google/gemma-4-26B-A4B-it-qat-q4_0-gguf" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
+          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
+          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF/tree/main" | jq -r '.[] | select(.path|test("Q3_K_M|IQ3_S|IQ4_NL")) | "\(.path) \(.size) \(.lfs.oid)"'
+          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-12B-it-qat-GGUF/tree/main" | jq -r '.[] | "\(.path) \(.size) \(.lfs.oid)"'
+          pip download llama-cpp-python --no-deps --no-binary :all: -q -d /tmp/x 2>&1 | tail -1 || true
