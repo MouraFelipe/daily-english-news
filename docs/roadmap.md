@@ -6,38 +6,34 @@ Cada etapa deve produzir algo utilizável e testável antes de ampliar o escopo.
 - [x] Registrar objetivo e proposta de valor.
 - [x] Definir arquitetura inicial.
 - [x] Registrar etapas de evolução.
-- [ ] Escolher fontes e verificar termos de uso.
-- [ ] Definir critérios de aceitação do MVP.
+- [x] Escolher fontes e verificar termos de uso.
+- [x] Definir critérios de aceitação do MVP.
 
 ## Fase 1 — MVP de leitura
-- [ ] Criar backend FastAPI.
-- [ ] Configurar SQLite.
-- [ ] Implementar cadastro de fontes RSS.
-- [ ] Coletar metadados.
-- [ ] Implementar deduplicação.
-- [ ] Criar listagem e detalhe de notícia.
-- [ ] Exibir fonte, data e link original.
-- [ ] Criar testes de coleta e normalização.
+- [x] Coletar notícias por RSS, com origem rastreável e sem repetições.
+- [x] Adaptar para A1, A2 e B1 com IA aberta, sem chave.
+- [x] Conferir automaticamente cada texto antes de publicar.
+- [x] Mostrar as notícias do dia, com troca de nível e edições anteriores.
+- [x] Tradução por frase, vocabulário e perguntas com correção.
+- [x] Leitura em voz alta com a voz do aparelho.
+- [x] Funcionar como aplicativo no celular e abrir sem internet.
+- [x] Gerar e publicar a edição todo dia, automaticamente.
 
-**Critério de saída:** coletar e exibir notícias de fontes configuradas, com origem rastreável e sem duplicações óbvias.
+**Critério de saída:** sete dias seguidos com edição nova no ar, sem intervenção.
 
 ## Fase 2 — Conteúdo para estudo
-- [ ] Definir critérios de adaptação A1, A2 e B1.
-- [ ] Salvar versões adaptadas separadamente.
-- [ ] Criar vocabulário contextualizado.
-- [ ] Gerar perguntas de compreensão.
-- [ ] Permitir tradução opcional.
-- [ ] Criar revisão/aprovação editorial.
-- [ ] Validar qualidade linguística.
+- [ ] Avaliar a qualidade dos textos depois de duas semanas de uso.
+- [ ] Salvar palavras para revisar depois.
+- [ ] Revisão espaçada do vocabulário.
+- [ ] Mostrar o progresso: notícias lidas e acertos por nível.
+- [ ] Botão para avisar de erro em uma notícia.
 
-## Fase 3 — Leitor de áudio
-- [ ] Selecionar mecanismo Text-to-Speech.
-- [ ] Gerar áudio de texto aprovado.
-- [ ] Armazenar arquivo e metadados.
-- [ ] Implementar player e velocidade.
-- [ ] Verificar pronúncia, naturalidade e custo.
+## Fase 3 — Áudio gravado
+- [ ] Escolher uma voz aberta e de boa qualidade.
+- [ ] Gerar o áudio junto com a edição.
+- [ ] Usar a voz do aparelho só quando o áudio não existir.
 
-**Critério de saída:** áudio reproduzível várias vezes sem nova geração.
+**Critério de saída:** áudio igual em qualquer aparelho, reproduzível várias vezes sem nova geração.
 
 ## Fase 4 — Redação com IA
 - [ ] Definir formato de roteiro.
@@ -58,6 +54,7 @@ Cada etapa deve produzir algo utilizável e testável antes de ampliar o escopo.
 ## Fora do MVP inicial
 - Aplicativos nativos.
 - Personalização avançada.
+- Contas de usuário e sincronização entre aparelhos.
 - Podcast com múltiplas vozes.
 - Recomendação avançada.
 - Publicação automática em plataformas externas.
