@@ -34,7 +34,7 @@ def print_picks(picks: list[Article]) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m pipeline", description="Gera a edição do dia do Daily English News.")
+    parser = argparse.ArgumentParser(prog="python -m pipeline", description="Gera a edição do dia do English News.")
     parser.add_argument("--check", action="store_true", help="só testa as fontes; não chama a IA nem grava nada")
     parser.add_argument("--force", action="store_true", help="refaz a edição de hoje mesmo se ela já existir")
     options = parser.parse_args(argv)

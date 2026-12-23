@@ -13,7 +13,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
 
-USER_AGENT = "daily-english-news/1.0 (+https://github.com/MouraFelipe/daily-english-news)"
+USER_AGENT = "english-news/1.0 (+https://github.com/MouraFelipe/english-news)"
 TIMEOUT_SECONDS = 30
 MAX_FEED_BYTES = 15 * 1024 * 1024
 

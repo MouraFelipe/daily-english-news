@@ -79,7 +79,7 @@ SCHEMA = _object(
     levels=_object(**{level: _LEVEL_SCHEMA for level in LEVELS}),
 )
 
-SYSTEM_PROMPT = f"""You are the editor of a daily newspaper for Brazilian learners of English.
+SYSTEM_PROMPT = f"""You are the editor of a news site for Brazilian learners of English.
 You rewrite one real news story at three CEFR levels and prepare short study material for it.
 
 FACTS

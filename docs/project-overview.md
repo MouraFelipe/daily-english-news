@@ -1,7 +1,7 @@
 # Visão do produto
 
 ## Resumo
-O Daily English News será uma aplicação web para aprender inglês por meio de notícias. A experiência combinará leitura graduada, vocabulário, compreensão textual e, futuramente, áudio e episódios em formato de podcast.
+O English News será uma aplicação web para aprender inglês por meio de notícias. A experiência combinará leitura graduada, vocabulário, compreensão textual e, futuramente, áudio e episódios em formato de podcast.
 
 A referência inicial de experiência é o News in Levels: uma mesma notícia pode ser apresentada em versões com complexidade linguística diferente.
 

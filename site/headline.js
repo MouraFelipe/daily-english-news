@@ -30,7 +30,7 @@ function widthOf(text, stretch = 100) {
 // quanto a letra consegue encolher e alargar em relação à largura normal
 function limits() {
   if (!elasticity) {
-    const sample = "The daily news in simple English";
+    const sample = "Real news stories in simple English";
     const normal = widthOf(sample);
     elasticity = STRETCH.map((stretch) => widthOf(sample, stretch) / normal);
   }

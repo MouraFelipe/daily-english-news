@@ -1,1 +1,1 @@
-"""Daily English News: coleta, adaptação e montagem da edição do dia."""
+"""English News: coleta, adaptação e montagem da edição do dia."""

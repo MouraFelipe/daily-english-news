@@ -1,4 +1,4 @@
-# Daily English News
+# English News
 
 Plataforma de aprendizado de inglês baseada em notícias reais, com textos adaptados por nível, vocabulário, exercícios e conteúdo em áudio.
 

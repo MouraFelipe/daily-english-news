@@ -14,14 +14,14 @@ let leave = () => {}; // o que precisa parar ao sair da página atual (a leitura
 const memory = {
   read(key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(`daily-english-news:${key}`)) ?? fallback;
+      return JSON.parse(localStorage.getItem(`english-news:${key}`)) ?? fallback;
     } catch {
       return fallback;
     }
   },
   write(key, value) {
     try {
-      localStorage.setItem(`daily-english-news:${key}`, JSON.stringify(value));
+      localStorage.setItem(`english-news:${key}`, JSON.stringify(value));
     } catch {
       // sem armazenamento (aba anônima, por exemplo) o site só não lembra as escolhas
     }
@@ -501,7 +501,7 @@ async function render({ animate = false, top = false, keepFocus = null } = {}) {
   if (moved) scrollPositions.set(shown, window.scrollY);
 
   let content;
-  let title = "Daily English News";
+  let title = "English News";
   try {
     const [{ editions }] = await Promise.all([load("index"), headlineFont().catch(() => null)]);
     const entry = editions.find((item) => item.date === address.slice(0, 10)) ?? editions[0];
@@ -516,7 +516,7 @@ async function render({ animate = false, top = false, keepFocus = null } = {}) {
       const article = edition.articles.find((item) => `${edition.date}-${item.id}` === address);
       dateLine.textContent = englishDate(edition.date);
       content = article ? articlePage(edition, article) : frontPage(edition, editions);
-      if (article) title = `${article.levels[settings.level].title} | Daily English News`;
+      if (article) title = `${article.levels[settings.level].title} | English News`;
     }
   } catch (error) {
     if (turn !== renders) return;
