@@ -1,0 +1,1088 @@
+{
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "id": "these-deer-glow-under-the-right-light",
+      "category": "Science",
+      "source": {
+        "name": "Futurity",
+        "title": "These deer glow under the right light",
+        "url": "https://www.futurity.org/white-tailed-deer-glow-3356612",
+        "author": "Savannah Peat - U. Georgia",
+        "published": "2026-12-21",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Claude",
+      "levels": {
+        "A1": {
+          "title": "These deer can glow",
+          "title_pt": "Estes cervos conseguem brilhar",
+          "paragraphs": [
+            [
+              {
+                "en": "White-tailed deer are animals with a secret.",
+                "pt": "Os cervos-de-cauda-branca são animais com um segredo."
+              },
+              {
+                "en": "Parts of their body glow under ultraviolet light.",
+                "pt": "Partes do corpo deles brilham sob luz ultravioleta."
+              },
+              {
+                "en": "Scientists in Georgia, in the United States, study these deer.",
+                "pt": "Cientistas da Geórgia, nos Estados Unidos, estudam esses cervos."
+              },
+              {
+                "en": "They look at 48 deer with a special light.",
+                "pt": "Eles observam 48 cervos com uma luz especial."
+              }
+            ],
+            [
+              {
+                "en": "The tail is very bright.",
+                "pt": "A cauda é muito brilhante."
+              },
+              {
+                "en": "Parts of the back legs and feet are bright too.",
+                "pt": "Partes das pernas de trás e das patas também são brilhantes."
+              },
+              {
+                "en": "Old deer glow more than young deer.",
+                "pt": "Os cervos mais velhos brilham mais do que os jovens."
+              },
+              {
+                "en": "In the fall, the glow is strong.",
+                "pt": "No outono, o brilho é forte."
+              },
+              {
+                "en": "In the winter, it is weak.",
+                "pt": "No inverno, ele é fraco."
+              },
+              {
+                "en": "Maybe the light helps deer talk to other deer.",
+                "pt": "Talvez a luz ajude os cervos a se comunicar com outros cervos."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "tail",
+              "pt": "cauda, rabo",
+              "example": "My dog has a short tail."
+            },
+            {
+              "word": "deer",
+              "pt": "cervo, veado",
+              "example": "I can see two deer in the park."
+            },
+            {
+              "word": "glow",
+              "pt": "brilhar",
+              "example": "Some stars glow at night."
+            },
+            {
+              "word": "bright",
+              "pt": "brilhante, claro",
+              "example": "The sun is very bright today."
+            },
+            {
+              "word": "fall",
+              "pt": "outono",
+              "example": "Many trees are orange in the fall."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What glows under the light?",
+              "options": [
+                "Parts of the deer's body",
+                "The trees in Georgia",
+                "The scientists' clothes"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que partes do corpo dos cervos brilham sob luz ultravioleta."
+            },
+            {
+              "question": "When is the glow strong?",
+              "options": [
+                "In the fall",
+                "In the summer",
+                "In the winter"
+              ],
+              "answer": 0,
+              "explanation_pt": "No outono o brilho é forte; no inverno ele é fraco."
+            },
+            {
+              "question": "Which deer glow more?",
+              "options": [
+                "Small deer",
+                "Old deer",
+                "Young deer"
+              ],
+              "answer": 1,
+              "explanation_pt": "Os cervos mais velhos brilham mais do que os jovens."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Scientists find that deer glow under special light",
+          "title_pt": "Cientistas descobrem que cervos brilham sob uma luz especial",
+          "paragraphs": [
+            [
+              {
+                "en": "Scientists at the University of Georgia studied 48 white-tailed deer.",
+                "pt": "Cientistas da Universidade da Geórgia estudaram 48 cervos-de-cauda-branca."
+              },
+              {
+                "en": "They used ultraviolet light, and some parts of the animals started to glow.",
+                "pt": "Eles usaram luz ultravioleta, e algumas partes dos animais começaram a brilhar."
+              },
+              {
+                "en": "The brightest parts were the tail, the back legs and the area between the toes.",
+                "pt": "As partes mais brilhantes foram a cauda, as pernas de trás e a área entre os dedos."
+              }
+            ],
+            [
+              {
+                "en": "The glow changed with the season and the age of the deer.",
+                "pt": "O brilho mudou conforme a estação do ano e a idade do cervo."
+              },
+              {
+                "en": "It was strongest in the fall and weakest in the winter.",
+                "pt": "Ele foi mais forte no outono e mais fraco no inverno."
+              },
+              {
+                "en": "Older deer were also brighter than younger deer.",
+                "pt": "Os cervos mais velhos também eram mais brilhantes do que os mais novos."
+              }
+            ],
+            [
+              {
+                "en": "Why do they glow?",
+                "pt": "Por que eles brilham?"
+              },
+              {
+                "en": "The scientists are not sure, but they have two ideas.",
+                "pt": "Os cientistas não têm certeza, mas têm duas ideias."
+              },
+              {
+                "en": "In the fall, deer look for a partner, and the light may help them.",
+                "pt": "No outono, os cervos procuram um parceiro, e a luz pode ajudá-los."
+              },
+              {
+                "en": "A bright tail can also show other deer where to run when there is danger.",
+                "pt": "Uma cauda brilhante também pode mostrar aos outros cervos para onde correr quando há perigo."
+              },
+              {
+                "en": "This is the first study to measure how the glow changes in a mammal.",
+                "pt": "Este é o primeiro estudo a medir como o brilho muda em um mamífero."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "toes",
+              "pt": "dedos do pé, da pata",
+              "example": "My toes are cold."
+            },
+            {
+              "word": "season",
+              "pt": "estação do ano",
+              "example": "Summer is my favorite season."
+            },
+            {
+              "word": "partner",
+              "pt": "parceiro, parceira",
+              "example": "She is looking for a dance partner."
+            },
+            {
+              "word": "danger",
+              "pt": "perigo",
+              "example": "The sign says there is danger here."
+            },
+            {
+              "word": "measure",
+              "pt": "medir",
+              "example": "Can you measure this table for me?"
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did the scientists use in the study?",
+              "options": [
+                "Ultraviolet light",
+                "A loud sound",
+                "A night camera"
+              ],
+              "answer": 0,
+              "explanation_pt": "Eles usaram luz ultravioleta para ver quais partes dos cervos brilhavam."
+            },
+            {
+              "question": "When was the glow strongest?",
+              "options": [
+                "In the spring",
+                "In the fall",
+                "In the winter"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o brilho foi mais forte no outono e mais fraco no inverno."
+            },
+            {
+              "question": "How can a bright tail help other deer?",
+              "options": [
+                "It can keep them warm at night",
+                "It can show them where to run",
+                "It can show them where to eat"
+              ],
+              "answer": 1,
+              "explanation_pt": "A cauda brilhante pode mostrar para onde correr quando há perigo."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Why deer glow under ultraviolet light",
+          "title_pt": "Por que os cervos brilham sob luz ultravioleta",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers at the University of Georgia have found that white-tailed deer glow under ultraviolet light.",
+                "pt": "Pesquisadores da Universidade da Geórgia descobriram que os cervos-de-cauda-branca brilham sob luz ultravioleta."
+              },
+              {
+                "en": "This effect is called photoluminescence: a material receives light that we cannot see and gives back light that we can.",
+                "pt": "Esse efeito se chama fotoluminescência: um material recebe uma luz que não conseguimos ver e devolve uma luz que conseguimos."
+              }
+            ],
+            [
+              {
+                "en": "The team examined 48 deer and compared different parts of the body.",
+                "pt": "A equipe examinou 48 cervos e comparou diferentes partes do corpo."
+              },
+              {
+                "en": "The tail, and the glands on the hind legs and between the toes, were brighter than the brown fur.",
+                "pt": "A cauda e as glândulas das pernas traseiras e entre os dedos eram mais brilhantes do que o pelo marrom."
+              },
+              {
+                "en": "Age and season were also important.",
+                "pt": "A idade e a estação do ano também foram importantes."
+              },
+              {
+                "en": "Older animals glowed more, and the light was strongest in the fall, when the breeding season begins.",
+                "pt": "Os animais mais velhos brilhavam mais, e a luz era mais forte no outono, quando começa a época de reprodução."
+              },
+              {
+                "en": "In winter, when there is less food, the glow was at its weakest.",
+                "pt": "No inverno, quando há menos comida, o brilho era o mais fraco."
+              }
+            ],
+            [
+              {
+                "en": "The scientists believe that the glow may be a way to communicate.",
+                "pt": "Os cientistas acreditam que o brilho pode ser uma forma de comunicação."
+              },
+              {
+                "en": "It could show that a deer is ready to breed, or help others follow it when they run from danger.",
+                "pt": "Ele poderia mostrar que um cervo está pronto para se reproduzir ou ajudar os outros a segui-lo quando fogem do perigo."
+              },
+              {
+                "en": "Deer are most active at dawn and dusk, when the low light could make the glow easier for them to see.",
+                "pt": "Os cervos são mais ativos ao amanhecer e ao anoitecer, quando a pouca luz poderia deixar o brilho mais fácil de ver para eles."
+              }
+            ],
+            [
+              {
+                "en": "The study appeared in the journal Scientific Reports.",
+                "pt": "O estudo foi publicado na revista Scientific Reports."
+              },
+              {
+                "en": "It is the first to measure how this glow varies by age, sex and season in a mammal.",
+                "pt": "É o primeiro a medir como esse brilho varia por idade, sexo e estação do ano em um mamífero."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "hind legs",
+              "pt": "pernas traseiras",
+              "example": "The horse stood on its hind legs."
+            },
+            {
+              "word": "fur",
+              "pt": "pelo (de animal)",
+              "example": "The cat's fur is soft and gray."
+            },
+            {
+              "word": "breeding season",
+              "pt": "época de reprodução",
+              "example": "Birds sing more during the breeding season."
+            },
+            {
+              "word": "dawn",
+              "pt": "amanhecer",
+              "example": "We left at dawn to avoid the traffic."
+            },
+            {
+              "word": "dusk",
+              "pt": "anoitecer",
+              "example": "The park closes at dusk."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What do the scientists think the glow is for?",
+              "options": [
+                "To find food during the winter",
+                "To frighten other animals",
+                "To communicate with other deer"
+              ],
+              "answer": 2,
+              "explanation_pt": "Os cientistas acreditam que o brilho pode ser uma forma de comunicação entre os cervos."
+            },
+            {
+              "question": "Which deer would probably glow the most?",
+              "options": [
+                "An old deer in the winter",
+                "A young deer in the fall",
+                "An old deer in the fall"
+              ],
+              "answer": 2,
+              "explanation_pt": "Os mais velhos brilham mais, e o brilho é mais forte no outono."
+            },
+            {
+              "question": "Why could the glow be useful at dawn and dusk?",
+              "options": [
+                "Deer are hungry and look for plants",
+                "Deer are asleep and need protection",
+                "Deer are active and there is little light"
+              ],
+              "answer": 2,
+              "explanation_pt": "Nessas horas os cervos são mais ativos, e a pouca luz deixa o brilho mais fácil de ver."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nasa-odysseys-final-images-of-mars-show-cratered-landscape",
+      "category": "Space",
+      "source": {
+        "name": "NASA",
+        "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+        "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape",
+        "author": "Jet Propulsion Laboratory",
+        "published": "2026-12-21",
+        "license": "domínio público",
+        "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "adapted_by": "Claude",
+      "levels": {
+        "A1": {
+          "title": "Goodbye, Odyssey",
+          "title_pt": "Adeus, Odyssey",
+          "paragraphs": [
+            [
+              {
+                "en": "Odyssey is a NASA spacecraft.",
+                "pt": "A Odyssey é uma nave espacial da NASA."
+              },
+              {
+                "en": "It is near the planet Mars.",
+                "pt": "Ela está perto do planeta Marte."
+              },
+              {
+                "en": "It worked there for 25 years.",
+                "pt": "Ela trabalhou lá por 25 anos."
+              },
+              {
+                "en": "It made maps of the red planet.",
+                "pt": "Ela fez mapas do planeta vermelho."
+              }
+            ],
+            [
+              {
+                "en": "Now the work is finished.",
+                "pt": "Agora o trabalho terminou."
+              },
+              {
+                "en": "The spacecraft has almost no fuel.",
+                "pt": "A nave quase não tem combustível."
+              },
+              {
+                "en": "NASA has the last pictures from Odyssey.",
+                "pt": "A NASA tem as últimas fotos da Odyssey."
+              },
+              {
+                "en": "They are black and white.",
+                "pt": "Elas são em preto e branco."
+              },
+              {
+                "en": "In one picture, we can see a mountain.",
+                "pt": "Em uma foto, podemos ver uma montanha."
+              },
+              {
+                "en": "In another picture, we can see white sand.",
+                "pt": "Em outra foto, podemos ver areia branca."
+              },
+              {
+                "en": "Scientists still use Odyssey's information today.",
+                "pt": "Os cientistas ainda usam as informações da Odyssey hoje."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "spacecraft",
+              "pt": "nave espacial",
+              "example": "The spacecraft is very far from Earth."
+            },
+            {
+              "word": "fuel",
+              "pt": "combustível",
+              "example": "My car needs fuel."
+            },
+            {
+              "word": "last",
+              "pt": "último, última",
+              "example": "This is the last page of the book."
+            },
+            {
+              "word": "mountain",
+              "pt": "montanha",
+              "example": "There is snow on the mountain."
+            },
+            {
+              "word": "sand",
+              "pt": "areia",
+              "example": "The children play in the sand."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Where is Odyssey?",
+              "options": [
+                "Near the Moon",
+                "On Earth",
+                "Near Mars"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a nave está perto do planeta Marte."
+            },
+            {
+              "question": "Why is the work finished?",
+              "options": [
+                "The camera is broken",
+                "There is almost no fuel",
+                "The maps are wrong"
+              ],
+              "answer": 1,
+              "explanation_pt": "A nave quase não tem combustível."
+            },
+            {
+              "question": "What colors are the last pictures?",
+              "options": [
+                "Red and orange",
+                "Blue and green",
+                "Black and white"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que as últimas fotos são em preto e branco."
+            }
+          ]
+        },
+        "A2": {
+          "title": "NASA's Odyssey sends its last photos of Mars",
+          "title_pt": "Odyssey, da NASA, envia suas últimas fotos de Marte",
+          "paragraphs": [
+            [
+              {
+                "en": "NASA's Odyssey spacecraft finished its mission at Mars on December 7.",
+                "pt": "A nave Odyssey, da NASA, terminou sua missão em Marte no dia 7 de dezembro."
+              },
+              {
+                "en": "It worked there for 25 years, but now it is almost out of fuel.",
+                "pt": "Ela trabalhou lá por 25 anos, mas agora está quase sem combustível."
+              }
+            ],
+            [
+              {
+                "en": "Odyssey made maps of the ice and the materials on the surface of Mars.",
+                "pt": "A Odyssey fez mapas do gelo e dos materiais da superfície de Marte."
+              },
+              {
+                "en": "It had a special camera that could see heat.",
+                "pt": "Ela tinha uma câmera especial que conseguia ver o calor."
+              },
+              {
+                "en": "Rocks, sand and dust give off heat in different ways.",
+                "pt": "Rochas, areia e poeira liberam calor de formas diferentes."
+              },
+              {
+                "en": "Because of this, scientists could tell them apart.",
+                "pt": "Por causa disso, os cientistas conseguiam diferenciá-las."
+              }
+            ],
+            [
+              {
+                "en": "The last photos are black and white.",
+                "pt": "As últimas fotos são em preto e branco."
+              },
+              {
+                "en": "One photo shows Gale Crater, the home of another NASA robot, Curiosity.",
+                "pt": "Uma foto mostra a cratera Gale, a casa de outro robô da NASA, o Curiosity."
+              },
+              {
+                "en": "Another one shows bright white sand.",
+                "pt": "Outra mostra areia branca e brilhante."
+              },
+              {
+                "en": "The mission is over, but its work will still be useful.",
+                "pt": "A missão acabou, mas o trabalho dela ainda será útil."
+              },
+              {
+                "en": "Scientists use the information when they look for good places to land on Mars.",
+                "pt": "Os cientistas usam as informações quando procuram bons lugares para pousar em Marte."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "out of fuel",
+              "pt": "sem combustível",
+              "example": "We stopped because the car was out of fuel."
+            },
+            {
+              "word": "surface",
+              "pt": "superfície",
+              "example": "The surface of the lake is calm."
+            },
+            {
+              "word": "heat",
+              "pt": "calor",
+              "example": "I can feel the heat of the fire."
+            },
+            {
+              "word": "dust",
+              "pt": "poeira",
+              "example": "There is dust under the bed."
+            },
+            {
+              "word": "land",
+              "pt": "pousar",
+              "example": "The plane will land at nine o'clock."
+            }
+          ],
+          "questions": [
+            {
+              "question": "How long did Odyssey work at Mars?",
+              "options": [
+                "25 years",
+                "7 years",
+                "15 years"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que ela trabalhou lá por 25 anos."
+            },
+            {
+              "question": "What was special about the camera?",
+              "options": [
+                "It could see under the ice",
+                "It could hear sounds",
+                "It could see heat"
+              ],
+              "answer": 2,
+              "explanation_pt": "A câmera especial conseguia ver o calor."
+            },
+            {
+              "question": "Why is the information still useful?",
+              "options": [
+                "It helps scientists choose where to land",
+                "It helps scientists build new cameras",
+                "It helps Curiosity find more fuel"
+              ],
+              "answer": 0,
+              "explanation_pt": "Os cientistas usam as informações para procurar bons lugares para pousar."
+            }
+          ]
+        },
+        "B1": {
+          "title": "After 25 years, a Mars mission comes to an end",
+          "title_pt": "Depois de 25 anos, uma missão em Marte chega ao fim",
+          "paragraphs": [
+            [
+              {
+                "en": "NASA has shared the final images taken by Mars Odyssey, a spacecraft that studied the planet for 25 years.",
+                "pt": "A NASA divulgou as últimas imagens feitas pela Mars Odyssey, uma nave que estudou o planeta por 25 anos."
+              },
+              {
+                "en": "Its mission ended on December 7, when its tanks showed that it had almost run out of fuel.",
+                "pt": "A missão terminou em 7 de dezembro, quando os tanques mostraram que o combustível estava quase no fim."
+              }
+            ],
+            [
+              {
+                "en": "Odyssey was an orbiter, which means that it traveled around Mars instead of landing on it.",
+                "pt": "A Odyssey era um orbitador, ou seja, ela girava em torno de Marte em vez de pousar nele."
+              },
+              {
+                "en": "From there, it mapped the ice and the chemical elements on the surface.",
+                "pt": "De lá, ela mapeou o gelo e os elementos químicos da superfície."
+              },
+              {
+                "en": "One of its cameras could record heat as well as visible light.",
+                "pt": "Uma de suas câmeras conseguia registrar o calor, além da luz visível."
+              },
+              {
+                "en": "Since rock, sand and dust release heat at different rates, scientists could tell what the ground was made of.",
+                "pt": "Como rocha, areia e poeira liberam calor em ritmos diferentes, os cientistas conseguiam saber do que o solo era feito."
+              }
+            ],
+            [
+              {
+                "en": "The camera was designed to point down at the ground.",
+                "pt": "A câmera foi projetada para apontar para o solo."
+              },
+              {
+                "en": "However, engineers found a way to turn the whole spacecraft so that it could look at the horizon.",
+                "pt": "No entanto, os engenheiros encontraram um jeito de virar a nave inteira para que ela pudesse olhar para o horizonte."
+              },
+              {
+                "en": "This allowed the team to study high clouds and to photograph two famous volcanoes and one of Mars' two moons.",
+                "pt": "Isso permitiu que a equipe estudasse nuvens altas e fotografasse dois vulcões famosos e uma das duas luas de Marte."
+              }
+            ],
+            [
+              {
+                "en": "The final pictures are black and white and show craters, sand dunes and the area where the Curiosity rover works.",
+                "pt": "As últimas fotos são em preto e branco e mostram crateras, dunas de areia e a região onde o robô Curiosity trabalha."
+              },
+              {
+                "en": "Although the mission is over, its data is still used to choose possible landing sites.",
+                "pt": "Embora a missão tenha acabado, os dados dela ainda são usados para escolher possíveis locais de pouso."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "run out of",
+              "pt": "ficar sem",
+              "example": "We have run out of milk."
+            },
+            {
+              "word": "instead of",
+              "pt": "em vez de",
+              "example": "I walked instead of taking the bus."
+            },
+            {
+              "word": "release",
+              "pt": "liberar, soltar",
+              "example": "Trees release oxygen into the air."
+            },
+            {
+              "word": "designed",
+              "pt": "projetado, projetada",
+              "example": "This chair was designed for children."
+            },
+            {
+              "word": "landing sites",
+              "pt": "locais de pouso",
+              "example": "The pilots studied the landing sites on the map."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does an orbiter do?",
+              "options": [
+                "It lands on a planet",
+                "It drives across a planet",
+                "It travels around a planet"
+              ],
+              "answer": 2,
+              "explanation_pt": "Um orbitador gira em torno do planeta em vez de pousar nele."
+            },
+            {
+              "question": "How did scientists learn what the ground was made of?",
+              "options": [
+                "By collecting rocks and sand",
+                "By comparing how materials release heat",
+                "By studying the color of the clouds"
+              ],
+              "answer": 1,
+              "explanation_pt": "Rocha, areia e poeira liberam calor em ritmos diferentes, e isso mostrava do que o solo era feito."
+            },
+            {
+              "question": "What changed when engineers turned the spacecraft?",
+              "options": [
+                "It could look at the horizon and the clouds",
+                "It could work with less fuel",
+                "It could send images in color"
+              ],
+              "answer": 0,
+              "explanation_pt": "Virada, a nave conseguiu olhar para o horizonte e estudar nuvens altas."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-community-project-trains-women-to-become-grassroots",
+      "category": "Society",
+      "source": {
+        "name": "Global Voices",
+        "title": "A community project trains women to become grassroots paralegals in Brazil",
+        "url": "https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil",
+        "author": "Fernanda Canofre",
+        "published": "2026-12-19",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "adapted_by": "Claude",
+      "levels": {
+        "A1": {
+          "title": "Women learn the law to help other women",
+          "title_pt": "Mulheres aprendem a lei para ajudar outras mulheres",
+          "paragraphs": [
+            [
+              {
+                "en": "Themis is an organization in Porto Alegre, Brazil.",
+                "pt": "A Themis é uma organização de Porto Alegre, no Brasil."
+              },
+              {
+                "en": "It has a course for women.",
+                "pt": "Ela tem um curso para mulheres."
+              },
+              {
+                "en": "The women learn about the law and their rights.",
+                "pt": "As mulheres aprendem sobre a lei e os direitos delas."
+              },
+              {
+                "en": "The course takes three or four months.",
+                "pt": "O curso dura três ou quatro meses."
+              },
+              {
+                "en": "Judges and lawyers are the teachers.",
+                "pt": "Juízes e advogados são os professores."
+              }
+            ],
+            [
+              {
+                "en": "After the course, the women help other women.",
+                "pt": "Depois do curso, as mulheres ajudam outras mulheres."
+              },
+              {
+                "en": "They talk to people in supermarkets and pharmacies.",
+                "pt": "Elas conversam com pessoas em supermercados e farmácias."
+              },
+              {
+                "en": "They explain where to find help.",
+                "pt": "Elas explicam onde encontrar ajuda."
+              },
+              {
+                "en": "The project is more than 30 years old.",
+                "pt": "O projeto tem mais de 30 anos."
+              },
+              {
+                "en": "About 50,000 women took courses like this.",
+                "pt": "Cerca de 50 mil mulheres fizeram cursos como este."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "course",
+              "pt": "curso",
+              "example": "I do an English course."
+            },
+            {
+              "word": "law",
+              "pt": "lei",
+              "example": "The law is the same for everyone."
+            },
+            {
+              "word": "rights",
+              "pt": "direitos",
+              "example": "Children have rights."
+            },
+            {
+              "word": "months",
+              "pt": "meses",
+              "example": "There are twelve months in a year."
+            },
+            {
+              "word": "lawyers",
+              "pt": "advogados, advogadas",
+              "example": "My parents are lawyers."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What do the women learn about?",
+              "options": [
+                "The law and their rights",
+                "Food and cooking",
+                "Money and shops"
+              ],
+              "answer": 0,
+              "explanation_pt": "No curso, elas aprendem sobre a lei e os direitos delas."
+            },
+            {
+              "question": "How long is the course?",
+              "options": [
+                "Three or four months",
+                "Three or four years",
+                "Three or four weeks"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o curso dura três ou quatro meses."
+            },
+            {
+              "question": "What do the women do after the course?",
+              "options": [
+                "They go to a new country",
+                "They work in a pharmacy",
+                "They help other women"
+              ],
+              "answer": 2,
+              "explanation_pt": "Depois do curso, elas ajudam outras mulheres."
+            }
+          ]
+        },
+        "A2": {
+          "title": "In Porto Alegre, women teach women about the law",
+          "title_pt": "Em Porto Alegre, mulheres ensinam mulheres sobre a lei",
+          "paragraphs": [
+            [
+              {
+                "en": "A project in Brazil teaches women about their rights.",
+                "pt": "Um projeto no Brasil ensina as mulheres sobre os direitos delas."
+              },
+              {
+                "en": "It started more than 30 years ago.",
+                "pt": "Ele começou há mais de 30 anos."
+              },
+              {
+                "en": "Themis, an organization in Porto Alegre, created it.",
+                "pt": "A Themis, uma organização de Porto Alegre, criou o projeto."
+              },
+              {
+                "en": "Different groups in the country trained about 50,000 women.",
+                "pt": "Diferentes grupos no país treinaram cerca de 50 mil mulheres."
+              }
+            ],
+            [
+              {
+                "en": "The course takes three or four months.",
+                "pt": "O curso dura três ou quatro meses."
+              },
+              {
+                "en": "Judges, lawyers and public defenders explain how the justice system works.",
+                "pt": "Juízes, advogados e defensores públicos explicam como o sistema de justiça funciona."
+              },
+              {
+                "en": "The women also learn about the Maria da Penha Law.",
+                "pt": "As mulheres também aprendem sobre a Lei Maria da Penha."
+              },
+              {
+                "en": "This law protects women from violence at home.",
+                "pt": "Essa lei protege as mulheres da violência em casa."
+              }
+            ],
+            [
+              {
+                "en": "After the course, the women share this information in their neighborhoods.",
+                "pt": "Depois do curso, as mulheres compartilham essas informações em seus bairros."
+              },
+              {
+                "en": "They talk to other women in supermarkets and in pharmacy lines.",
+                "pt": "Elas conversam com outras mulheres em supermercados e em filas de farmácia."
+              },
+              {
+                "en": "After the big floods of 2024, the course got a new topic: the climate crisis.",
+                "pt": "Depois das grandes enchentes de 2024, o curso ganhou um novo tema: a crise climática."
+              },
+              {
+                "en": "Many women helped their communities then, and Themis wanted to prepare them better.",
+                "pt": "Muitas mulheres ajudaram suas comunidades na época, e a Themis quis prepará-las melhor."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "protects",
+              "pt": "protege",
+              "example": "This coat protects me from the rain."
+            },
+            {
+              "word": "share",
+              "pt": "compartilhar",
+              "example": "I share a room with my brother."
+            },
+            {
+              "word": "neighborhoods",
+              "pt": "bairros",
+              "example": "The city has many quiet neighborhoods."
+            },
+            {
+              "word": "lines",
+              "pt": "filas",
+              "example": "There are long lines at the bank."
+            },
+            {
+              "word": "floods",
+              "pt": "enchentes",
+              "example": "The floods closed many roads."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who teaches in the course?",
+              "options": [
+                "Doctors, nurses and social workers",
+                "Students, parents and neighbors",
+                "Judges, lawyers and public defenders"
+              ],
+              "answer": 2,
+              "explanation_pt": "Juízes, advogados e defensores públicos dão as aulas."
+            },
+            {
+              "question": "Where do the women talk to other women?",
+              "options": [
+                "In supermarkets and pharmacy lines",
+                "In courts and police stations",
+                "In schools and universities"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto cita supermercados e filas de farmácia."
+            },
+            {
+              "question": "What happened after the floods of 2024?",
+              "options": [
+                "The course moved to another city",
+                "The course stopped for a year",
+                "The course got a new topic"
+              ],
+              "answer": 2,
+              "explanation_pt": "Depois das enchentes, o curso ganhou o tema da crise climática."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Thirty years of women teaching women their rights",
+          "title_pt": "Trinta anos de mulheres ensinando a mulheres os seus direitos",
+          "paragraphs": [
+            [
+              {
+                "en": "An estimated 50,000 women in Brazil have been trained to help others understand the law.",
+                "pt": "Estima-se que 50 mil mulheres no Brasil já foram treinadas para ajudar outras pessoas a entender a lei."
+              },
+              {
+                "en": "They are known as community paralegals, or \"promotoras legais populares\" in Portuguese.",
+                "pt": "Elas são conhecidas como \"community paralegals\" ou, em português, promotoras legais populares."
+              },
+              {
+                "en": "The idea was developed more than 30 years ago by Themis, a women's rights organization based in Porto Alegre.",
+                "pt": "A ideia foi desenvolvida há mais de 30 anos pela Themis, uma organização de direitos das mulheres com sede em Porto Alegre."
+              }
+            ],
+            [
+              {
+                "en": "During a course that lasts three to four months, judges, lawyers and public defenders explain how the justice system works.",
+                "pt": "Durante um curso que dura de três a quatro meses, juízes, advogados e defensores públicos explicam como funciona o sistema de justiça."
+              },
+              {
+                "en": "Students also learn about the Maria da Penha Law, which deals with domestic violence, and about services that support victims.",
+                "pt": "As alunas também aprendem sobre a Lei Maria da Penha, que trata da violência doméstica, e sobre os serviços que apoiam as vítimas."
+              },
+              {
+                "en": "Then they pass this knowledge on in everyday places, such as supermarkets and pharmacy lines.",
+                "pt": "Depois, elas repassam esse conhecimento em lugares do dia a dia, como supermercados e filas de farmácia."
+              }
+            ],
+            [
+              {
+                "en": "The program keeps changing.",
+                "pt": "O programa continua mudando."
+              },
+              {
+                "en": "After the floods that hit Rio Grande do Sul in May 2024, Themis added lessons about the climate crisis.",
+                "pt": "Depois das enchentes que atingiram o Rio Grande do Sul em maio de 2024, a Themis incluiu aulas sobre a crise climática."
+              },
+              {
+                "en": "The organization had noticed that many women led the response in their communities, but were also at risk in some shelters.",
+                "pt": "A organização tinha percebido que muitas mulheres lideraram a resposta em suas comunidades, mas também corriam risco em alguns abrigos."
+              },
+              {
+                "en": "In 2023, a similar project was launched in Cabo Verde.",
+                "pt": "Em 2023, um projeto parecido foi lançado em Cabo Verde."
+              }
+            ],
+            [
+              {
+                "en": "Rafaela Caporal, who works at Themis, says the project removes barriers between women and the justice system.",
+                "pt": "Rafaela Caporal, que trabalha na Themis, diz que o projeto remove barreiras entre as mulheres e o sistema de justiça."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "based in",
+              "pt": "com sede em",
+              "example": "The company is based in Curitiba."
+            },
+            {
+              "word": "lasts",
+              "pt": "dura",
+              "example": "The movie lasts two hours."
+            },
+            {
+              "word": "deals with",
+              "pt": "trata de",
+              "example": "This chapter deals with irregular verbs."
+            },
+            {
+              "word": "at risk",
+              "pt": "em risco",
+              "example": "Many animals are at risk today."
+            },
+            {
+              "word": "launched",
+              "pt": "lançado, lançada",
+              "example": "The app was launched in March."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the main job of a community paralegal?",
+              "options": [
+                "To help others understand the law",
+                "To defend victims in court",
+                "To write new laws for the state"
+              ],
+              "answer": 0,
+              "explanation_pt": "Elas são treinadas para ajudar outras pessoas a entender a lei."
+            },
+            {
+              "question": "Why did Themis add lessons about the climate crisis?",
+              "options": [
+                "Because the government asked for new lessons",
+                "Because a project in Cabo Verde had them",
+                "Because of what women lived through in the floods"
+              ],
+              "answer": 2,
+              "explanation_pt": "Nas enchentes de 2024, muitas mulheres lideraram a resposta, mas também correram risco."
+            },
+            {
+              "question": "What does Rafaela Caporal say about the project?",
+              "options": [
+                "It removes barriers to the justice system",
+                "It should last more than four months",
+                "It needs more judges and lawyers"
+              ],
+              "answer": 0,
+              "explanation_pt": "Ela diz que o projeto remove barreiras entre as mulheres e o sistema de justiça."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "editions": [
+    {
+      "date": "2026-12-21",
+      "articles": [
+        {
+          "id": "these-deer-glow-under-the-right-light",
+          "category": "Science",
+          "title": "Scientists find that deer glow under special light",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/white-tailed-deer-glow-3356612"
+        },
+        {
+          "id": "nasa-odysseys-final-images-of-mars-show-cratered-landscape",
+          "category": "Space",
+          "title": "NASA's Odyssey sends its last photos of Mars",
+          "source": "NASA",
+          "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape"
+        },
+        {
+          "id": "a-community-project-trains-women-to-become-grassroots",
+          "category": "Society",
+          "title": "In Porto Alegre, women teach women about the law",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/19/a-project-that-turns-women-into-grassroots-paralegals-in-brazil"
+        }
+      ]
+    }
+  ]
+}
