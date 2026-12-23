@@ -2,15 +2,17 @@
 from __future__ import annotations
 
 import json
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from .adaptation import AdaptationError, Editor, ProviderUnavailable
+from .adaptation import AdaptationError, AiUnavailable, Editor
 from .ingestion import Article, SourceReport, fetch, collect, rank, title_key
 
 BRASILIA = timezone(timedelta(hours=-3))
 INDEX = "index.json"
-EXTRA_ATTEMPTS = 3
+EXTRA_ATTEMPTS = 3  # notícias a mais que podem ser tentadas quando alguma dá problema
+TIME_LIMIT_MINUTES = 75  # depois disso a edição sai com o que já está pronto
 
 
 def today_in_brasilia() -> date:
@@ -93,22 +95,24 @@ def candidates(
     return rank(articles, last_used), reports
 
 
-def adapt_edition(ranked: list[Article], editors: list[Editor], amount: int, log=print) -> list[dict]:
+def adapt_edition(
+    ranked: list[Article], editor: Editor, amount: int, minutes=TIME_LIMIT_MINUTES, clock=time.monotonic, log=print
+) -> list[dict]:
     """Adapta até completar a edição. Notícia com problema é trocada pela próxima da fila."""
-    editors = list(editors)
+    start = clock()
     ready: list[dict] = []
     for article in ranked[: amount + EXTRA_ATTEMPTS]:
+        if ready and clock() - start > minutes * 60:
+            log(f"Passou de {minutes} minutos: a edição sai com o que está pronto.")
+            break
         log(f"- {article.source}: {article.title}")
-        while editors:
-            try:
-                ready.append(edition_article(article, editors[0].adapt(article)))
-                break
-            except AdaptationError as error:
-                log(f"  descartada: {error}")
-                break
-            except ProviderUnavailable as error:
-                log(f"  {editors[0].name} indisponível: {error}")
-                editors.pop(0)
-        if len(ready) == amount or not editors:
+        try:
+            ready.append(edition_article(article, editor.adapt(article)))
+        except AdaptationError as error:
+            log(f"  descartada: {error}")
+        except AiUnavailable as error:
+            log(f"  a IA parou de responder: {error}")
+            break
+        if len(ready) == amount:
             break
     return ready

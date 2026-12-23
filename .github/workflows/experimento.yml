@@ -5,17 +5,55 @@ on:
 permissions:
   contents: read
 jobs:
-  reconhecimento:
-    runs-on: ubuntu-24.04-arm
+  modelo:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nome: gemma-12b-qat, maquina: ubuntu-24.04-arm, url: "google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", extra: "" }
+          - { nome: gemma-12b-qat-x64, maquina: ubuntu-latest, url: "google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf", extra: "" }
+          - { nome: gemma-26b-a4b-q3, maquina: ubuntu-24.04-arm, url: "unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf", extra: "" }
+          - { nome: gemma-26b-a4b-qat, maquina: ubuntu-24.04-arm, url: "google/gemma-4-26B-A4B-it-qat-q4_0-gguf/resolve/main/gemma-4-26B_q4_0-it.gguf", extra: "" }
+          - { nome: gemma-e4b-qat, maquina: ubuntu-24.04-arm, url: "unsloth/gemma-4-E4B-it-qat-GGUF/resolve/main/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf", extra: "" }
+          - { nome: qwen35-9b, maquina: ubuntu-24.04-arm, url: "unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_0.gguf", extra: "" }
+    name: ${{ matrix.nome }}
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 80
     steps:
-      - name: Arquivos do llama.cpp
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install -q -r requirements.txt
+      - name: Baixar
         run: |
-          curl -sS "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6" | jq -r '.[] | "## \(.tag_name) \(.published_at) pre=\(.prerelease) n=\(.assets|length)"'
-          curl -sS "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6" | jq -r '[.[]|select((.assets|length)>5)][0] | .tag_name, (.assets[] | "\(.name) \(.size) \(.digest)")' | grep -viE 'windows|win-|macos|xcframework'
-          curl -sS "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf/tree/main" | jq -r '.[] | "\(.path) \(.size) \(.lfs.oid)"'
-          curl -sS "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
-          curl -sS "https://huggingface.co/api/models/google/gemma-4-26B-A4B-it-qat-q4_0-gguf" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
-          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF" | jq -c '{sha,license:.cardData.license,gated,lastModified}'
-          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF/tree/main" | jq -r '.[] | select(.path|test("Q3_K_M|IQ3_S|IQ4_NL")) | "\(.path) \(.size) \(.lfs.oid)"'
-          curl -sS "https://huggingface.co/api/models/unsloth/gemma-4-12B-it-qat-GGUF/tree/main" | jq -r '.[] | "\(.path) \(.size) \(.lfs.oid)"'
-          pip download llama-cpp-python --no-deps --no-binary :all: -q -d /tmp/x 2>&1 | tail -1 || true
+          arq=$([ "$(uname -m)" = aarch64 ] && echo arm64 || echo x64)
+          mkdir -p ia/llama && curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-$arq.tar.gz" | tar xz -C ia/llama --strip-components=1
+          ls ia/llama | head -40
+          time curl -fsSL -o ia/modelo.gguf "https://huggingface.co/${{ matrix.url }}"
+          ls -la ia/modelo.gguf
+      - name: Ligar
+        run: |
+          cd ia/llama && export LD_LIBRARY_PATH=$PWD
+          if [ "${{ matrix.nome }}" = gemma-e4b-qat ]; then ./llama-server --help 2>&1 | grep -iE -A2 '^\s*-.*(reason|spec-|draft|cache-reuse|repack|mlock|mmap|ctx-check|cache-ram|webui|--ui|swa)' | cut -c1-200 | head -120; fi
+          nohup ./llama-server -m ../modelo.gguf --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 ${{ matrix.extra }} > ../servidor.log 2>&1 &
+          for i in $(seq 1 150); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
+          curl -s http://127.0.0.1:8080/health; echo; free -m | head -2; grep -iE 'repack|buffer size|system_info|error|fail' ../servidor.log | cut -c1-260 | head -20
+      - name: Gerar
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("sources.json"); c = json.loads(p.read_text()); c["articles_per_edition"] = 2; p.write_text(json.dumps(c))
+          PY
+          time AI_MODEL="${{ matrix.nome }}" timeout 65m python -u -m pipeline --force || true
+          free -m | head -3
+          grep -E 'eval time|tokens per second' ia/servidor.log | sed -E 's/^.*(prompt eval|eval) time/\1 time/' | cut -c1-140 | head -60
+          tail -5 ia/servidor.log | cut -c1-300
+      - name: Resultado
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, glob
+          for f in sorted(glob.glob("site/editions/2026-12-2[2-9].json")):
+              for s in json.load(open(f))["articles"]:
+                  print("@@NOTICIA@@", json.dumps(s, ensure_ascii=False))
+          PY

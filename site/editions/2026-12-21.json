@@ -66,11 +66,6 @@
           ],
           "vocabulary": [
             {
-              "word": "tail",
-              "pt": "cauda, rabo",
-              "example": "My dog has a short tail."
-            },
-            {
               "word": "deer",
               "pt": "cervo, veado",
               "example": "I can see two deer in the park."
@@ -79,6 +74,11 @@
               "word": "glow",
               "pt": "brilhar",
               "example": "Some stars glow at night."
+            },
+            {
+              "word": "tail",
+              "pt": "cauda, rabo",
+              "example": "My dog has a short tail."
             },
             {
               "word": "bright",
