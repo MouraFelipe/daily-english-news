@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.adaptation import AdaptationError, ProviderUnavailable, check_adaptation
-from pipeline.edition import adapt_edition, candidates, edition_article, index_entry, read_index, save
+from pipeline.edition import adapt_edition, candidates, edition_article, index_entry, read_index, save, slug
 
 from helpers import CONFIG, TODAY, adaptation, article, feed, item
 
@@ -26,6 +26,14 @@ class FakeEditor:
 def make_edition(day, *titles):
     adapted = {**adaptation(), "adapted_by": "test"}
     return {"date": day, "articles": [edition_article(article(title), adapted) for title in titles]}
+
+
+def test_slug_is_short_and_never_cuts_a_word():
+    assert slug("NASA’s “Moon” trip: 25 years!") == "nasas-moon-trip-25-years"
+    assert slug("A community project trains women to become grassroots paralegals in Brazil") == (
+        "a-community-project-trains-women-to-become-grassroots"
+    )
+    assert slug("日本") == "news"
 
 
 def test_save_writes_the_edition_and_keeps_the_index_newest_first(tmp_path):

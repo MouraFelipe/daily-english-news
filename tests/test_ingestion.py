@@ -1,8 +1,11 @@
+import io
+import json
 from datetime import date
+from pathlib import Path
 
 import pytest
 
-from pipeline.ingestion import collect, html_to_text, normalize_link, parse_feed, rank
+from pipeline.ingestion import clean_text, collect, fetch, html_to_text, normalize_link, parse_feed, rank
 
 from helpers import CONFIG, LONG_TEXT, SOURCE, TODAY, article, feed, item
 
@@ -12,12 +15,51 @@ def reasons(config, *items, used=frozenset()):
     return articles, reports[0].skipped
 
 
-def test_html_to_text_keeps_paragraphs_and_drops_captions_scripts_and_footer():
+def test_html_to_text_keeps_paragraphs_and_drops_captions_and_scripts():
     html = (
         "<p>First &amp; best.</p><figure><img src='x'><figcaption>Photo by Ana</figcaption></figure>"
-        "<script>alert(1)</script><p>Second\n line.</p><p>The post First appeared first on Test News.</p>"
+        "<script>alert(1)</script><p>Second\n line.</p>"
     )
     assert html_to_text(html) == "First & best.\nSecond line."
+
+
+def test_clean_text_removes_what_is_around_the_story():
+    text = "\n".join(
+        [
+            "2 min read",
+            "Written by Ana",
+            "The story.",
+            "Explore the data →",
+            "The end of it.",
+            "The post Story appeared first on Test News.",
+            "Share",
+            "Another story you may like",
+        ]
+    )
+    source = {"drop_lines": ["Written by "], "stop_at": ["share"]}
+    assert clean_text(text, source) == "The story.\nThe end of it."
+
+
+class FlakySite:
+    """Site que falha algumas vezes antes de responder."""
+
+    def __init__(self, failures):
+        self.failures = failures
+        self.calls = 0
+
+    def __call__(self, request, timeout):
+        self.calls += 1
+        if self.calls <= self.failures:
+            raise TimeoutError("timed out")
+        return io.BytesIO(b"feed")
+
+
+def test_fetch_tries_again_before_giving_up():
+    site, waits = FlakySite(failures=2), []
+    assert fetch("https://news.example/feed", opener=site, sleep=waits.append) == b"feed"
+    assert waits == [5, 10]
+    with pytest.raises(TimeoutError):
+        fetch("https://news.example/feed", opener=FlakySite(failures=3), sleep=waits.append)
 
 
 @pytest.mark.parametrize(
@@ -85,6 +127,22 @@ def test_story_republished_from_another_outlet_is_left_out():
     config = {**CONFIG, "sources": [{**SOURCE, "skip_phrases": ["originally published"]}]}
     partner = item(body="This story was Originally Published by a partner. " + LONG_TEXT)
     assert reasons(config, partner) == ([], {"de outro veículo": 1})
+
+
+def test_global_voices_signature_line_is_not_taken_for_a_republication():
+    """Todo texto da Global Voices traz "Originally published on Global Voices"; só os de parceiros ficam de fora."""
+    config = json.loads((Path(__file__).parent.parent / "sources.json").read_text(encoding="utf-8"))
+    source = next(source for source in config["sources"] if source["name"] == "Global Voices")
+    own = item(body="Originally published on Global Voices</p><p>" + LONG_TEXT)
+    partner = item(
+        title="Partner story",
+        link="https://news.example/partner",
+        body="The following version has been edited and republished on Global Voices.</p><p>" + LONG_TEXT,
+    )
+    articles, skipped = reasons({**config, "sources": [source]}, own, partner)
+    assert [article.title for article in articles] == ["A new park"]
+    assert articles[0].text == LONG_TEXT.strip()
+    assert skipped == {"de outro veículo": 1}
 
 
 def test_one_broken_source_does_not_stop_the_others():

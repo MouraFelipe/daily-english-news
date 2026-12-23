@@ -20,7 +20,7 @@ CATEGORIES = (
 WORD_LIMITS = {"A1": (45, 120), "A2": (75, 180), "B1": (120, 270)}
 QUESTIONS_PER_LEVEL = 3
 MIN_VOCABULARY = 3
-MAX_SOURCE_WORDS = 900
+MAX_SOURCE_WORDS = 800
 MAX_WAIT_SECONDS = 90
 
 # Os dois provedores aceitam o mesmo formato de pedido. Vale o primeiro que tiver chave;
@@ -37,8 +37,8 @@ PROVIDERS = {
         "key": "GROQ_API_KEY",
         "url": "https://api.groq.com/openai/v1/chat/completions",
         "models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
-        "pause": 65,  # o limite grátis é por minuto e uma notícia usa quase tudo
-        "extra": {"reasoning_effort": "low", "max_completion_tokens": 5500},
+        "pause": 65,  # o limite grátis é de 8 mil tokens por minuto e uma notícia usa quase tudo
+        "extra": {"reasoning_effort": "low", "max_completion_tokens": 4500},
     },
 }
 
@@ -324,13 +324,16 @@ class Editor:
 
     def adapt(self, article: Article) -> dict:
         """Pede a adaptação e, se algo não passar na conferência, dá uma chance de correção."""
-        messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": build_prompt(article)}]
+        prompt = build_prompt(article)
+        note = ""
         source_text = f"{article.title} {article.text} {article.published}"
         accepted: dict | None = None
         problems: list[str] = []
         for _ in range(2):
             try:
-                answer = self._ask(messages)
+                answer = self._ask(
+                    [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt + note}]
+                )
             except (AdaptationError, ProviderUnavailable):
                 if accepted:  # a correção falhou, mas a primeira versão já servia
                     break
@@ -344,14 +347,8 @@ class Editor:
                 if not warnings:
                     break
             self._log("  a revisar: " + "; ".join(problems + warnings))
-            messages = messages[:2] + [
-                {"role": "assistant", "content": answer},
-                {
-                    "role": "user",
-                    "content": "Fix these problems and return the complete JSON object again:\n- "
-                    + "\n- ".join(problems + warnings),
-                },
-            ]
+            # refaz do zero, sem mandar a resposta antiga de volta: cabe no limite por minuto do Groq
+            note = "\n\nA previous answer was refused. Avoid these problems:\n- " + "\n- ".join(problems + warnings)
         if accepted is None:
             raise AdaptationError("; ".join(problems))
         shuffle_options(accepted, article.link)

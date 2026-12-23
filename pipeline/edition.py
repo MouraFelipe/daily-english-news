@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -29,7 +28,11 @@ def _write_json(path: Path, content: dict) -> None:
 
 
 def slug(title: str) -> str:
-    return re.sub(r"\s+", "-", title_key(title))[:60].strip("-") or "news"
+    """Endereço curto da notícia, sem cortar palavra no meio."""
+    words = title_key(title).split()
+    while len("-".join(words)) > 60 and len(words) > 1:
+        words.pop()
+    return "-".join(words)[:60] or "news"
 
 
 def edition_article(article: Article, adapted: dict) -> dict:

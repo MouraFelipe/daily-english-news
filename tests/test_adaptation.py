@@ -131,7 +131,8 @@ def test_adapt_returns_the_content_and_the_model_used():
 def test_bad_answer_gets_one_chance_to_be_fixed():
     editor, requests, _ = make_editor(reply("not json"), reply(adaptation()))
     assert editor.adapt(article())["levels"]
-    assert "Fix these problems" in requests[1]["messages"][-1]["content"]
+    assert "Avoid these problems:\n- invalid JSON" in requests[1]["messages"][-1]["content"]
+    assert [message["role"] for message in requests[1]["messages"]] == ["system", "user"]
 
 
 def test_two_bad_answers_drop_the_story():

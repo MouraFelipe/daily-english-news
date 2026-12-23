@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import calendar
 import re
+import time
 import unicodedata
 import urllib.request
 from dataclasses import dataclass, field
@@ -78,13 +79,30 @@ class _TextExtractor(HTMLParser):
 
 
 def html_to_text(html: str) -> str:
-    """Texto puro, um parágrafo por linha, sem legendas de foto nem o rodapé automático do WordPress."""
+    """Texto puro, um parágrafo por linha, sem legendas de foto."""
     extractor = _TextExtractor()
     extractor.feed(html or "")
     extractor.close()
     lines = (re.sub(r"\s+", " ", line).strip() for line in "".join(extractor.parts).split(_BREAK))
-    footer = re.compile(r"^The post .+ appeared first on .+$", re.IGNORECASE)
-    return "\n".join(line for line in lines if line and not footer.match(line))
+    return "\n".join(line for line in lines if line)
+
+
+# linhas que qualquer site coloca em volta da notícia: rodapé do WordPress, tempo de leitura e links "veja mais →"
+_NOISE = re.compile(r"^(the post .+ appeared first on .+|\d+ min read|.*→)$", re.IGNORECASE)
+
+
+def clean_text(text: str, source: dict) -> str:
+    """Deixa só a notícia. `drop_lines` e `stop_at` vêm do sources.json, porque cada site tem as suas sobras."""
+    drop = tuple(prefix.lower() for prefix in source.get("drop_lines", []))
+    stop = {line.lower() for line in source.get("stop_at", [])}
+    kept = []
+    for line in text.split("\n"):
+        lowered = line.lower()
+        if lowered in stop:
+            break
+        if not _NOISE.match(line) and not (drop and lowered.startswith(drop)):
+            kept.append(line)
+    return "\n".join(kept)
 
 
 def normalize_link(url: str) -> str:
@@ -99,10 +117,18 @@ def title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", plain.lower()).strip()
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, attempts: int = 3, opener=urllib.request.urlopen, sleep=time.sleep) -> bytes:
+    """Baixa o feed. Os sites às vezes não respondem de primeira, então tenta de novo antes de desistir."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, */*"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        return response.read(MAX_FEED_BYTES)
+    for attempt in range(1, attempts + 1):
+        try:
+            with opener(request, timeout=TIMEOUT_SECONDS) as response:
+                return response.read(MAX_FEED_BYTES)
+        except OSError:
+            if attempt == attempts:
+                raise
+            sleep(5 * attempt)
+    raise AssertionError("attempts precisa ser pelo menos 1")
 
 
 def _published(entry) -> date | None:
@@ -125,6 +151,7 @@ def parse_feed(data: bytes, source: dict) -> list[Article]:
             continue
         # alguns feeds trazem o texto inteiro em "content" e outros só em "summary": fica o maior
         bodies = [part.get("value", "") for part in entry.get("content", [])] + [entry.get("summary", "")]
+        text = max((html_to_text(body) for body in bodies), key=len)
         articles.append(
             Article(
                 title=title,
@@ -133,7 +160,7 @@ def parse_feed(data: bytes, source: dict) -> list[Article]:
                 license=source["license"],
                 license_url=source["license_url"],
                 published=_published(entry),
-                text=max((html_to_text(body) for body in bodies), key=len),
+                text=clean_text(text, source),
                 author=html_to_text(entry.get("author", "")).replace("\n", " "),
                 tags=[tag["term"] for tag in entry.get("tags", []) if tag.get("term")],
             )
