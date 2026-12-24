@@ -278,7 +278,7 @@ button.link {
 
 /* --- manchete: headline.js divide em linhas e estica cada uma até preencher a coluna --- */
 .headline {
-  font: 800 44px/0.98 var(--headline);
+  font: 800 44px/1.06 var(--headline);
   letter-spacing: -0.012em;
   text-wrap: balance;
   overflow-wrap: anywhere;
