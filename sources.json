@@ -1,0 +1,63 @@
+{
+  "articles_per_edition": 3,
+  "max_age_days": 21,
+  "min_words": 180,
+  "skip_words": ["suicide", "rape", "murder", "massacre", "torture", "behead"],
+  "sources": [
+    {
+      "name": "Global Voices",
+      "feed": "https://globalvoices.org/feed/",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "terms": "https://globalvoices.org/about/global-voices-attribution-policy/",
+      "every_day": true,
+      "skip_titles": ["Q&A:", "Discover more", "Meet "],
+      "skip_phrases": [
+        "content partnership",
+        "republished on Global Voices",
+        "originally published by",
+        "originally written by",
+        "this article was published on"
+      ],
+      "drop_lines": ["Originally published on Global Voices", "Written by ", "This post is part of Global Voices"]
+    },
+    {
+      "name": "Futurity",
+      "feed": "https://www.futurity.org/feed/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms": "https://www.futurity.org/about/",
+      "every_day": true,
+      "skip_titles": ["Watch:", "Listen:", "Podcast"],
+      "drop_lines": ["Source: "]
+    },
+    {
+      "name": "NASA",
+      "feed": "https://www.nasa.gov/feed/",
+      "license": "domínio público",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "skip_titles": ["Curiosity Blog", "APOD", "Award", "Contract", "Media", "Coverage", "Briefing", "to Host"],
+      "skip_phrases": ["Credit & Copyright"],
+      "drop_lines": ["Preparations for Next Moonwalk Simulations Underway"],
+      "stop_at": ["-end-", "Media Contacts", "Share", "Details", "Explore More", "Keep Exploring"]
+    },
+    {
+      "name": "Our World in Data",
+      "feed": "https://ourworldindata.org/atom-data-insights.xml",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms": "https://ourworldindata.org/faqs"
+    },
+    {
+      "name": "Library of Congress",
+      "feed": "https://blogs.loc.gov/loc/feed/",
+      "license": "uso livre com crédito",
+      "license_url": "https://blogs.loc.gov/?p=2",
+      "terms": "https://blogs.loc.gov/?p=2",
+      "skip_titles": ["My Job", "Job:", "Reading List", "Call for"],
+      "skip_phrases": ["guest post by", "guest blog by"],
+      "drop_lines": ["Subscribe to the blog", "-This article also appears", "—This article also appears"]
+    }
+  ]
+}
