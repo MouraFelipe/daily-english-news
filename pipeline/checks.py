@@ -21,10 +21,6 @@ def _without_accents(text: str) -> str:
     return unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
 
 
-def _simple_words(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", _without_accents(text))
-
-
 def _contains(text: str, word: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(word)}(?!\w)", text, re.IGNORECASE) is not None
 
@@ -155,13 +151,6 @@ def check_translation(level: dict) -> list[str]:
         if problem:
             problems.append(f'"{sentence["en"]}" {problem}')
     return problems
-
-
-def is_quoted(evidence: str, source: str) -> bool:
-    """O trecho citado como prova existe mesmo na fonte? Tolera uma ou outra palavra diferente."""
-    words, known = _simple_words(evidence), _simple_words(source)
-    pairs, known_pairs = list(zip(words, words[1:])), set(zip(known, known[1:]))
-    return bool(pairs) and sum(pair in known_pairs for pair in pairs) / len(pairs) >= 0.7
 
 
 def check_vocabulary(raw: list[dict], text: str) -> list[dict]:
