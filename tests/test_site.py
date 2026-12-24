@@ -291,6 +291,23 @@ def test_newest_edition_opens_without_internet(open_page, site):
     assert page.locator("h1").text_content() == "Second park for A2"
 
 
+def test_tomorrows_edition_waits_for_its_day_and_then_opens_without_internet(open_page, site):
+    save(site.folder / "editions", make_edition("2999-01-02", "Future park"))
+    page = open_page(site.url, offline_copy=True)
+    assert titles(page) == ["New park for A2", "Second park for A2", "Third park for A2"]
+    assert page.locator(".archive a").all_text_contents() == ["Sunday, December 20, 2026"]
+    page.wait_for_function("navigator.serviceWorker.controller !== null")
+    site.stop()
+    page.clock.set_fixed_time("2999-01-01T23:59:00")
+    page.reload()
+    page.wait_for_selector(".story")
+    assert titles(page)[0] == "New park for A2"
+    page.clock.set_fixed_time("2999-01-02T06:00:00")
+    page.reload()
+    page.wait_for_selector(".story")
+    assert titles(page) == ["Future park for A2"]
+
+
 def test_site_works_where_the_browser_forbids_storage(open_page, site):
     forbid = "Object.defineProperty({}, '{}', {{ get() {{ throw new Error('proibido'); }} }})"
     script = ";".join([forbid.format("window", "localStorage"), forbid.format("navigator", "serviceWorker")])

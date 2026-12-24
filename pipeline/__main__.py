@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 from .adaptation import Editor
@@ -36,7 +37,8 @@ def print_picks(picks: list[Article]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m pipeline", description="Gera a edição do dia do English News.")
     parser.add_argument("--check", action="store_true", help="só testa as fontes; não chama a IA nem grava nada")
-    parser.add_argument("--force", action="store_true", help="refaz a edição de hoje mesmo se ela já existir")
+    parser.add_argument("--force", action="store_true", help="refaz a edição mesmo se ela já existir")
+    parser.add_argument("--date", type=date.fromisoformat, help="data da edição (AAAA-MM-DD); sem ela, vale hoje")
     options = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):  # mostra o andamento na hora e não trava no terminal do Windows
@@ -44,12 +46,12 @@ def main(argv: list[str] | None = None) -> int:
 
     config = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
     amount = config["articles_per_edition"]
-    today = today_in_brasilia()
-    if not options.check and not options.force and (EDITIONS / f"{today}.json").exists():
-        print(f"A edição de {today} já existe. Use --force para refazer.")
+    day = options.date or today_in_brasilia()
+    if not options.check and not options.force and (EDITIONS / f"{day}.json").exists():
+        print(f"A edição de {day} já existe. Use --force para refazer.")
         return 0
 
-    ranked, reports = candidates(config, EDITIONS, today)
+    ranked, reports = candidates(config, EDITIONS, day)
     print_reports(reports)
     print_picks(ranked[: amount * 2])
     if options.check:
@@ -61,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     if not articles:
         print("Nenhuma notícia ficou pronta hoje; o site continua com a última edição.")
         return 1
-    path = save(EDITIONS, {"date": today.isoformat(), "articles": articles})
+    path = save(EDITIONS, {"date": day.isoformat(), "articles": articles})
     print(f"Edição pronta com {len(articles)} notícia(s): {path.relative_to(ROOT)}")
     return 0
 
