@@ -85,11 +85,10 @@ def _array(items: dict, least: int, most: int) -> dict:
 
 
 _TEXT = {"type": "string"}
-
-
-CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
 _ONE_PER_LEVEL = {name: _TEXT for name in reversed(LEVELS)}  # do mais completo ao mais simples, como a IA escreve
 LONG_STORY = 400  # em palavras; abaixo disso, a notícia pode não ter doze fatos para contar
+
+CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
 CHECK_SCHEMA = _object(difference={"type": "string", "maxLength": 200}, wrong={"type": "boolean"})
 FIX_SCHEMA = _object(sentence={"type": "string", "maxLength": 200})
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
@@ -239,15 +238,16 @@ class Editor:
     def _proofread(self, source: str, name: str, quote: str, sentence: str, opening: bool) -> str:
         """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
         for attempt in range(ATTEMPTS):
-            mistake = self._mistake(source, quote, sentence, opening) if sentence else ""
+            mistake = sentence and self._mistake(source, quote, sentence, opening)
             if not mistake:
-                break
-            again = attempt < ATTEMPTS - 1
-            prompt = fix_prompt(source, name, quote, sentence, mistake)
-            fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip() if again else ""
+                return sentence
+            fixed = ""
+            if attempt < ATTEMPTS - 1:
+                prompt = fix_prompt(source, name, quote, sentence, mistake)
+                fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip()
             self._log(f"  {name}: {sentence} [{mistake}] -> {fixed or '(cortada)'}")
             sentence = fixed
-        return sentence
+        return ""
 
     def _mistake(self, source: str, quote: str, sentence: str, opening: bool) -> str:
         """O que há de errado em uma frase, pelas regras ou pela comparação com a fonte. Vazio se ela está certa."""
@@ -255,7 +255,10 @@ class Editor:
         if broken_rule:
             return broken_rule
         answer = self._ask(EDITOR, check_prompt(source, quote, sentence), CHECK_SCHEMA)
-        return answer["difference"].strip() if answer["wrong"] else ""
+        if not answer["wrong"]:
+            return ""
+        reason = answer["difference"].strip()
+        return reason if reason.lower().strip(".") not in ("", "nothing") else "it is false or it is not natural English"
 
     def _translated(self, name: str, level: dict, context: str) -> dict:
         lines = lines_of(level)

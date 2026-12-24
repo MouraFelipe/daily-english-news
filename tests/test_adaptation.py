@@ -315,6 +315,12 @@ def test_wrong_sentence_is_written_again(sentence, reason):
     assert ai.prompts("wrong")[-1].endswith("Sentence to check: The new park is near the big river and the old school.")
 
 
+def test_wrong_sentence_without_a_reason_is_also_written_again():
+    ai = FakeAi({"The mayor cried.": "Nothing."}, paragraphs=[facts_with("The mayor cried.")])
+    assert adapted_sentences(ai) == [ENGLISH] * 12
+    assert "Problem: it is false or it is not natural English" in ai.prompts("sentence")[0]
+
+
 def test_sentence_that_stays_wrong_is_cut_only_from_its_level():
     lies = {"The mayor cried.": "there is no mayor", "The mayor smiled.": "there is no mayor"}
     ai = FakeAi(lies, paragraphs=[facts_with("The mayor cried.")], sentence=[{"sentence": "The mayor smiled."}] * 2)
