@@ -182,7 +182,7 @@ class Editor:
             start = time.monotonic()
             try:
                 content, problems = check(self._ask(system, prompt + note, schema, attempt))
-            except (ValueError, KeyError, TypeError) as error:
+            except (ValueError, LookupError, TypeError) as error:
                 content, problems = {}, [f"the JSON was not complete ({type(error).__name__})"]
             self._log(f"  {label}: {'; '.join(problems) or 'ok'} ({time.monotonic() - start:.0f}s)")
             if not problems:

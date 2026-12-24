@@ -59,7 +59,7 @@ articles[]
 | Uma notícia não passa na conferência | Entra a próxima da fila |
 | A IA para ou demora demais | A edição sai com o que ficou pronto |
 | Nada ficou pronto | O site continua com a última edição e o GitHub avisa por e-mail |
-| O agendamento das 5h23 falha | O das 8h23 tenta de novo |
+| O agendamento das 4h23 falha | O das 7h23 tenta de novo |
 | O leitor está sem internet | O aplicativo abre a última edição guardada |
 
 ## Cuidados

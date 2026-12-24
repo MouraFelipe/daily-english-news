@@ -55,6 +55,15 @@ def _portuguese_score(text: str) -> int:
     return sum(word in _PORTUGUESE for word in words) - sum(word in _ENGLISH for word in words)
 
 
+# frases que não contam nada, como "This is a difficult thing." e "The work is very hard."
+_EMPTY = re.compile(
+    r"(this|that|it|the (work|task|job|problem|situation|story)) is (an? )?((very|really|also|so) )*"
+    r"(difficult|hard|important|big|great|good|bad|serious|complex|special|interesting)"
+    r"( (thing|problem|situation|task|challenge|change|idea|issue|work|job|story))?( for (them|people|everyone))?[.!]",
+    re.IGNORECASE,
+)
+
+
 def _breaks(text: str) -> int:
     """Quantas vezes uma frase termina e outra começa."""
     return len(re.findall(r"[.!?]\s+[A-ZÀ-Ú]", text))
@@ -88,7 +97,7 @@ def check_text(name: str, raw: dict, source: str = "") -> tuple[dict, list[str]]
         problems.append("title or title_pt is missing")
     for paragraph in raw["paragraphs"]:
         sentences = [{"en": _plain(sentence["en"]), "pt": _plain(sentence["pt"])} for sentence in paragraph]
-        sentences = [sentence for sentence in sentences if sentence["en"]]
+        sentences = [sentence for sentence in sentences if sentence["en"] and not _EMPTY.fullmatch(sentence["en"])]
         if sentences:
             level["paragraphs"].append(sentences)
 

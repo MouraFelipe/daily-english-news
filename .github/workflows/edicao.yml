@@ -2,8 +2,8 @@ name: Edição do dia
 
 on:
   schedule:
-    - cron: "23 8 * * *" # 5h23 em Brasília
-    - cron: "23 11 * * *" # 8h23: segunda chance; termina em segundos se a edição já saiu
+    - cron: "23 7 * * *" # 4h23 em Brasília; leva cerca de 1 hora
+    - cron: "23 10 * * *" # 7h23: segunda chance; termina em segundos se a edição já saiu
   workflow_dispatch:
     inputs:
       refazer:

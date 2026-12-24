@@ -18,12 +18,12 @@ No celular, abra o link no Chrome e toque em **Adicionar à tela inicial**: ele 
 
 Não há servidor, banco de dados, chave de API nem custo. Tudo roda no GitHub:
 
-1. **Coleta:** todo dia, às 5h23, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes.
+1. **Coleta:** todo dia, às 4h23, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes.
 2. **Adaptação:** o Gemma 4 12B, um modelo de IA aberto que roda na própria máquina do GitHub, escreve os três níveis, a tradução, o vocabulário e as perguntas.
 3. **Conferência:** o programa recusa texto fora do tamanho do nível, tradução trocada, número que não está na notícia e pergunta com gabarito duvidoso, e corta frase que a notícia não sustenta. O que não passa é refeito ou trocado por outra notícia.
-4. **Publicação:** a edição é gravada em `site/editions/` e o site é publicado no GitHub Pages.
+4. **Publicação:** a edição é gravada em `site/editions/` e o site é publicado no GitHub Pages. Tudo leva cerca de 1 hora.
 
-Se algo falhar, o site continua com a última edição, há uma segunda tentativa às 8h23 e o GitHub avisa por e-mail.
+Se algo falhar, o site continua com a última edição, há uma segunda tentativa às 7h23 e o GitHub avisa por e-mail.
 
 ## Fontes
 

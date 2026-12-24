@@ -65,6 +65,21 @@ def test_bad_text_is_refused(change, expected):
     assert expected in " ".join(problems)
 
 
+def test_sentences_that_say_nothing_are_cut():
+    raw = text_answer("A2")
+    expected = [list(paragraph) for paragraph in raw["paragraphs"]]
+    empty = ["This is a difficult thing.", "The work is very hard.", "It is also very important for people."]
+    raw["paragraphs"].append([{"en": text, "pt": "Isto não diz nada de novo."} for text in empty])
+    assert check_text("A2", raw, "The park opened.") == ({**raw, "paragraphs": expected}, [])
+
+
+def test_simple_sentences_that_say_something_stay():
+    useful = ["This is a good place for birds.", "It is a big park.", "The work is hard because the snow is deep."]
+    raw = text_answer("A2")
+    raw["paragraphs"].append([{"en": text, "pt": "Esta frase traz uma informação de verdade."} for text in useful])
+    assert check_text("A2", raw, "The park opened.") == (raw, [])
+
+
 def test_numbers_can_be_written_in_another_way():
     source = "About three decades ago, 50,000 women, 1.5 million trees and two dozen lakes. It started in May 2024."
     assert {"3", "30", "50000", "1.5", "24", "2024"} <= _known_numbers(source)
@@ -240,20 +255,26 @@ def test_refused_text_is_asked_again_with_the_reason():
 
 def test_sentence_the_article_does_not_support_is_cut():
     answer = text_answer("A2")
-    answer["paragraphs"].append([{"en": "This is a very big problem.", "pt": "Isto é um problema muito grande."}])
+    answer["paragraphs"].append([{"en": "The park has a new school.", "pt": "O parque tem uma escola nova."}])
     ai = FakeAi(paragraphs=[None, answer], wrong_sentences=[None, {"wrong_sentences": [12, 12]}])
     levels = ai.editor().adapt(article())["levels"]
     assert levels["A2"]["paragraphs"] == text_answer("A2")["paragraphs"]
     assert len(ai.prompts("paragraphs")) == len(LEVELS)
 
 
+def test_sentence_number_that_does_not_exist_only_repeats_the_request():
+    ai = FakeAi(wrong_sentences=[{"wrong_sentences": [99]}])
+    assert ai.editor().adapt(article())["levels"]
+    assert len(ai.prompts("paragraphs")) == len(LEVELS) + 1
+
+
 def test_text_that_gets_too_short_after_the_cut_is_asked_again():
     answer = text_answer("A1")
-    answer["paragraphs"][0][0] = {"en": "This is a very big problem.", "pt": "Isto é um problema muito grande."}
+    answer["paragraphs"][0][0] = {"en": "The park has a new school.", "pt": "O parque tem uma escola nova."}
     answer["paragraphs"][0].pop()
     ai = FakeAi(paragraphs=[answer], wrong_sentences=[{"wrong_sentences": [1]}])
     assert ai.editor().adapt(article())["levels"]
-    assert ai.prompts("paragraphs")[1].endswith('- the article does not say this: "This is a very big problem."')
+    assert ai.prompts("paragraphs")[1].endswith('- the article does not say this: "The park has a new school."')
 
 
 def test_text_that_never_passes_drops_the_story():
