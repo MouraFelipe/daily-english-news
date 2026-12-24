@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   conferir:
-    name: ${{ matrix.dia }} ${{ matrix.indice }}
+    name: ${{ matrix.jeitos }} ${{ matrix.dia }} ${{ matrix.indice }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     strategy:
@@ -14,6 +14,7 @@ jobs:
       matrix:
         dia: ["2026-12-23", "2026-12-24"]
         indice: [0, 1, 2]
+        jeitos: [AC, BD]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -21,4 +22,4 @@ jobs:
           python-version: "3.13"
       - run: pip install --quiet -r requirements.txt
       - run: bash .github/scripts/ligar-ia.sh
-      - run: free -m; python experimento.py ${{ matrix.dia }} ${{ matrix.indice }}; free -m
+      - run: free -m; python experimento.py ${{ matrix.dia }} ${{ matrix.indice }} ${{ matrix.jeitos }}; free -m
