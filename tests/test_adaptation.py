@@ -86,6 +86,11 @@ def test_date_that_depends_on_today_is_a_problem(sentence):
     assert "give the date" in sentence_problem(sentence)
 
 
+def test_first_sentence_must_say_who_the_story_is_about():
+    assert "must give the name" in sentence_problem("He won a prize.", opening=True)
+    assert sentence_problem("He won a prize.") == sentence_problem("Hector won a prize.", opening=True) == ""
+
+
 @pytest.mark.parametrize("sentence", ["It is the last park.", "He may come in May 2026.", "This river is long."])
 def test_similar_words_are_not_a_date(sentence):
     assert sentence_problem(sentence, "In May 2026.") == ""
@@ -321,6 +326,21 @@ def test_sentence_with_nothing_true_to_say_is_cut_at_once():
     ai = FakeAi(lies, paragraphs=[facts_with("The mayor cried.")], sentence=[{"sentence": " "}])
     assert adapted_sentences(ai) == [ENGLISH] * 11
     assert len(ai.prompts("wrong")) == 13 * len(LEVELS)
+
+
+def test_opening_sentence_without_a_name_is_written_again():
+    ai = FakeAi(paragraphs=[facts_with("It opened in the city.", 0)], sentence=[{"sentence": "The park opened in the city."}])
+    assert adapted_sentences(ai)[0] == "The park opened in the city."
+    ai = FakeAi(paragraphs=[facts_with("It opened in the city.", 1)])
+    assert adapted_sentences(ai)[1] == "It opened in the city."
+
+
+@pytest.mark.parametrize("words, least", [(399, 3), (400, 4)])
+def test_long_story_has_more_facts(words, least):
+    ai = FakeAi()
+    ai.editor().adapt(article(text="word " * words))
+    [schema] = [ai.properties(payload) for _, _, payload in ai.requests if ai.kind(payload) == "paragraphs"]
+    assert schema["paragraphs"]["items"]["minItems"] == least
 
 
 def test_story_without_the_main_news_is_asked_again():

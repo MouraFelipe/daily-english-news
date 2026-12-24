@@ -55,7 +55,7 @@ CATEGORIES = (
 ATTEMPTS = 3  # vezes que cada pedido pode ser feito antes de a notícia ser descartada
 
 DEFAULT_URL = "http://127.0.0.1:8080/v1/chat/completions"
-DEFAULT_MODEL = "Gemma 4 12B"
+DEFAULT_MODEL = "Gemma 4 26B"
 TIMEOUT_SECONDS = 900  # sem placa de vídeo, uma resposta longa leva alguns minutos
 
 
@@ -89,10 +89,7 @@ _TEXT = {"type": "string"}
 
 CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
 _ONE_PER_LEVEL = {name: _TEXT for name in reversed(LEVELS)}  # do mais completo ao mais simples, como a IA escreve
-FACTS_SCHEMA = _object(
-    title=_object(**_ONE_PER_LEVEL),
-    paragraphs=_array(_array(_object(quote=_TEXT, **_ONE_PER_LEVEL), 3, 4), 3, 3),
-)
+LONG_STORY = 400  # em palavras; abaixo disso, a notícia pode não ter doze fatos para contar
 CHECK_SCHEMA = _object(difference={"type": "string", "maxLength": 200}, wrong={"type": "boolean"})
 FIX_SCHEMA = _object(sentence={"type": "string", "maxLength": 200})
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
@@ -104,6 +101,11 @@ STUDY_SCHEMA = _object(
         QUESTIONS_PER_LEVEL + 1,
     ),
 )
+
+
+def _facts_schema(least: int) -> dict:
+    fact = _object(quote=_TEXT, **_ONE_PER_LEVEL)
+    return _object(title=_object(**_ONE_PER_LEVEL), paragraphs=_array(_array(fact, least, 4), 3, 3))
 
 
 def _translation_schema(amount: int) -> dict:
@@ -213,26 +215,30 @@ class Editor:
     def _texts(self, article: Article, source: str) -> dict[str, dict]:
         """Os três níveis em inglês. A IA conta os mesmos fatos em todos, e depois cada frase é conferida sozinha."""
 
-        def proofread(quote: str, sentences: dict) -> dict:
-            return {name: self._proofread(source, name, quote, sentences[name]) for name in LEVELS}
+        def proofread(quote: str, sentences: dict, opening: bool = False) -> dict:
+            return {name: self._proofread(source, name, quote, sentences[name], opening) for name in LEVELS}
 
         def check(raw: dict) -> tuple[dict, list[str]]:
             levels, problems = _by_level(raw["title"], raw["paragraphs"])
             if problems:
                 return levels, problems
             title = proofread(article.title, raw["title"])
-            paragraphs = [[proofread(fact["quote"], fact) for fact in facts] for facts in raw["paragraphs"]]
+            main_news = raw["paragraphs"][0][0]
+            paragraphs = [
+                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts] for facts in raw["paragraphs"]
+            ]
             levels, problems = _by_level(title, paragraphs)
             if not all(paragraphs[0][0].values()):
                 problems.append("the first fact, which is the main news, must be right at every level")
             return levels, problems
 
-        return self._ask_until_good("textos", EDITOR, facts_prompt(source), FACTS_SCHEMA, check)
+        schema = _facts_schema(least=4 if article.words >= LONG_STORY else 3)
+        return self._ask_until_good("textos", EDITOR, facts_prompt(source), schema, check)
 
-    def _proofread(self, source: str, name: str, quote: str, sentence: str) -> str:
+    def _proofread(self, source: str, name: str, quote: str, sentence: str, opening: bool) -> str:
         """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
         for attempt in range(ATTEMPTS):
-            mistake = self._mistake(source, quote, sentence) if sentence else ""
+            mistake = self._mistake(source, quote, sentence, opening) if sentence else ""
             if not mistake:
                 break
             again = attempt < ATTEMPTS - 1
@@ -242,9 +248,9 @@ class Editor:
             sentence = fixed
         return sentence
 
-    def _mistake(self, source: str, quote: str, sentence: str) -> str:
+    def _mistake(self, source: str, quote: str, sentence: str, opening: bool) -> str:
         """O que há de errado em uma frase, pelas regras ou pela comparação com a fonte. Vazio se ela está certa."""
-        broken_rule = sentence_problem(sentence, source)
+        broken_rule = sentence_problem(sentence, source, opening)
         if broken_rule:
             return broken_rule
         answer = self._ask(EDITOR, check_prompt(source, quote, sentence), CHECK_SCHEMA)
