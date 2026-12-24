@@ -9,39 +9,25 @@ permissions:
 
 jobs:
   noticia:
-    name: ${{ matrix.modelo }} ${{ matrix.dia }} ${{ matrix.indice }}
+    name: ${{ matrix.dia }} ${{ matrix.indice }}
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         dia: ["2026-12-23", "2026-12-24"]
         indice: [0, 1, 2]
-        modelo: [12b, 26b]
-        include:
-          - modelo: 12b
-            url: google/gemma-4-12B-it-qat-q4_0-gguf/resolve/main/gemma-4-12b-it-qat-q4_0.gguf
-            mtp: unsloth/gemma-4-12B-it-qat-GGUF/resolve/main/mtp-gemma-4-12B-it.gguf
-          - modelo: 26b
-            url: unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: pip install --quiet -r requirements.txt
-      - name: Baixar
-        run: |
-          mkdir -p ia/llama
-          curl -fsSL "https://github.com/ggml-org/llama.cpp/releases/download/b13638/llama-b13638-bin-ubuntu-arm64.tar.gz" | tar xz -C ia/llama --strip-components=1
-          curl -fsSL --retry 5 --retry-all-errors -o ia/modelo.gguf "https://huggingface.co/${{ matrix.url }}"
-          if [ -n "${{ matrix.mtp }}" ]; then curl -fsSL --retry 5 --retry-all-errors -o ia/mtp.gguf "https://huggingface.co/${{ matrix.mtp }}"; fi
-      - name: Ligar
-        run: |
-          extra=""; if [ -f ia/mtp.gguf ]; then extra="--model-draft ia/mtp.gguf --spec-type draft-mtp"; fi
-          LD_LIBRARY_PATH=$PWD/ia/llama nohup ia/llama/llama-server -m ia/modelo.gguf --host 127.0.0.1 --port 8080 -c 8192 -np 1 -t 4 --cache-ram 0 --reasoning-budget 3000 $extra > /tmp/ia.log 2>&1 &
-          for i in $(seq 1 150); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
-          curl -s http://127.0.0.1:8080/health; free -m
+      - uses: actions/cache@v6
+        with:
+          path: ia
+          key: ia-${{ hashFiles('.github/scripts/ligar-ia.sh') }}
+      - run: bash .github/scripts/ligar-ia.sh
       - run: python experimento.py ${{ matrix.dia }} ${{ matrix.indice }}
       - if: always()
-        run: free -m; tail -n 5 /tmp/ia.log | cut -c1-300
+        run: free -m
