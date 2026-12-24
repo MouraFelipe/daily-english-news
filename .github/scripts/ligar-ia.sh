@@ -12,10 +12,10 @@ declare -A LLAMA_SHA256=(
   [arm64]=1dac5aace75d467695e7ce18b34a3e49c1b9fe6c2900bff3f03841aefdc7098a
   [x64]=62c807f09f4450e346cbd288115e13950ff49f4ff8ad6bf86650ed4eb7aa09e4
 )
-# Gemma 4 12B, do Google, licença Apache 2.0, na versão compacta oficial (7 GB). Foi o melhor texto entre os que
-# cabem com folga nos 16 GB da máquina: o de 26B escreve parecido, mas encosta no limite da memória.
-MODELO=https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf
-MODELO_SHA256=93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b
+# Gemma 4 26B, do Google, licença Apache 2.0, na versão compacta da Unsloth (12,7 GB). Entre os que cabem nos 16 GB da
+# máquina, é o que escreve e confere melhor (ver a DEC-008).
+MODELO=https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/c099eb48e663fd284577b04978a94ffccb261841/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
+MODELO_SHA256=811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052
 
 baixar() { # endereço, arquivo, sha256
   if [ -f "$2" ] && echo "$3  $2" | sha256sum --check --status; then
