@@ -11,7 +11,7 @@ jobs:
   noticia:
     name: ${{ matrix.modelo }} ${{ matrix.dia }} ${{ matrix.indice }}
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
