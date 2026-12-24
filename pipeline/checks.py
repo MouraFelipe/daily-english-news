@@ -67,16 +67,15 @@ _EMPTY = re.compile(
     re.IGNORECASE,
 )
 
-
-# datas que só fazem sentido no dia em que a notícia original saiu
+# datas que só fazem sentido no dia em que a notícia original saiu; "may" fica de fora porque também é "pode"
 _RELATIVE_DATE = re.compile(
     r"\b(yesterday|tomorrow|tonight|(last|next|this) (night|week|weekend|month|year|spring|summer|fall|autumn|winter|"
-    r"(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|"
+    r"(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|june|july|august|september|october|"
     r"november|december))\b",
     re.IGNORECASE,
 )
 
-
+# palavras que só fazem sentido quando o texto já disse de quem ou do que está falando
 _PRONOUN = re.compile(r"(he|she|it|they|his|her|its|their|this|these|those)\b", re.IGNORECASE)
 
 
@@ -147,6 +146,11 @@ def check_english(name: str, level: dict) -> list[str]:
     if _portuguese_score(text) > 0:
         problems.append("the text must be in English")
     return problems
+
+
+def without_number(text: str) -> str:
+    """A IA recebe as frases numeradas e às vezes devolve a tradução com o número na frente: "1. O parque abriu."."""
+    return re.sub(r"^\d+[.)]\s+", "", text)
 
 
 def check_translation(level: dict) -> list[str]:
