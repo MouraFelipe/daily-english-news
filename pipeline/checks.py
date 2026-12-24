@@ -17,6 +17,12 @@ def _plain(value) -> str:
     return re.sub(r"\s+", " ", value).strip() if isinstance(value, str) else ""
 
 
+def _without_period(value) -> str:
+    """Tira o ponto do fim, mas não o de uma sigla, como "U.S."."""
+    text = _plain(value)
+    return text[:-1] if text.endswith(".") and text.count(".") == 1 else text
+
+
 def _without_accents(text: str) -> str:
     return unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
 
@@ -39,8 +45,9 @@ def _digits(text: str) -> set[str]:
 
 
 def _known_numbers(source: str) -> set[str]:
-    """Números da notícia, também os escritos por extenso ("three decades" permite 3 e 30)."""
+    """Números da notícia, também os escritos de outro jeito: "three decades" permite 30 e "19th century", 1800."""
     known = _digits(source)
+    known |= {str((int(number) - 1) * 100) for number in re.findall(r"\b(\d\d?)(?:st|nd|rd|th)[ -]centur", source)}
     for word, unit in re.findall(r"\b([a-z]+|\d+)(?:[ -](decades|dozen|hundred|thousand))?\b", source.lower()):
         value = int(word) if word.isdigit() else _NUMBER_WORDS.get(word)
         if value is not None:
@@ -110,8 +117,12 @@ def lines_of(level: dict) -> list[str]:
 
 
 def clean_text(raw: dict) -> dict:
-    """Tira espaços a mais, parágrafos vazios e frases que não contam nada. A tradução pode ainda não existir."""
-    level = {"title": _plain(raw["title"]), "title_pt": _plain(raw.get("title_pt")), "paragraphs": []}
+    """Tira espaços a mais, ponto no fim do título, parágrafos vazios e frases que não contam nada.
+
+    A tradução pode ainda não existir.
+    """
+    titles = {key: _without_period(raw.get(key)) for key in ("title", "title_pt")}
+    level = {**titles, "paragraphs": []}
     for paragraph in raw["paragraphs"]:
         items = [item if isinstance(item, dict) else {"en": item} for item in paragraph]
         sentences = [{"en": _plain(item["en"]), "pt": _plain(item.get("pt"))} for item in items]
@@ -223,18 +234,13 @@ def check_level(name: str, level: dict) -> list[str]:
     return [f"{name}: {problem}" for problem in problems]
 
 
-def _option(text: str) -> str:
-    """Tira o ponto final: quando só a alternativa certa vem com ponto, ele entrega a resposta."""
-    text = _plain(text)
-    return text[:-1] if text.endswith(".") and text.count(".") == 1 else text
-
-
 def shuffled_questions(raw: list[dict], seed: str) -> list[dict]:
     """Troca "certa + duas erradas" por três alternativas embaralhadas, sempre do mesmo jeito para a mesma notícia."""
     generator = random.Random(seed)
     questions = []
     for item in raw:
-        options = [_option(option) for option in (item["right"], *item["wrong"])]
+        # quando só a alternativa certa vem com ponto, ele entrega a resposta
+        options = [_without_period(option) for option in (item["right"], *item["wrong"])]
         order = generator.sample(range(3), 3)
         questions.append(
             {
