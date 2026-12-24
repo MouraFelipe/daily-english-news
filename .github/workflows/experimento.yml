@@ -1,0 +1,34 @@
+name: Experimento de texto
+
+on:
+  push:
+    branches: ["teste/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  noticia:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        dia: ["2026-12-23", "2026-12-24"]
+        indice: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: ia
+          key: ia-${{ hashFiles('.github/scripts/ligar-ia.sh') }}
+      - run: bash .github/scripts/ligar-ia.sh
+      - run: python experimento.py ${{ matrix.dia }} ${{ matrix.indice }} conferir,refazer
+      - if: always()
+        run: |
+          free -m
+          grep -E "checkpoint|swa|n_ctx" /tmp/ia.log | head -n 30 || true
