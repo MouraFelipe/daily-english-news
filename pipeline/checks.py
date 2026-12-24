@@ -148,6 +148,11 @@ def check_english(name: str, level: dict) -> list[str]:
     return problems
 
 
+def without_number(text: str) -> str:
+    """A IA recebe as frases numeradas e às vezes devolve a tradução com o número na frente: "1. O parque abriu."."""
+    return re.sub(r"^\d+[.)]\s+", "", text)
+
+
 def check_translation(level: dict) -> list[str]:
     problems = [] if level["title_pt"] else ["the title has no Portuguese translation"]
     for sentence in sentences_of(level):

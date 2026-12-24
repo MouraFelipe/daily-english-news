@@ -32,6 +32,7 @@ from .checks import (
     sentence_problem,
     sentences_of,
     shuffled_questions,
+    without_number,
 )
 from .ingestion import USER_AGENT, Article
 from .prompts import (
@@ -269,7 +270,7 @@ class Editor:
         lines = lines_of(level)
 
         def check(raw: dict) -> tuple[dict, list[str]]:
-            portuguese = dict(zip(lines, [raw["title_pt"], *raw["sentences_pt"]], strict=True))
+            portuguese = dict(zip(lines, map(without_number, [raw["title_pt"], *raw["sentences_pt"]]), strict=True))
             paragraphs = [[{"en": x["en"], "pt": portuguese[x["en"]]} for x in items] for items in level["paragraphs"]]
             translated = clean_text({**level, "title_pt": raw["title_pt"], "paragraphs": paragraphs})
             return translated, check_translation(translated)
