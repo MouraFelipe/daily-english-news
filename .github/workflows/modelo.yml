@@ -1,0 +1,18 @@
+name: Modelo
+on:
+  push:
+    branches: ["teste/modelo"]
+permissions:
+  contents: read
+jobs:
+  sha:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - run: |
+          u=https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf
+          curl -sI "$u" | grep -iE "x-repo-commit|x-linked-etag|x-linked-size"
+          c=$(curl -sI "$u" | grep -i x-repo-commit | tr -d '\r' | cut -d' ' -f2)
+          curl -s "https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('sha'), d.get('cardData',{}).get('license'), d.get('cardData',{}).get('base_model'), d.get('lastModified'))"
+          time curl -fsSL -o m.gguf "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/$c/gemma-4-26B-A4B-it-UD-Q3_K_M.gguf"
+          sha256sum m.gguf; ls -la m.gguf; df -h . | tail -1
