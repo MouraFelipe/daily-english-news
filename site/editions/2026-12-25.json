@@ -1,0 +1,1111 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "id": "a-human-resource-specialist-in-china-admits-men-are",
+      "category": "Society",
+      "source": {
+        "name": "Global Voices",
+        "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
+        "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions",
+        "author": "Lina Ma",
+        "published": "2026-12-22",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "adapted_by": "Gemma 4 26B",
+      "levels": {
+        "A1": {
+          "title": "Companies in China often choose men for jobs.",
+          "title_pt": "Empresas na China costumam escolher homens para vagas de emprego.",
+          "paragraphs": [
+            [
+              {
+                "en": "A specialist says men get more jobs.",
+                "pt": "Uma especialista afirma que os homens conseguem mais empregos."
+              },
+              {
+                "en": "China wants more babies. Companies fear this risk.",
+                "pt": "A China quer ter mais bebês. As empresas temem esse risco."
+              },
+              {
+                "en": "Employers judge people by their expected behavior.",
+                "pt": "Os empregadores julgam as pessoas com base no comportamento esperado delas."
+              },
+              {
+                "en": "China started a new policy in 2021.",
+                "pt": "A China iniciou uma nova política em 2021."
+              }
+            ],
+            [
+              {
+                "en": "Women without children got fewer interviews.",
+                "pt": "Mulheres sem filhos receberam menos convites para entrevistas."
+              },
+              {
+                "en": "Women with two children got fewer interview calls.",
+                "pt": "Mulheres com dois filhos receberam menos convites para entrevistas."
+              },
+              {
+                "en": "Some women got fewer calls after the policy.",
+                "pt": "Algumas mulheres receberam menos chamadas após a política."
+              },
+              {
+                "en": "Employers checked if women were married.",
+                "pt": "Os empregadores verificavam se as mulheres eram casadas."
+              }
+            ],
+            [
+              {
+                "en": "Employers gave short jobs to women of childbearing age.",
+                "pt": "Os empregadores ofereciam empregos de curta duração para mulheres em idade fértil."
+              },
+              {
+                "en": "The number of working women in China fell over many years.",
+                "pt": "O número de mulheres que trabalham na China caiu ao longo de muitos anos."
+              },
+              {
+                "en": "China needs cheap childcare and better laws.",
+                "pt": "A China precisa de creches baratas e de leis melhores."
+              },
+              {
+                "en": "The state wants babies. Employers worry.",
+                "pt": "O Estado quer bebês. Os empregadores estão preocupados."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "fear",
+              "pt": "temem",
+              "example": "They fear the big dog."
+            },
+            {
+              "word": "judge",
+              "pt": "julgam",
+              "example": "Do not judge the book."
+            },
+            {
+              "word": "fewer",
+              "pt": "menos",
+              "example": "I have fewer books today."
+            },
+            {
+              "word": "interview calls",
+              "pt": "convites para entrevistas",
+              "example": "She receives many interview calls."
+            },
+            {
+              "word": "married",
+              "pt": "casadas",
+              "example": "They are a married couple."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who gets more jobs in China?",
+              "options": [
+                "Children",
+                "Men",
+                "Women"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que os homens conseguem mais empregos."
+            },
+            {
+              "question": "When did China start a new policy?",
+              "options": [
+                "In 2022",
+                "In 2020",
+                "In 2021"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a China iniciou uma nova política em 2021."
+            },
+            {
+              "question": "What did employers check about women?",
+              "options": [
+                "If they were tall",
+                "If they were married",
+                "If they were rich"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que os empregadores verificavam se as mulheres eram casadas."
+            }
+          ]
+        },
+        "A2": {
+          "title": "In some hiring decisions in China, companies chose men more than women.",
+          "title_pt": "Em algumas decisões de contratação na China, empresas escolheram mais homens do que mulheres.",
+          "paragraphs": [
+            [
+              {
+                "en": "A specialist says companies choose men for jobs more often.",
+                "pt": "Uma especialista afirma que as empresas escolhem homens para cargos com mais frequência."
+              },
+              {
+                "en": "China wants more babies, so companies think women are a risk.",
+                "pt": "A China quer aumentar a natalidade, por isso as empresas consideram as mulheres um risco."
+              },
+              {
+                "en": "Employers judge people based on assumptions about their future.",
+                "pt": "Empregadores julgam as pessoas com base em suposições sobre o seu futuro."
+              },
+              {
+                "en": "China started a new policy in 2021 for more babies.",
+                "pt": "A China iniciou uma nova política em 2021 para incentivar o nascimento de mais bebês."
+              }
+            ],
+            [
+              {
+                "en": "A study found that women without children got fewer interviews.",
+                "pt": "Um estudo revelou que mulheres sem filhos conseguiram menos entrevistas."
+              },
+              {
+                "en": "A study found that childfree women of reproductive age received fewer calls than men and mothers.",
+                "pt": "Um estudo constatou que mulheres sem filhos em idade reprodutiva receberam menos chamadas do que homens e mães."
+              },
+              {
+                "en": "Even women who did not say if they had children got fewer calls.",
+                "pt": "Mesmo as mulheres que não informaram se tinham filhos receberam menos chamadas."
+              },
+              {
+                "en": "A study found that employers checked if women were married and wanted children for promotions.",
+                "pt": "Um estudo mostrou que, para promoções, os empregadores verificavam se as mulheres eram casadas e se queriam ter filhos."
+              }
+            ],
+            [
+              {
+                "en": "A study found that employers gave women of childbearing age short-term jobs.",
+                "pt": "Um estudo indicou que empregadores ofereciam empregos de curto prazo para mulheres em idade fértil."
+              },
+              {
+                "en": "The percentage of women working in China fell from 73% to 60% by 2025.",
+                "pt": "O percentual de mulheres que trabalham na China caiu de 73% para 60% até 2025."
+              },
+              {
+                "en": "China needs cheap childcare and stronger enforcement of anti-discrimination laws.",
+                "pt": "A China precisa de creches acessíveis e de uma fiscalização mais rigorosa das leis contra a discriminação."
+              },
+              {
+                "en": "The state wants babies, but employers worry about childcare.",
+                "pt": "O Estado quer o aumento da natalidade, mas os empregadores se preocupam com os custos de cuidados infantis."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "assumptions",
+              "pt": "suposições",
+              "example": "Don't make assumptions about people."
+            },
+            {
+              "word": "childfree",
+              "pt": "sem filhos",
+              "example": "Many childfree people travel a lot."
+            },
+            {
+              "word": "reproductive age",
+              "pt": "idade reprodutiva",
+              "example": "The medicine is for women of reproductive age."
+            },
+            {
+              "word": "childbearing age",
+              "pt": "idade fértil",
+              "example": "Women of childbearing age need care."
+            },
+            {
+              "word": "enforcement",
+              "pt": "fiscalização",
+              "example": "The law needs better enforcement."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why do companies think women are a risk?",
+              "options": [
+                "Because China wants more babies",
+                "Because women are tired",
+                "Because women are expensive"
+              ],
+              "answer": 0,
+              "explanation_pt": "As empresas veem as mulheres como um risco porque a China quer aumentar a natalidade."
+            },
+            {
+              "question": "When did China start a new policy for more babies?",
+              "options": [
+                "In 2022",
+                "In 2020",
+                "In 2021"
+              ],
+              "answer": 2,
+              "explanation_pt": "A China iniciou uma nova política em 2021."
+            },
+            {
+              "question": "What did employers check for promotions?",
+              "options": [
+                "If women were tall",
+                "If women were married",
+                "If women were rich"
+              ],
+              "answer": 1,
+              "explanation_pt": "Os empregadores verificavam se as mulheres eram casadas para promoções."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Men are prioritized in hiring in China",
+          "title_pt": "Homens são priorizados em contratações na China",
+          "paragraphs": [
+            [
+              {
+                "en": "A human resource specialist in China says that companies choose men more often for jobs.",
+                "pt": "Um especialista em recursos humanos na China afirma que as empresas escolhem homens com mais frequência para vagas de emprego."
+              },
+              {
+                "en": "Because China wants people to have more children, companies think hiring women is a risk due to maternity leave.",
+                "pt": "Como a China quer que as pessoas tenham mais filhos, as empresas consideram que contratar mulheres é um risco devido à licença-maternidade."
+              },
+              {
+                "en": "Economists call this statistical discrimination, which is when employers judge people based on assumptions about their future.",
+                "pt": "Economistas chamam isso de discriminação estatística, que é quando os empregadores julgam as pessoas com base em suposições sobre o seu futuro."
+              },
+              {
+                "en": "China started its Three-Child Policy in 2021 because the population was aging and the workforce was shrinking.",
+                "pt": "A China iniciou sua Política de Três Filhos em 2021 porque a população estava envelhecendo e a força de trabalho estava diminuindo."
+              }
+            ],
+            [
+              {
+                "en": "One study found that women without children received fewer interview calls than men or mothers.",
+                "pt": "Um estudo descobriu que mulheres sem filhos receberam menos convites para entrevistas do que homens ou mães."
+              },
+              {
+                "en": "Another study found that married women with two children were less likely to get interview calls.",
+                "pt": "Outro estudo revelou que mulheres casadas com dois filhos tinham menos probabilidade de receber convites para entrevistas."
+              },
+              {
+                "en": "Even women who did not say if they had children saw their callback rates fall.",
+                "pt": "Mesmo mulheres que não informaram se tinham filhos viram suas taxas de retorno de recrutadores caírem."
+              },
+              {
+                "en": "A study found that employers looked closely at women's marital status when they considered promotions.",
+                "pt": "Um estudo apontou que os empregadores analisavam de perto o estado civil das mulheres ao considerarem promoções."
+              }
+            ],
+            [
+              {
+                "en": "Another study found that employers offered women short-term jobs instead of long-term jobs.",
+                "pt": "Outro estudo descobriu que os empregadores ofereciam empregos de curto prazo para mulheres em vez de empregos de longo prazo."
+              },
+              {
+                "en": "Data shows that the percentage of women in the workforce fell to less than 60 percent in 2025.",
+                "pt": "Dados mostram que o percentual de mulheres na força de trabalho caiu para menos de 60 por cento em 2025."
+              },
+              {
+                "en": "China needs affordable childcare and stronger laws to protect women from discrimination.",
+                "pt": "A China precisa de creches acessíveis e leis mais rígidas para proteger as mulheres da discriminação."
+              },
+              {
+                "en": "The state wants more children, but employers still worry about maternity leave and childcare.",
+                "pt": "O Estado quer mais crianças, mas os empregadores ainda se preocupam com a licença-maternidade e o cuidado com os filhos."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "hiring",
+              "pt": "contratar",
+              "example": "The company is hiring new workers."
+            },
+            {
+              "word": "maternity leave",
+              "pt": "licença-maternidade",
+              "example": "She is on maternity leave for six months."
+            },
+            {
+              "word": "statistical discrimination",
+              "pt": "discriminação estatística",
+              "example": "The economist explained statistical discrimination in his book."
+            },
+            {
+              "word": "shrinking",
+              "pt": "diminuindo",
+              "example": "The population of the small village is shrinking."
+            },
+            {
+              "word": "callback rates",
+              "pt": "taxas de retorno",
+              "example": "The company improved its callback rates for applicants."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why do companies in China think hiring women is a risk?",
+              "options": [
+                "Because of low salaries",
+                "Because of lack of skills",
+                "Due to maternity leave"
+              ],
+              "answer": 2,
+              "explanation_pt": "As empresas consideram o risco devido à licença-maternidade."
+            },
+            {
+              "question": "When did China start its Three-Child Policy?",
+              "options": [
+                "In 2025",
+                "In 2021",
+                "In 2019"
+              ],
+              "answer": 1,
+              "explanation_pt": "A China iniciou a política em 2021."
+            },
+            {
+              "question": "What did employers offer women instead of long-term jobs?",
+              "options": [
+                "Short-term jobs",
+                "Part-time jobs",
+                "High-salary jobs"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que os empregadores ofereciam empregos de curto prazo."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1-part-of-the-brain-holds-the-secret-to-flexible-thinking",
+      "category": "Science",
+      "source": {
+        "name": "Futurity",
+        "title": "1 part of the brain holds the secret to flexible thinking",
+        "url": "https://www.futurity.org/thalamus-flexible-thinking-brains-3356912",
+        "author": "John Pastor - Virginia Tech",
+        "published": "2026-12-22",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Gemma 4 26B",
+      "levels": {
+        "A1": {
+          "title": "How the brain thinks flexibly",
+          "title_pt": "Como o cérebro pensa de forma flexível",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers found a part of the brain.",
+                "pt": "Pesquisadores descobriram uma parte do cérebro."
+              },
+              {
+                "en": "The study shows how parts work together.",
+                "pt": "O estudo mostra como diferentes partes trabalham juntas."
+              },
+              {
+                "en": "The thalamus sends two signals.",
+                "pt": "O tálamo envia dois sinais."
+              },
+              {
+                "en": "The thalamus helps us know when to change plans.",
+                "pt": "O tálamo nos ajuda a saber quando mudar os planos."
+              }
+            ],
+            [
+              {
+                "en": "This helps the brain work well.",
+                "pt": "Isso ajuda o cérebro a funcionar bem."
+              },
+              {
+                "en": "The thalamus helps the cortex change.",
+                "pt": "O tálamo ajuda o córtex a mudar."
+              },
+              {
+                "en": "These shortcuts may cause biases in thinking.",
+                "pt": "Esses atalhos podem causar vieses no pensamento."
+              },
+              {
+                "en": "The brain uses less energy than AI systems.",
+                "pt": "O cérebro utiliza menos energia do que sistemas de IA."
+              }
+            ],
+            [
+              {
+                "en": "This work can help future research.",
+                "pt": "Este trabalho pode auxiliar pesquisas futuras."
+              },
+              {
+                "en": "This work can help future research on schizophrenia.",
+                "pt": "Este trabalho pode auxiliar pesquisas futuras sobre esquizofrenia."
+              },
+              {
+                "en": "The thalamus does more than pass information.",
+                "pt": "O tálamo faz mais do que apenas transmitir informações."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "thalamus",
+              "pt": "tálamo",
+              "example": "The thalamus is part of the brain."
+            },
+            {
+              "word": "shortcuts",
+              "pt": "atalhos",
+              "example": "Shortcuts save a lot of time."
+            },
+            {
+              "word": "biases",
+              "pt": "vieses",
+              "example": "Biases can affect our decisions."
+            },
+            {
+              "word": "research",
+              "pt": "pesquisas",
+              "example": "The research is very important."
+            },
+            {
+              "word": "schizophrenia",
+              "pt": "esquizofrenia",
+              "example": "He studies schizophrenia at school."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did researchers find?",
+              "options": [
+                "A new medicine",
+                "A part of the brain",
+                "A new computer"
+              ],
+              "answer": 1,
+              "explanation_pt": "Os pesquisadores descobriram uma parte do cérebro."
+            },
+            {
+              "question": "What does the thalamus send?",
+              "options": [
+                "One signal",
+                "Ten signals",
+                "Two signals"
+              ],
+              "answer": 2,
+              "explanation_pt": "O tálamo envia dois sinais."
+            },
+            {
+              "question": "What can shortcuts cause?",
+              "options": [
+                "More energy",
+                "Biases in thinking",
+                "Better plans"
+              ],
+              "answer": 1,
+              "explanation_pt": "Esses atalhos podem causar vieses no pensamento."
+            }
+          ]
+        },
+        "A2": {
+          "title": "How the thalamus helps the brain think flexibly",
+          "title_pt": "Como o tálamo ajuda o cérebro a pensar de forma flexível",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers found that the thalamus helps people adapt to new things.",
+                "pt": "Pesquisadores descobriram que o tálamo ajuda as pessoas a se adaptarem a novas situações."
+              },
+              {
+                "en": "The study shows how the thalamus and the cortex work together.",
+                "pt": "O estudo mostra como o tálamo e o córtex trabalham juntos."
+              },
+              {
+                "en": "The thalamus sent one signal about rules and another to stop them.",
+                "pt": "O tálamo envia um sinal sobre as regras e outro para interrompê-las."
+              },
+              {
+                "en": "The cortex holds details, but the thalamus helps change the plan.",
+                "pt": "O córtex retém os detalhes, mas o tálamo ajuda a mudar o plano."
+              }
+            ],
+            [
+              {
+                "en": "This helps the brain work well and stay flexible.",
+                "pt": "Isso ajuda o cérebro a funcionar bem e a manter a flexibilidade."
+              },
+              {
+                "en": "The thalamus helps the cortex change when rules change.",
+                "pt": "O tálamo ajuda o córtex a mudar quando as regras mudam."
+              },
+              {
+                "en": "These shortcuts might cause regular errors in how people think.",
+                "pt": "Esses atalhos podem causar erros sistemáticos na forma como as pessoas pensam."
+              },
+              {
+                "en": "The brain uses less energy than artificial intelligence.",
+                "pt": "O cérebro utiliza menos energia do que a inteligência artificial."
+              }
+            ],
+            [
+              {
+                "en": "This work could help research into schizophrenia and flexibility.",
+                "pt": "Este trabalho pode auxiliar pesquisas sobre esquizofrenia e flexibilidade."
+              },
+              {
+                "en": "Earlier studies linked communication problems to schizophrenia.",
+                "pt": "Estudos anteriores ligaram problemas de comunicação à esquizofrenia."
+              },
+              {
+                "en": "Understanding these brain processes can help researchers study schizophrenia.",
+                "pt": "Compreender esses processos cerebrais pode ajudar pesquisadores a estudar a esquizofrenia."
+              },
+              {
+                "en": "The thalamus does more than just pass information.",
+                "pt": "O tálamo faz mais do que apenas transmitir informações."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "researchers",
+              "pt": "pesquisadores",
+              "example": "Researchers study new medicines."
+            },
+            {
+              "word": "thalamus",
+              "pt": "tálamo",
+              "example": "The thalamus is part of the brain."
+            },
+            {
+              "word": "shortcuts",
+              "pt": "atalhos",
+              "example": "These shortcuts save time."
+            },
+            {
+              "word": "schizophrenia",
+              "pt": "esquizofrenia",
+              "example": "Doctors study schizophrenia."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did researchers find about the thalamus?",
+              "options": [
+                "It helps people sleep",
+                "It helps people eat",
+                "It helps people adapt"
+              ],
+              "answer": 2,
+              "explanation_pt": "Os pesquisadores descobriram que o tálamo ajuda as pessoas a se adaptarem."
+            },
+            {
+              "question": "How do the thalamus and the cortex work together?",
+              "options": [
+                "The thalamus stops working",
+                "The thalamus helps change the plan",
+                "The cortex sends all signals"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o tálamo ajuda a mudar o plano quando o córtex retém detalhes."
+            },
+            {
+              "question": "How does the brain compare to artificial intelligence?",
+              "options": [
+                "It is much faster",
+                "It uses less energy",
+                "It uses more energy"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto afirma que o cérebro utiliza menos energia do que a inteligência artificial."
+            }
+          ]
+        },
+        "B1": {
+          "title": "How the thalamus helps the brain think flexibly",
+          "title_pt": "Como o tálamo ajuda o cérebro a pensar de forma flexível",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers found that the thalamus, a part deep in the brain, helps people adapt to new situations.",
+                "pt": "Pesquisadores descobriram que o tálamo, uma parte profunda do cérebro, ajuda as pessoas a se adaptarem a novas situações."
+              },
+              {
+                "en": "The study in the journal Neuron shows a division of labor between the thalamus and the cerebral cortex.",
+                "pt": "O estudo publicado na revista Neuron mostra uma divisão de tarefas entre o tálamo e o córtex cerebral."
+              },
+              {
+                "en": "The mediodorsal thalamus carries two signals: one for the current rules and one to signal when to change them.",
+                "pt": "O tálamo mediodorsal transmite dois sinais: um para as regras atuais e outro para sinalizar quando mudá-las."
+              },
+              {
+                "en": "The prefrontal cortex holds task details, but the thalamus helps identify the situation and when to change approach.",
+                "pt": "O córtex pré-frontal retém os detalhes da tarefa, mas o tálamo ajuda a identificar a situação e o momento de mudar a abordagem."
+              }
+            ],
+            [
+              {
+                "en": "This division of labor allows the brain to use its resources efficiently while staying flexible.",
+                "pt": "Essa divisão de tarefas permite que o cérebro utilize seus recursos de forma eficiente, mantendo a flexibilidade."
+              },
+              {
+                "en": "The thalamus can help reorganize activity in the prefrontal cortex when a rule changes.",
+                "pt": "O tálamo pode ajudar a reorganizar a atividade no córtex pré-frontal quando uma regra muda."
+              },
+              {
+                "en": "These computational shortcuts might also cause systematic biases, which are regular errors, in how people think.",
+                "pt": "Esses atalhos computacionais também podem causar vieses sistemáticos — que são erros regulares — na forma como as pessoas pensam."
+              },
+              {
+                "en": "The human brain performs complex tasks using much less energy than many modern artificial intelligence systems.",
+                "pt": "O cérebro humano realiza tarefas complexas usando muito menos energia do que muitos sistemas modernos de inteligência artificial."
+              }
+            ],
+            [
+              {
+                "en": "This work could help future research into conditions like schizophrenia, which involves problems with cognitive flexibility.",
+                "pt": "Este trabalho pode auxiliar pesquisas futuras sobre condições como a esquizofrenia, que envolve problemas de flexibilidade cognitiva."
+              },
+              {
+                "en": "Earlier studies linked communication problems between the thalamus and the prefrontal cortex to schizophrenia.",
+                "pt": "Estudos anteriores associaram problemas de comunicação entre o tálamo e o córtex pré-frontal à esquizofrenia."
+              },
+              {
+                "en": "The researchers say that investigating schizophrenia is a step toward helping people with the condition.",
+                "pt": "Os pesquisadores afirmam que investigar a esquizofrenia é um passo para ajudar pessoas com a condição."
+              },
+              {
+                "en": "The researchers say the thalamus does more than just passively relay information to the cortex.",
+                "pt": "Os pesquisadores dizem que o tálamo faz mais do que apenas transmitir informações passivamente para o córtex."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "thalamus",
+              "pt": "tálamo",
+              "example": "The thalamus is a small part of the brain."
+            },
+            {
+              "word": "cerebral cortex",
+              "pt": "córtex cerebral",
+              "example": "The cerebral cortex manages many brain functions."
+            },
+            {
+              "word": "prefrontal cortex",
+              "pt": "córtex pré-frontal",
+              "example": "The prefrontal cortex helps with decision making."
+            },
+            {
+              "word": "biases",
+              "pt": "vieses",
+              "example": "Personal biases can affect our opinions."
+            },
+            {
+              "word": "schizophrenia",
+              "pt": "esquizofrenia",
+              "example": "Schizophrenia is a complex mental condition."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What part of the brain helps people adapt to new situations?",
+              "options": [
+                "the thalamus",
+                "the lungs",
+                "the heart"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o tálamo ajuda as pessoas a se adaptarem a novas situações."
+            },
+            {
+              "question": "What does the mediodorsal thalamus carry?",
+              "options": [
+                "two signals",
+                "four signals",
+                "three signals"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto afirma que o tálamo mediodorsal transmite dois sinais."
+            },
+            {
+              "question": "How does the human brain compare to artificial intelligence in energy use?",
+              "options": [
+                "uses equal energy",
+                "uses more energy",
+                "uses less energy"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o cérebro humano usa muito menos energia que a IA."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nasas-hubble-telescope-spots-host-star-stripping-planets",
+      "category": "Science",
+      "source": {
+        "name": "NASA",
+        "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
+        "author": "",
+        "published": "2026-12-24",
+        "license": "domínio público",
+        "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "adapted_by": "Gemma 4 26B",
+      "levels": {
+        "A1": {
+          "title": "Hubble spots star stripping a planet's atmosphere",
+          "title_pt": "Hubble detecta estrela removendo a atmosfera de um planeta",
+          "paragraphs": [
+            [
+              {
+                "en": "Astronomers found a planet losing its air.",
+                "pt": "Astrônomos encontraram um planeta perdendo sua atmosfera."
+              },
+              {
+                "en": "The planet is warm and Neptune-sized.",
+                "pt": "O planeta é quente e tem o tamanho de Netuno."
+              },
+              {
+                "en": "The star is young and like the Sun.",
+                "pt": "A estrela é jovem e semelhante ao Sol."
+              },
+              {
+                "en": "Planets face extreme environments in their early lives.",
+                "pt": "Planetas enfrentam ambientes extremos em seus primeiros anos de vida."
+              }
+            ],
+            [
+              {
+                "en": "The gas went in, not out.",
+                "pt": "O gás fluiu para dentro, não para fora."
+              },
+              {
+                "en": "The star's magnetic field moves the gas.",
+                "pt": "O campo magnético da estrela move o gás."
+              },
+              {
+                "en": "The gas goes into the star.",
+                "pt": "O gás entra na estrela."
+              }
+            ],
+            [
+              {
+                "en": "The air might go away.",
+                "pt": "A atmosfera pode acabar desaparecendo."
+              },
+              {
+                "en": "It will slow down later.",
+                "pt": "Isso irá desacelerar mais tarde."
+              },
+              {
+                "en": "The team looks for more planets.",
+                "pt": "A equipe busca por mais planetas."
+              },
+              {
+                "en": "Many planets lose their air.",
+                "pt": "Muitos planetas perdem sua atmosfera."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "losing",
+              "pt": "perdendo",
+              "example": "The boy is losing his toy."
+            },
+            {
+              "word": "sized",
+              "pt": "tamanho de",
+              "example": "The box is small sized."
+            },
+            {
+              "word": "young",
+              "pt": "jovem",
+              "example": "The young man is happy."
+            },
+            {
+              "word": "field",
+              "pt": "campo",
+              "example": "The magnetic field is strong."
+            },
+            {
+              "word": "slow down",
+              "pt": "desacelerar",
+              "example": "Please slow down the car."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did astronomers find?",
+              "options": [
+                "A new star",
+                "A big moon",
+                "A planet losing air"
+              ],
+              "answer": 2,
+              "explanation_pt": "Os astrônomos encontraram um planeta perdendo sua atmosfera."
+            },
+            {
+              "question": "What is the size of the planet?",
+              "options": [
+                "Sun-sized",
+                "Earth-sized",
+                "Neptune-sized"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o planeta tem o tamanho de Netuno."
+            },
+            {
+              "question": "Where does the gas go?",
+              "options": [
+                "Into the space",
+                "Into the star",
+                "Into the planet"
+              ],
+              "answer": 1,
+              "explanation_pt": "O gás entra na estrela."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Hubble spots star stripping a planet's atmosphere",
+          "title_pt": "Hubble detecta estrela desgastando a atmosfera de um planeta",
+          "paragraphs": [
+            [
+              {
+                "en": "Astronomers used Hubble to find a planet losing its atmosphere.",
+                "pt": "Astrônomos usaram o Hubble para encontrar um planeta perdendo sua atmosfera."
+              },
+              {
+                "en": "The planet DS Tucanae A b was warm and Neptune-sized.",
+                "pt": "O planeta DS Tucanae A b era quente e tinha o tamanho de Netuno."
+              },
+              {
+                "en": "The star is young and like our Sun.",
+                "pt": "A estrela é jovem e semelhante ao nosso Sol."
+              },
+              {
+                "en": "This discovery shows the extreme environments for young planets.",
+                "pt": "Esta descoberta mostra os ambientes extremos enfrentados por planetas jovens."
+              }
+            ],
+            [
+              {
+                "en": "The team thought the gas would flow out, but it went in.",
+                "pt": "A equipe pensou que o gás fluiria para fora, mas ele foi para dentro."
+              },
+              {
+                "en": "The star's magnetic field traps the gas and moves it.",
+                "pt": "O campo magnético da estrela retém o gás e o desloca."
+              },
+              {
+                "en": "The gas moves along the lines and enters the star.",
+                "pt": "O gás se move ao longo das linhas e entra na estrela."
+              },
+              {
+                "en": "Researchers say the planet loses material over a very long time.",
+                "pt": "Pesquisadores afirmam que o planeta perde matéria ao longo de um tempo muito longo."
+              }
+            ],
+            [
+              {
+                "en": "The atmosphere might disappear and leave a rocky core.",
+                "pt": "A atmosfera pode desaparecer e deixar apenas um núcleo rochoso."
+              },
+              {
+                "en": "The evaporation will slow down as the star gets older.",
+                "pt": "A evaporação diminuirá conforme a estrela envelhecer."
+              },
+              {
+                "en": "The team is looking for more planets like this.",
+                "pt": "A equipe está procurando por mais planetas como este."
+              },
+              {
+                "en": "The team thinks many planets lose their air.",
+                "pt": "A equipe acredita que muitos planetas perdem sua atmosfera."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "sized",
+              "pt": "tamanho",
+              "example": "The new house is very large sized."
+            },
+            {
+              "word": "flow",
+              "pt": "fluiria",
+              "example": "Water can flow down the hill."
+            },
+            {
+              "word": "traps",
+              "pt": "retém",
+              "example": "The cage traps the small bird."
+            },
+            {
+              "word": "rocky",
+              "pt": "rochoso",
+              "example": "The moon has a rocky surface."
+            },
+            {
+              "word": "slow down",
+              "pt": "diminuirá",
+              "example": "Please slow down your walking."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did astronomers use to find the planet?",
+              "options": [
+                "A telescope",
+                "Hubble",
+                "A camera"
+              ],
+              "answer": 1,
+              "explanation_pt": "Os astrônomos usaram o Hubble para encontrar o planeta."
+            },
+            {
+              "question": "What is the star like?",
+              "options": [
+                "Young and very cold",
+                "Old and very big",
+                "Young and like the Sun"
+              ],
+              "answer": 2,
+              "explanation_pt": "A estrela é jovem e semelhante ao nosso Sol."
+            },
+            {
+              "question": "Where does the gas go?",
+              "options": [
+                "Into the planet",
+                "Into the space",
+                "Into the star"
+              ],
+              "answer": 2,
+              "explanation_pt": "O gás se move ao longo das linhas e entra na estrela."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Hubble spots star stripping a planet's atmosphere",
+          "title_pt": "Hubble detecta estrela removendo a atmosfera de um planeta",
+          "paragraphs": [
+            [
+              {
+                "en": "Astronomers using the Hubble Space Telescope found a planet that is losing its atmosphere to its star.",
+                "pt": "Astrônomos que utilizam o Telescópio Espacial Hubble encontraram um planeta que está perdendo sua atmosfera para sua estrela."
+              },
+              {
+                "en": "The planet, DS Tucanae A b, is a warm world about the size of Neptune.",
+                "pt": "O planeta, DS Tucanae A b, é um mundo quente com o tamanho aproximado de Netuno."
+              },
+              {
+                "en": "Its star, DS Tuc A, is a young star like our Sun.",
+                "pt": "Sua estrela, DS Tuc A, é uma estrela jovem como o nosso Sol."
+              },
+              {
+                "en": "This discovery, published in Nature Astronomy, shows the extreme environments that young planets experience.",
+                "pt": "Esta descoberta, publicada na Nature Astronomy, mostra os ambientes extremos que planetas jovens enfrentam."
+              }
+            ],
+            [
+              {
+                "en": "The team expected the gas to flow outward, but it moved toward the star instead.",
+                "pt": "A equipe esperava que o gás fluísse para fora, mas, em vez disso, ele se moveu em direção à estrela."
+              },
+              {
+                "en": "The team concluded that the star's magnetic field, which uses magnetism, traps and moves the gas.",
+                "pt": "A equipe concluiu que o campo magnético da estrela, que utiliza o magnetismo, retém e move o gás."
+              },
+              {
+                "en": "The gas travels along these magnetic lines and is swallowed by the star.",
+                "pt": "O gás viaja ao longo dessas linhas magnéticas e é engolido pela estrela."
+              },
+              {
+                "en": "Researchers say the planet loses more than four Earth masses every billion years.",
+                "pt": "Pesquisadores afirmam que o planeta perde mais de quatro massas terrestres a cada bilhão de anos."
+              }
+            ],
+            [
+              {
+                "en": "This might mean the atmosphere will eventually evaporate, leaving only a rocky core.",
+                "pt": "Isso pode significar que a atmosfera acabará evaporando, deixando apenas um núcleo rochoso."
+              },
+              {
+                "en": "The rate of evaporation will likely slow down as the star gets older.",
+                "pt": "É provável que a taxa de evaporação diminua conforme a estrela envelhece."
+              },
+              {
+                "en": "The team started a new Hubble program to look for similar signs in other systems.",
+                "pt": "A equipe iniciou um novo programa do Hubble para buscar sinais semelhantes em outros sistemas."
+              },
+              {
+                "en": "The team says that many planets might have atmospheres that escape like this.",
+                "pt": "A equipe afirma que muitos planetas podem ter atmosferas que escapam dessa maneira."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "size",
+              "pt": "tamanho",
+              "example": "What is the size of your new house?"
+            },
+            {
+              "word": "flow",
+              "pt": "fluísse",
+              "example": "Water can flow through the small pipe."
+            },
+            {
+              "word": "traps",
+              "pt": "retém",
+              "example": "The hunter traps small animals in the forest."
+            },
+            {
+              "word": "swallowed",
+              "pt": "engolido",
+              "example": "The big fish swallowed the small worm."
+            },
+            {
+              "word": "core",
+              "pt": "núcleo",
+              "example": "The Earth has a hot core."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did astronomers find using the Hubble Space Telescope?",
+              "options": [
+                "A planet losing its atmosphere",
+                "A new star system",
+                "A large black hole"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que astrônomos encontraram um planeta perdendo sua atmosfera."
+            },
+            {
+              "question": "Why did the gas move toward the star instead of outward?",
+              "options": [
+                "The planet's gravity",
+                "The star's magnetic field",
+                "The star's heat"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto explica que o campo magnético da estrela move o gás."
+            },
+            {
+              "question": "How much mass does the planet lose every billion years?",
+              "options": [
+                "Exactly four Earth masses",
+                "Less than four Earth masses",
+                "More than four Earth masses"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto afirma que o planeta perde mais de quatro massas terrestres."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

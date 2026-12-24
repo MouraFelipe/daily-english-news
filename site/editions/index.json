@@ -1,6 +1,32 @@
 {
   "editions": [
     {
+      "date": "2026-12-25",
+      "articles": [
+        {
+          "id": "a-human-resource-specialist-in-china-admits-men-are",
+          "category": "Society",
+          "title": "In some hiring decisions in China, companies chose men more than women.",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions"
+        },
+        {
+          "id": "1-part-of-the-brain-holds-the-secret-to-flexible-thinking",
+          "category": "Science",
+          "title": "How the thalamus helps the brain think flexibly",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/thalamus-flexible-thinking-brains-3356912"
+        },
+        {
+          "id": "nasas-hubble-telescope-spots-host-star-stripping-planets",
+          "category": "Science",
+          "title": "Hubble spots star stripping a planet's atmosphere",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere"
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "articles": [
         {
