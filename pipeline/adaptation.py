@@ -4,8 +4,8 @@ A IA é um modelo aberto que roda na mesma máquina do programa (llama.cpp no Gi
 formato da API da OpenAI. Por isso não há chave nem custo, e qualquer servidor compatível serve, como o Ollama.
 
 A IA faz uma coisa por vez, porque um modelo compacto erra menos assim:
-texto em inglês -> prova de cada frase na fonte -> tradução -> vocabulário e perguntas -> conferência do gabarito.
-Só o B1 sai da notícia. O A2 e o A1 simplificam o B1 já conferido, que é curto e explica o que é difícil.
+fatos da notícia nos três níveis -> conferência de cada frase -> tradução -> vocabulário e perguntas -> gabarito.
+Cada frase nasce ao lado do trecho da notícia que ela conta, o que deixa pouco espaço para inventar.
 """
 from __future__ import annotations
 
@@ -27,7 +27,6 @@ from .checks import (
     check_translation,
     choose_vocabulary,
     clean_text,
-    is_quoted,
     level_text,
     lines_of,
     sentence_problem,
@@ -37,15 +36,14 @@ from .checks import (
 from .ingestion import USER_AGENT, Article
 from .prompts import (
     EDITOR,
-    EXPLANATION,
     TRANSLATOR,
     answers_prompt,
     article_source,
     category_prompt,
     check_prompt,
+    facts_prompt,
     fix_prompt,
     study_prompt,
-    text_prompt,
     text_source,
     translation_prompt,
 )
@@ -89,16 +87,14 @@ def _array(items: dict, least: int, most: int) -> dict:
 _TEXT = {"type": "string"}
 
 
-def _text_schema(paragraphs: tuple[int, int], sentences: tuple[int, int]) -> dict:
-    return _object(title=_TEXT, paragraphs=_array(_array(_TEXT, *sentences), *paragraphs))
-
-
 CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
-TEXT_SCHEMAS = {
-    "A1": _text_schema(paragraphs=(2, 3), sentences=(3, 5)),
-    "A2": _text_schema(paragraphs=(3, 3), sentences=(3, 4)),
-    "B1": _text_schema(paragraphs=(3, 4), sentences=(3, 4)),
-}
+_ONE_PER_LEVEL = {name: _TEXT for name in reversed(LEVELS)}  # do mais completo ao mais simples, como a IA escreve
+FACTS_SCHEMA = _object(
+    title=_object(**_ONE_PER_LEVEL),
+    paragraphs=_array(_array(_object(quote=_TEXT, **_ONE_PER_LEVEL), 3, 4), 3, 3),
+)
+CHECK_SCHEMA = _object(difference={"type": "string", "maxLength": 200}, wrong={"type": "boolean"})
+FIX_SCHEMA = _object(sentence={"type": "string", "maxLength": 200})
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
 STUDY_SCHEMA = _object(
     vocabulary=_array(_object(word=_TEXT, pt=_TEXT, example=_TEXT), 7, 7),
@@ -110,20 +106,21 @@ STUDY_SCHEMA = _object(
 )
 
 
-def _check_schema(amount: int) -> dict:
-    return _object(checks=_array(_object(evidence=_TEXT, problem=_TEXT), amount, amount))
-
-
-def _fix_schema(amount: int) -> dict:
-    return _object(rewritten=_array(_TEXT, amount, amount))
-
-
 def _translation_schema(amount: int) -> dict:
     return _object(title_pt=_TEXT, sentences_pt=_array(_TEXT, amount, amount))
 
 
 def _answers_schema(amount: int) -> dict:
     return _object(answers=_array({"type": "string", "enum": ["A", "B", "C", "D"]}, amount, amount))
+
+
+def _by_level(title: dict, paragraphs: list[list[dict]]) -> tuple[dict[str, dict], list[str]]:
+    """Separa os fatos em um texto por nível e diz o que está errado no tamanho, na dificuldade ou na língua deles."""
+    levels = {
+        name: clean_text({"title": title[name], "paragraphs": [[fact[name] for fact in facts] for facts in paragraphs]})
+        for name in LEVELS
+    }
+    return levels, [f"{name}: {problem}" for name, level in levels.items() for problem in check_english(name, level)]
 
 
 # --- conversa -------------------------------------------------------------------------------------
@@ -213,48 +210,45 @@ class Editor:
 
         return self._ask_until_good("categoria", EDITOR, category_prompt(source), CATEGORY_SCHEMA, check)["category"]
 
-    def _text(self, name: str, source: str, simplify: bool = False) -> dict:
+    def _texts(self, article: Article, source: str) -> dict[str, dict]:
+        """Os três níveis em inglês. A IA conta os mesmos fatos em todos, e depois cada frase é conferida sozinha."""
+
+        def proofread(quote: str, sentences: dict) -> dict:
+            return {name: self._proofread(source, name, quote, sentences[name]) for name in LEVELS}
+
         def check(raw: dict) -> tuple[dict, list[str]]:
-            level = clean_text(raw)
-            problems = check_english(name, level)
-            return (level, problems) if problems else self._proofread(name, source, level)
+            levels, problems = _by_level(raw["title"], raw["paragraphs"])
+            if problems:
+                return levels, problems
+            title = proofread(article.title, raw["title"])
+            paragraphs = [[proofread(fact["quote"], fact) for fact in facts] for facts in raw["paragraphs"]]
+            levels, problems = _by_level(title, paragraphs)
+            if not all(paragraphs[0][0].values()):
+                problems.append("the first fact, which is the main news, must be right at every level")
+            return levels, problems
 
-        prompt = text_prompt(source, name, simplify)
-        return self._ask_until_good(f"{name} texto", EDITOR, prompt, TEXT_SCHEMAS[name], check)
+        return self._ask_until_good("textos", EDITOR, facts_prompt(source), FACTS_SCHEMA, check)
 
-    def _proofread(self, name: str, source: str, level: dict) -> tuple[dict, list[str]]:
-        """Reescreve uma vez as frases com problema e corta as que continuarem assim. Se sobrar pouco, refaz o texto."""
-        wrong = self._wrong_lines(name, source, lines_of(level))
-        if not wrong:
-            return level, []
-        answer = self._ask(EDITOR, fix_prompt(source, name, wrong), _fix_schema(len(wrong)))["rewritten"]
-        fixed = {old: new.strip() for old, new in zip(wrong, answer, strict=True)}
-        still_wrong = self._wrong_lines(name, source, [new for new in fixed.values() if new])
-        fixed = {old: "" if new in still_wrong else new for old, new in fixed.items()}
-        for old, new in fixed.items():
-            self._log(f"  {name} texto: {old} [{wrong[old]}] -> {new or 'cortada'}")
-        level = clean_text(
-            {
-                "title": fixed.get(level["title"], level["title"]),
-                "paragraphs": [[fixed.get(item["en"], item["en"]) for item in items] for items in level["paragraphs"]],
-            }
-        )
-        problems = check_english(name, level)
-        return level, problems + [f'"{old}": {problem}' for old, problem in wrong.items()] if problems else []
+    def _proofread(self, source: str, name: str, quote: str, sentence: str) -> str:
+        """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
+        for attempt in range(ATTEMPTS):
+            mistake = self._mistake(source, quote, sentence) if sentence else ""
+            if not mistake:
+                break
+            again = attempt < ATTEMPTS - 1
+            prompt = fix_prompt(source, name, quote, sentence, mistake)
+            fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip() if again else ""
+            self._log(f"  {name}: {sentence} [{mistake}] -> {fixed or '(cortada)'}")
+            sentence = fixed
+        return sentence
 
-    def _wrong_lines(self, name: str, source: str, lines: list[str]) -> dict[str, str]:
-        """Frase -> problema. Para cada frase, a IA tem que copiar o trecho da fonte que serve de prova."""
-        if not lines:
-            return {}
-        checks = self._ask(EDITOR, check_prompt(source, name, lines), _check_schema(len(lines)))["checks"]
-        wrong = {}
-        for line, found in zip(lines, checks, strict=True):
-            evidence, problem = found["evidence"].strip(), sentence_problem(line, source) or found["problem"].strip()
-            if not problem and evidence != EXPLANATION and not is_quoted(evidence, source):
-                problem = "the source does not say this"
-            if problem:
-                wrong[line] = problem
-        return wrong
+    def _mistake(self, source: str, quote: str, sentence: str) -> str:
+        """O que há de errado em uma frase, pelas regras ou pela comparação com a fonte. Vazio se ela está certa."""
+        broken_rule = sentence_problem(sentence, source)
+        if broken_rule:
+            return broken_rule
+        answer = self._ask(EDITOR, check_prompt(source, quote, sentence), CHECK_SCHEMA)
+        return answer["difference"].strip() if answer["wrong"] else ""
 
     def _translated(self, name: str, level: dict, context: str) -> dict:
         lines = lines_of(level)
@@ -295,10 +289,8 @@ class Editor:
     def adapt(self, article: Article) -> dict:
         source = article_source(article)
         category = self._category(source)
-        texts = {"B1": self._text("B1", source)}
+        texts = self._texts(article, source)
         context = text_source(texts["B1"]["title"], level_text(texts["B1"]))
-        for name in ("A2", "A1"):
-            texts[name] = self._text(name, context, simplify=True)
         levels = {}
         for name in LEVELS:
             level = self._translated(name, texts[name], "" if name == "B1" else context)
