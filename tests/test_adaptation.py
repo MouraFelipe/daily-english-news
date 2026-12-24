@@ -318,7 +318,8 @@ def test_wrong_sentence_is_written_again(sentence, reason):
     [request] = ai.prompts("sentence")
     assert sentence in request and reason in request and "The city opened a new park" in request
     assert f'It comes after this sentence: "{ENGLISH}"' in request
-    assert [checked_sentence(request) for request in ai.prompts("wrong")].count(fixed) == 1
+    [again] = [request for request in ai.prompts("wrong") if checked_sentence(request) == fixed]
+    assert f'It comes after this sentence: "{ENGLISH}"' in again
 
 
 def test_wrong_sentence_without_a_reason_is_also_written_again():
@@ -334,6 +335,13 @@ def test_sentence_that_stays_wrong_is_cut_only_from_its_level():
     assert {name: len(sentences_of(level)) for name, level in levels.items()} == {"A1": 11, "A2": 12, "B1": 12}
     assert len(ai.prompts("sentence")) == ATTEMPTS - 1
     assert "The mayor smiled. [there is no mayor] -> (cortada)" in "\n".join(ai.log)
+
+
+def test_sentence_after_a_cut_one_is_not_the_opening():
+    answer = facts_with("The mayor cried.", 4)
+    answer["paragraphs"][1][1]["A1"] = "It opened in the city."
+    ai = FakeAi({"The mayor cried.": "there is no mayor"}, paragraphs=[answer], sentence=[{"sentence": ""}])
+    assert adapted_sentences(ai)[4] == "It opened in the city."
 
 
 def test_sentence_with_nothing_true_to_say_is_cut_at_once():
@@ -384,6 +392,7 @@ def test_number_of_the_list_does_not_stay_in_the_translation():
     ai = FakeAi(sentences_pt=[{"title_pt": "Um novo parque na cidade", "sentences_pt": numbered}])
     level = ai.editor().adapt(article())["levels"]["A1"]
     assert {sentence["pt"] for sentence in sentences_of(level)} == {PORTUGUESE}
+    assert len(ai.prompts("sentences_pt")) == len(LEVELS)
     assert without_number("13 pessoas foram ao parque.") == "13 pessoas foram ao parque."
 
 

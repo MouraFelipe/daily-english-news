@@ -196,7 +196,8 @@ class Editor:
         """`check` recebe a resposta e devolve (conteúdo limpo, problemas). Os problemas voltam no pedido seguinte."""
         problems: list[str] = []
         for attempt in range(ATTEMPTS):
-            note = "\n\nA previous answer was refused. Avoid these problems:\n- " + "\n- ".join(problems) if problems else ""
+            refused = "\n\nA previous answer was refused. Avoid these problems:\n- "
+            note = refused + "\n- ".join(problems) if problems else ""
             start = time.monotonic()
             try:
                 content, problems = check(self._ask(system, prompt + note, schema, attempt))
@@ -239,16 +240,18 @@ class Editor:
         """As frases de um nível, na ordem de leitura. Fica vazia a que não teve conserto."""
         done, before = [], ""
         for facts in paragraphs:
-            done.append([])
+            sentences = []
             for fact in facts:
-                done[-1].append(self._right(source, name, fact["quote"], fact[name], before))
-                before = done[-1][-1] or before
+                sentence = self._right(source, name, fact["quote"], fact[name], before)
+                sentences.append(sentence)
+                before = sentence or before
+            done.append(sentences)
         return done
 
     def _right(self, source: str, name: str, quote: str, sentence: str, before="", headline=False) -> str:
         """A frase, se estiver certa. A errada é escrita de novo, com o motivo, e sai se não tiver conserto."""
         for attempt in range(ATTEMPTS):
-            mistake = sentence and self._mistake(source, sentence, opening=not before and not headline)
+            mistake = sentence and self._mistake(source, sentence, before, headline)
             if not mistake:
                 return sentence
             fixed = ""
@@ -260,16 +263,16 @@ class Editor:
             sentence = fixed
         return ""
 
-    def _mistake(self, source: str, sentence: str, opening: bool) -> str:
+    def _mistake(self, source: str, sentence: str, before: str, headline: bool) -> str:
         """O que há de errado em uma frase, pelas regras ou pela comparação com a notícia. Vazio se ela está certa.
 
         A IA copia antes o trecho que trata do assunto e diz o que a frase tem de diferente. Só com o veredito, ela
         deixa passar mais erros.
         """
-        broken_rule = sentence_problem(sentence, source, opening)
+        broken_rule = sentence_problem(sentence, source, opening=not before and not headline)
         if broken_rule:
             return broken_rule
-        answer = self._ask(EDITOR, check_prompt(source, sentence), CHECK_SCHEMA)
+        answer = self._ask(EDITOR, check_prompt(source, sentence, before), CHECK_SCHEMA)
         if not answer["wrong"]:
             return ""
         reason = answer["difference"].strip()

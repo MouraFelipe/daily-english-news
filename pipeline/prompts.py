@@ -27,8 +27,8 @@ REVIEW_RULES = """You are now a strict fact-checker and English teacher. Someone
 English for learners. Find every mistake before it is published. A sentence is wrong when a reader would believe \
 something that the source does not say or that is false:
 - it adds a place, a date, a cause, a result, a feeling or an opinion that the source does not have;
-- it changes the meaning: who did it, what it is, how much, since when, until when, or a special term that became \
-another thing;
+- it changes the meaning: who did it, what it is, how much, since when, until when, what "this" or "it" is, or a special \
+term that became another thing;
 - it is not correct and natural English, for example when something finished is in the present (only a headline can).
 Simpler words, missing details and correct explanations of a word are fine."""
 
@@ -81,6 +81,7 @@ news: what happened, to whom and when.
 
 - Each level is read alone, as a text that flows. Its first sentence says the name of the person or group. After that, \
 use "he", "it", "this", "but", "so" and "because".
+- When the source says "this" or "it" about something that you left out, say what it is.
 - Write only what the source says. Never add a place, date, cause, result, feeling or opinion, not even to end the \
 text. If a detail is unclear, leave it out.
 - When a special term is hard to simplify, say what it means in the source. Do not turn it into another idea.
@@ -91,12 +92,16 @@ text. If a detail is unclear, leave it out.
 Example of one fact, from another story: {EXAMPLE}"""
 
 
-def check_prompt(source: str, sentence: str) -> str:
+def _after(before: str) -> str:
+    return f'\nIt comes after this sentence: "{before}"' if before else ""
+
+
+def check_prompt(source: str, sentence: str, before: str) -> str:
     return f"""{source}
 
 {REVIEW_RULES}
 
-Sentence to check: "{sentence}"
+Sentence to check: "{sentence}"{_after(before)}
 
 "evidence": the words copied from the source that are about the same thing, up to 25 words, or "none".
 "difference": what the sentence says that this evidence does not say, or "nothing".
@@ -104,14 +109,13 @@ Sentence to check: "{sentence}"
 
 
 def fix_prompt(source: str, name: str, guide: str, quote: str, before: str, sentence: str, mistake: str) -> str:
-    context = f'It comes after this sentence: "{before}"\n' if before else ""
     return f"""{source}
 
 {REVIEW_RULES}
 
 Words of the source: "{quote}"
-Someone rewrote them for learners at CEFR level {name}: "{sentence}"
-{context}This is wrong: {mistake}
+Someone rewrote them for learners at CEFR level {name}: "{sentence}"{_after(before)}
+This is wrong: {mistake}
 
 "sentence": write it again without the mistake, only with what the source says. It is {guide} Leave it empty if nothing \
 true and useful is left to say."""
