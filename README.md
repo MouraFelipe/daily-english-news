@@ -23,7 +23,7 @@ Não há servidor, banco de dados, chave de API nem custo. Tudo roda no GitHub:
 3. **Conferência:** cada frase é comparada com a notícia original. A que inventa ou muda algo é escrita de novo ou cortada. O programa também recusa texto fora do tamanho do nível, número que não está na notícia, data solta ("na semana passada"), tradução trocada e pergunta com gabarito duvidoso.
 4. **Publicação:** a edição é gravada em `site/editions/`, vai para o GitHub Pages e aparece no site quando o dia dela chega.
 
-A edição leva cerca de TEMPO para ficar pronta. O GitHub pode atrasar ou pular um horário, então há mais quatro tentativas até as 6h17. Se nenhuma der certo, o site continua com a última edição e o GitHub avisa por e-mail.
+A edição leva cerca de 1 hora e meia para ficar pronta. O GitHub pode atrasar ou pular um horário, então há mais quatro tentativas até as 6h17. Se nenhuma der certo, o site continua com a última edição e o GitHub avisa por e-mail.
 
 ## Fontes
 

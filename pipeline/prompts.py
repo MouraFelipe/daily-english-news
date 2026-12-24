@@ -70,7 +70,8 @@ def facts_prompt(source: str) -> str:
 
 Retell this news story for learners of English at three CEFR levels at the same time, fact by fact. Choose the 10 to \
 12 facts that a curious person would tell a friend, in the best order to tell the story. The first fact is the main \
-news: what happened, to whom and when.
+news: what happened, to whom and when. Every other fact tells something new: do not tell the same thing twice, not even \
+with other words.
 
 "title": the same news at each level: {HEADLINE_GUIDE} Only the first word and names have a capital letter.
 "paragraphs": 3 lists with 3 or 4 facts. The facts of a list are about the same part of the story. For each fact:
