@@ -77,6 +77,9 @@ _RELATIVE_DATE = re.compile(
 )
 
 
+_PRONOUN = re.compile(r"(he|she|it|they|his|her|its|their|this|these|those)\b", re.IGNORECASE)
+
+
 def _breaks(text: str) -> int:
     """Quantas vezes uma frase termina e outra começa."""
     return len(re.findall(r"[.!?]\s+[A-ZÀ-Ú]", text))
@@ -119,8 +122,10 @@ def clean_text(raw: dict) -> dict:
     return level
 
 
-def sentence_problem(sentence: str, source: str = "") -> str:
+def sentence_problem(sentence: str, source: str = "", opening: bool = False) -> str:
     """O que uma regra simples já mostra de errado em uma frase. Com a fonte, confere também os números."""
+    if opening and _PRONOUN.match(sentence):
+        return "this is the first sentence of the text, so it must give the name of the person, group or thing"
     loose_date = _RELATIVE_DATE.search(sentence)
     if loose_date:
         return f'do not write "{loose_date[0]}": give the date or leave it out'

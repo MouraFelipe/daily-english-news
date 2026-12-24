@@ -62,7 +62,7 @@ Retell this news story for learners of English at three CEFR levels at the same 
 news: what happened, to whom and when.
 
 "title": the same short headline at each level, up to 9 words. Only the first word and names have a capital letter.
-"paragraphs": 3 lists with 3 or 4 facts. For each fact:
+"paragraphs": 3 lists with 3 or 4 facts. The facts of a list are about the same part of the story. For each fact:
 "quote": copy the words of the source that tell it, up to 35 words.
 "B1": {LEVEL_GUIDE["B1"]}
 "A2": {LEVEL_GUIDE["A2"]}
