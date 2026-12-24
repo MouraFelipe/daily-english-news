@@ -32,6 +32,7 @@ from .checks import (
     sentence_problem,
     sentences_of,
     shuffled_questions,
+    without_number,
 )
 from .ingestion import USER_AGENT, Article
 from .prompts import (
@@ -85,12 +86,13 @@ def _array(items: dict, least: int, most: int) -> dict:
 
 
 _TEXT = {"type": "string"}
+_SHORT_TEXT = {"type": "string", "maxLength": 300}
 _ONE_PER_LEVEL = {name: _TEXT for name in reversed(LEVELS)}  # do mais completo ao mais simples, como a IA escreve
 LONG_STORY = 400  # em palavras; abaixo disso, a notícia pode não ter doze fatos para contar
 
 CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
-CHECK_SCHEMA = _object(difference={"type": "string", "maxLength": 200}, wrong={"type": "boolean"})
-FIX_SCHEMA = _object(sentence={"type": "string", "maxLength": 200})
+CHECK_SCHEMA = _object(evidence=_SHORT_TEXT, difference=_SHORT_TEXT, wrong={"type": "boolean"})
+FIX_SCHEMA = _object(sentence=_SHORT_TEXT)
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
 STUDY_SCHEMA = _object(
     vocabulary=_array(_object(word=_TEXT, pt=_TEXT, example=_TEXT), 7, 7),
@@ -238,7 +240,7 @@ class Editor:
     def _proofread(self, source: str, name: str, quote: str, sentence: str, opening: bool) -> str:
         """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
         for attempt in range(ATTEMPTS):
-            mistake = sentence and self._mistake(source, quote, sentence, opening)
+            mistake = sentence and self._mistake(source, sentence, opening)
             if not mistake:
                 return sentence
             fixed = ""
@@ -249,12 +251,16 @@ class Editor:
             sentence = fixed
         return ""
 
-    def _mistake(self, source: str, quote: str, sentence: str, opening: bool) -> str:
-        """O que há de errado em uma frase, pelas regras ou pela comparação com a fonte. Vazio se ela está certa."""
+    def _mistake(self, source: str, sentence: str, opening: bool) -> str:
+        """O que há de errado em uma frase, pelas regras ou pela comparação com a notícia. Vazio se ela está certa.
+
+        A IA copia antes o trecho que trata do assunto e diz o que a frase tem de diferente. Só com o veredito, ela
+        deixa passar mais erros.
+        """
         broken_rule = sentence_problem(sentence, source, opening)
         if broken_rule:
             return broken_rule
-        answer = self._ask(EDITOR, check_prompt(source, quote, sentence), CHECK_SCHEMA)
+        answer = self._ask(EDITOR, check_prompt(source, sentence), CHECK_SCHEMA)
         if not answer["wrong"]:
             return ""
         reason = answer["difference"].strip()
@@ -264,7 +270,7 @@ class Editor:
         lines = lines_of(level)
 
         def check(raw: dict) -> tuple[dict, list[str]]:
-            portuguese = dict(zip(lines, [raw["title_pt"], *raw["sentences_pt"]], strict=True))
+            portuguese = dict(zip(lines, map(without_number, [raw["title_pt"], *raw["sentences_pt"]]), strict=True))
             paragraphs = [[{"en": x["en"], "pt": portuguese[x["en"]]} for x in items] for items in level["paragraphs"]]
             translated = clean_text({**level, "title_pt": raw["title_pt"], "paragraphs": paragraphs})
             return translated, check_translation(translated)

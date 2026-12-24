@@ -27,6 +27,7 @@ from pipeline.checks import (
     sentence_problem,
     sentences_of,
     shuffled_questions,
+    without_number,
 )
 from pipeline.prompts import article_source
 
@@ -91,7 +92,7 @@ def test_first_sentence_must_say_who_the_story_is_about():
     assert sentence_problem("He won a prize.") == sentence_problem("Hector won a prize.", opening=True) == ""
 
 
-@pytest.mark.parametrize("sentence", ["It is the last park.", "He may come in May 2026.", "This river is long."])
+@pytest.mark.parametrize("sentence", ["It is the last park.", "This may help in May 2026.", "The next day, he left."])
 def test_similar_words_are_not_a_date(sentence):
     assert sentence_problem(sentence, "In May 2026.") == ""
 
@@ -200,6 +201,10 @@ def http_error(code, body=""):
     return urllib.error.HTTPError(DEFAULT_URL, code, "erro", {}, io.BytesIO(body.encode()))
 
 
+def checked_sentence(prompt):
+    return prompt.partition('Sentence to check: "')[2].partition('"\n')[0]
+
+
 KINDS = ("category", "paragraphs", "wrong", "sentence", "sentences_pt", "vocabulary", "answers")
 
 
@@ -233,11 +238,11 @@ class FakeAi:
         if isinstance(answer, Exception):
             raise answer
         if answer is None:
-            amount, lie = self.properties(payload)[kind].get("minItems"), self.lies.get(prompt.split("\n")[-1][19:])
+            amount, lie = self.properties(payload)[kind].get("minItems"), self.lies.get(checked_sentence(prompt))
             answer = {
                 "category": lambda: {"category": "Society"},
                 "paragraphs": facts_answer,
-                "wrong": lambda: {"difference": lie or "nothing", "wrong": lie is not None},
+                "wrong": lambda: {"evidence": "a park", "difference": lie or "nothing", "wrong": lie is not None},
                 "sentence": lambda: {"sentence": ENGLISH},
                 "sentences_pt": lambda: {"title_pt": "Um novo parque na cidade", "sentences_pt": [PORTUGUESE] * amount},
                 "vocabulary": study_answer,
@@ -312,13 +317,14 @@ def test_wrong_sentence_is_written_again(sentence, reason):
     assert adapted_sentences(ai) == [ENGLISH] * 5 + [fixed] + [ENGLISH] * 6
     [request] = ai.prompts("sentence")
     assert sentence in request and reason in request and "The city opened a new park" in request
-    assert ai.prompts("wrong")[-1].endswith("Sentence to check: The new park is near the big river and the old school.")
+    checked = [checked_sentence(request) for request in ai.prompts("wrong")]
+    assert checked.count(fixed) == 1 and checked[-1] == "The new park is near the big river and the old school."
 
 
 def test_wrong_sentence_without_a_reason_is_also_written_again():
     ai = FakeAi({"The mayor cried.": "Nothing."}, paragraphs=[facts_with("The mayor cried.")])
     assert adapted_sentences(ai) == [ENGLISH] * 12
-    assert "Problem: it is false or it is not natural English" in ai.prompts("sentence")[0]
+    assert "This is wrong: it is false or it is not natural English" in ai.prompts("sentence")[0]
 
 
 def test_sentence_that_stays_wrong_is_cut_only_from_its_level():
@@ -370,6 +376,14 @@ def test_refused_translation_is_asked_again_with_the_reason():
     ai = FakeAi(sentences_pt=[{"title_pt": "Um parque", "sentences_pt": [ENGLISH] * 12}])
     assert ai.editor().adapt(article())["levels"]["A1"]["title_pt"] == "Um novo parque na cidade"
     assert "has no Portuguese translation" in ai.prompts("sentences_pt")[1]
+
+
+def test_number_of_the_list_does_not_stay_in_the_translation():
+    numbered = [f"{number}. {PORTUGUESE}" for number in range(1, 13)]
+    ai = FakeAi(sentences_pt=[{"title_pt": "Um novo parque na cidade", "sentences_pt": numbered}])
+    level = ai.editor().adapt(article())["levels"]["A1"]
+    assert {sentence["pt"] for sentence in sentences_of(level)} == {PORTUGUESE}
+    assert without_number("13 pessoas foram ao parque.") == "13 pessoas foram ao parque."
 
 
 def test_translation_with_missing_sentences_is_asked_again():
