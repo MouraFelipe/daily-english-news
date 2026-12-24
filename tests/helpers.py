@@ -54,7 +54,7 @@ def article(title="A new park", source="Test News", link=None, published=date(20
     )
 
 
-_SENTENCE = {"en": "The new park is near the big river.", "pt": "O novo parque é perto de um rio grande."}
+ENGLISH, PORTUGUESE = "The new park is near the big river.", "O novo parque é perto de um rio grande."
 _SENTENCES = {"A1": 7, "A2": 11, "B1": 16}
 _VOCABULARY = [
     {"word": "park", "pt": "parque", "example": "I walk in the park."},
@@ -65,12 +65,14 @@ _WHERE = ("Where is the park?", "What is near the park?", "Where can you walk?",
 
 
 def text_answer(level: str) -> dict:
-    """Resposta da IA ao pedido do texto de um nível."""
-    return {
-        "title": "A new park in the city",
-        "title_pt": "Um novo parque na cidade",
-        "paragraphs": [[dict(_SENTENCE) for _ in range(_SENTENCES[level])]],
-    }
+    """Resposta da IA ao pedido do texto de um nível: só em inglês."""
+    return {"title": "A new park in the city", "paragraphs": [[ENGLISH] * _SENTENCES[level]]}
+
+
+def translated_text(level: str) -> dict:
+    """O mesmo texto depois da tradução."""
+    sentences = [{"en": ENGLISH, "pt": PORTUGUESE} for _ in range(_SENTENCES[level])]
+    return {"title": "A new park in the city", "title_pt": "Um novo parque na cidade", "paragraphs": [sentences]}
 
 
 def study_answer() -> dict:
@@ -99,7 +101,7 @@ def adaptation() -> dict:
         for question in _WHERE[:3]
     ]
     levels = {
-        level: {**text_answer(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
+        level: {**translated_text(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
         for level in _SENTENCES
     }
     return {"category": "Society", "levels": levels}

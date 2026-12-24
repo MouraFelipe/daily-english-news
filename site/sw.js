@@ -22,7 +22,7 @@ async function install() {
   const cache = await caches.open(CACHE);
   await cache.addAll([...SHELL, "editions/index.json"]);
   const { editions } = await (await cache.match("editions/index.json")).json();
-  if (editions.length) await cache.add(`editions/${editions[0].date}.json`);
+  await cache.addAll(editions.slice(0, 2).map((entry) => `editions/${entry.date}.json`)); // a de hoje e a de amanhã
   await self.skipWaiting();
 }
 
