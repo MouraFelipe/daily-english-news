@@ -115,8 +115,14 @@ empty if nothing true and useful is left to say."""
 
 
 def translation_prompt(context: str, title: str, sentences: list[str]) -> str:
-    subject = f"Para entender o assunto, este é o texto mais completo da notícia:\n{context}\n\n" if context else ""
-    return f"{subject}Traduza o título e cada frase.\n\nTítulo: {title}\n{_numbered(sentences)}"
+    subject = (
+        "Este é o texto mais completo da notícia. Ele serve só para você entender o assunto e escolher as palavras "
+        f"certas:\n{context}\n\n"
+    )
+    return (
+        f"{subject if context else ''}Traduza o título e cada frase abaixo. Diga só o que a frase diz: não traga "
+        f"detalhes de outro texto.\n\nTítulo: {title}\n{_numbered(sentences)}"
+    )
 
 
 def study_prompt(source: str, translation: str, name: str) -> str:
