@@ -3,12 +3,8 @@ name: Edição do dia
 on:
   # O GitHub atrasa os horários marcados, às vezes por horas, e pode pular algum. Por isso a edição começa na véspera
   # e tem cinco chances: depois que ela sai, as outras terminam em segundos. O site só mostra a edição no dia dela.
-  schedule:
-    - cron: "17 23 * * *" # 20h17 em Brasília
-    - cron: "47 1 * * *" # 22h47
-    - cron: "17 4 * * *" # 1h17
-    - cron: "47 6 * * *" # 3h47
-    - cron: "17 9 * * *" # 6h17
+  push:
+    branches: ["teste/ensaio"]
   workflow_dispatch:
     inputs:
       refazer:
@@ -37,12 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          ref: teste/ensaio
 
       - name: Ver qual é a edição e se ela já saiu
         id: ver
         run: |
-          dia=$(TZ=America/Sao_Paulo date --date '+4 hours' +%F) # a partir das 20h, já é a edição de amanhã
+          dia=$(TZ=America/Sao_Paulo date --date '+8 hours' +%F) # a partir das 20h, já é a edição de amanhã
           echo "DIA=$dia" >> "$GITHUB_ENV"
           if [ "$REFAZER" != true ] && [ -f "site/editions/$dia.json" ]; then
             echo "A edição de $dia já saiu."
@@ -76,19 +72,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/editions
           git commit --quiet --message "Edição de $(date --date "$DIA" +%d/%m/%Y)"
-          git pull --quiet --rebase origin main
-          git push --quiet origin HEAD:main
+          git pull --quiet --rebase origin teste/ensaio
+          git push --quiet origin HEAD:teste/ensaio
           echo "nova=sim" >> "$GITHUB_OUTPUT"
+
+      - if: always()
+        run: free -m; cat site/editions/2026-12-25.json || true
 
       - name: Mostrar o registro da IA se algo deu errado
         if: failure()
         run: tail -n 60 /tmp/ia.log || true
 
-  publicar:
-    needs: edicao
-    if: needs.edicao.outputs.nova
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/publicar.yml
