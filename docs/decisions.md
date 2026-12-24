@@ -38,8 +38,8 @@ Comparação feita em 22 e 24/12/2026, com notícias reais, na máquina ARM do G
 
 | Modelo | Resultado |
 |---|---|
-| **Gemma 4 26B, versão Q3 da Unsloth (12,7 GB)** | Escolhido em 24/12: o que mais acha os erros dos textos e o dobro da velocidade do 12B |
-| Gemma 4 12B (7 GB) | Usado nas duas primeiras edições: bons textos, mas deixa passar mais erros |
+| **Gemma 4 26B, versão Q3 da Unsloth (12,7 GB)** | Escolhido em 24/12: frases mais precisas e quase o dobro da velocidade do 12B |
+| Gemma 4 12B (7 GB) | Usado nas duas primeiras edições: bons textos, mas mais lento e com mais frases vagas |
 | Gemma 4 26B, versão oficial Q4 (14,4 GB) | Encosta no limite da memória |
 | Gemma 4 E4B | O mais rápido, com textos pobres e erros de tradução |
 | Qwen 3.5 9B | Gabaritos errados e frases sem sentido |
@@ -66,9 +66,12 @@ Para escolher o jeito de conferir, foram usados os 223 títulos e frases das edi
 
 | Jeito de conferir | Erros achados | Alarme falso em frase boa |
 |---|---|---|
-| **Um pedido por frase** | 12 de 19 | 6 de 165 |
+| **Um pedido por frase: copiar o trecho, dizer a diferença e dar o veredito** | 17 de 19 | 21 de 165 |
+| Um pedido por frase, sem copiar o trecho | 9 de 19 | 6 de 165 |
+| Todas as frases em um pedido, com raciocínio livre antes da resposta | 14 de 19 | 6 de 165 |
 | Todas as frases em um pedido | 7 de 19 | 4 de 165 |
-| Todas em um pedido, com raciocínio antes da resposta | 14 de 19, no dobro do tempo | 6 de 165 |
+
+O alarme falso custa pouco: a frase só é escrita de outro jeito. Os números são do Gemma 4 26B.
 
 ## DEC-013 — A edição sai na véspera
 **Estado:** adotada em 24/12/2026.  

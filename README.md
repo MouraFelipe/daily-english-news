@@ -19,7 +19,7 @@ No celular, abra o link no Chrome e toque em **Adicionar à tela inicial**: ele 
 Não há servidor, banco de dados, chave de API nem custo. Tudo roda no GitHub:
 
 1. **Coleta:** toda noite, a partir das 20h17, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes para a edição do dia seguinte.
-2. **Adaptação:** o Gemma 4 12B, um modelo de IA aberto que roda na própria máquina do GitHub, copia da notícia os trechos com os fatos principais e conta cada fato nos três níveis. Depois faz a tradução, o vocabulário e as perguntas.
+2. **Adaptação:** o Gemma 4 26B, um modelo de IA aberto que roda na própria máquina do GitHub, copia da notícia os trechos com os fatos principais e conta cada fato nos três níveis. Depois faz a tradução, o vocabulário e as perguntas.
 3. **Conferência:** cada frase é comparada com a notícia original. A que inventa ou muda algo é escrita de novo ou cortada. O programa também recusa texto fora do tamanho do nível, número que não está na notícia, data solta ("na semana passada"), tradução trocada e pergunta com gabarito duvidoso.
 4. **Publicação:** a edição é gravada em `site/editions/`, vai para o GitHub Pages e aparece no site quando o dia dela chega.
 
