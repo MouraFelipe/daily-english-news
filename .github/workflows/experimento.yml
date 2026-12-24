@@ -1,13 +1,19 @@
-name: Traduzir de novo
+name: Conferir as frases publicadas
 on:
   push:
     branches: ["teste/conferir"]
 permissions:
   contents: read
 jobs:
-  traduzir:
+  conferir:
+    name: F ${{ matrix.dia }} ${{ matrix.indice }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        dia: ["2026-12-23", "2026-12-24"]
+        indice: [0, 1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -15,4 +21,4 @@ jobs:
           python-version: "3.13"
       - run: pip install --quiet -r requirements.txt
       - run: bash .github/scripts/ligar-ia.sh
-      - run: python experimento.py
+      - run: python experimento.py ${{ matrix.dia }} ${{ matrix.indice }}
