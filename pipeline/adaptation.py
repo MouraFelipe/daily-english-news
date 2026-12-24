@@ -85,13 +85,13 @@ def _array(items: dict, least: int, most: int) -> dict:
 
 
 _TEXT = {"type": "string"}
-
-
-CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
+_SHORT_TEXT = {"type": "string", "maxLength": 300}
 _ONE_PER_LEVEL = {name: _TEXT for name in reversed(LEVELS)}  # do mais completo ao mais simples, como a IA escreve
 LONG_STORY = 400  # em palavras; abaixo disso, a notícia pode não ter doze fatos para contar
-CHECK_SCHEMA = _object(difference={"type": "string", "maxLength": 200}, wrong={"type": "boolean"})
-FIX_SCHEMA = _object(sentence={"type": "string", "maxLength": 200})
+
+CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
+CHECK_SCHEMA = _object(evidence=_SHORT_TEXT, difference=_SHORT_TEXT, wrong={"type": "boolean"})
+FIX_SCHEMA = _object(sentence=_SHORT_TEXT)
 # pede um pouco mais do que o site usa: se uma palavra ou pergunta sair ruim, não é preciso refazer tudo
 STUDY_SCHEMA = _object(
     vocabulary=_array(_object(word=_TEXT, pt=_TEXT, example=_TEXT), 7, 7),
@@ -225,7 +225,8 @@ class Editor:
             title = proofread(article.title, raw["title"])
             main_news = raw["paragraphs"][0][0]
             paragraphs = [
-                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts] for facts in raw["paragraphs"]
+                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts]
+                for facts in raw["paragraphs"]
             ]
             levels, problems = _by_level(title, paragraphs)
             if not all(paragraphs[0][0].values()):
@@ -238,23 +239,31 @@ class Editor:
     def _proofread(self, source: str, name: str, quote: str, sentence: str, opening: bool) -> str:
         """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
         for attempt in range(ATTEMPTS):
-            mistake = self._mistake(source, quote, sentence, opening) if sentence else ""
+            mistake = sentence and self._mistake(source, sentence, opening)
             if not mistake:
-                break
-            again = attempt < ATTEMPTS - 1
-            prompt = fix_prompt(source, name, quote, sentence, mistake)
-            fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip() if again else ""
+                return sentence
+            fixed = ""
+            if attempt < ATTEMPTS - 1:
+                prompt = fix_prompt(source, name, quote, sentence, mistake)
+                fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip()
             self._log(f"  {name}: {sentence} [{mistake}] -> {fixed or '(cortada)'}")
             sentence = fixed
-        return sentence
+        return ""
 
-    def _mistake(self, source: str, quote: str, sentence: str, opening: bool) -> str:
-        """O que há de errado em uma frase, pelas regras ou pela comparação com a fonte. Vazio se ela está certa."""
+    def _mistake(self, source: str, sentence: str, opening: bool) -> str:
+        """O que há de errado em uma frase, pelas regras ou pela comparação com a notícia. Vazio se ela está certa.
+
+        A IA copia antes o trecho que trata do assunto e diz o que a frase tem de diferente. Só com o veredito, ela
+        deixa passar mais erros.
+        """
         broken_rule = sentence_problem(sentence, source, opening)
         if broken_rule:
             return broken_rule
-        answer = self._ask(EDITOR, check_prompt(source, quote, sentence), CHECK_SCHEMA)
-        return answer["difference"].strip() if answer["wrong"] else ""
+        answer = self._ask(EDITOR, check_prompt(source, sentence), CHECK_SCHEMA)
+        if not answer["wrong"]:
+            return ""
+        reason = answer["difference"].strip()
+        return reason if reason.lower().strip(".") not in ("", "nothing") else "it is false or it is not natural English"
 
     def _translated(self, name: str, level: dict, context: str) -> dict:
         lines = lines_of(level)
@@ -286,7 +295,7 @@ class Editor:
         return self._ask_until_good(f"{name} estudo", EDITOR, prompt, STUDY_SCHEMA, check)
 
     def _confirmed(self, questions: list[dict], source: str) -> list[dict]:
-        """A IA responde às próprias perguntas lendo só o texto; se errar o gabarito, a pergunta não é clara e sai."""
+        """A IA responde às próprias perguntas lendo só o texto. Se ela errar, a pergunta não é clara e sai."""
         if not questions:
             return []
         letters = self._ask(EDITOR, answers_prompt(source, questions), _answers_schema(len(questions)))["answers"]

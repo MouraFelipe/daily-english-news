@@ -113,7 +113,7 @@ def adaptation() -> dict:
         for question in _WHERE[:3]
     ]
     levels = {
-        level: {**text(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
-        for level in _SENTENCE
+        name: {**text(name), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
+        for name in _SENTENCE
     }
     return {"category": "Society", "levels": levels}

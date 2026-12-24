@@ -21,6 +21,15 @@ simple.""",
 "which" or "who". Use the past simple for what is finished and the present simple only for what is true now.""",
 }
 
+REVIEW_RULES = """You are now a strict fact-checker and English teacher. Someone rewrote this source in simpler \
+English for learners. Find every mistake before it is published. A sentence is wrong when a reader would believe \
+something that the source does not say or that is false:
+- it adds a place, a date, a cause, a result, a feeling or an opinion that the source does not have;
+- it changes the meaning: who did it, what it is, how much, since when, until when, or a special term that became \
+another thing;
+- it is not correct and natural English, for example when something finished is in the present (only a headline can).
+Simpler words, missing details and correct explanations of a word are fine."""
+
 EXAMPLE = """{"quote":"The team examined 48 white-tailed deer under ultraviolet light and found luminescent areas on \
 the tail, the hind legs and between the toes","B1":"The team examined 48 white-tailed deer under ultraviolet light and \
 found that some parts of their bodies glow.","A2":"The team looked at 48 deer under ultraviolet light, and parts of \
@@ -80,34 +89,28 @@ text. If a detail is unclear, leave it out.
 Example of one fact, from another story: {EXAMPLE}"""
 
 
-def check_prompt(source: str, quote: str, sentence: str) -> str:
+def check_prompt(source: str, sentence: str) -> str:
     return f"""{source}
 
-You are now a strict fact-checker and English teacher. Someone rewrote this source in simpler English for learners. \
-Find every mistake before it is published. A sentence is wrong when a reader would believe something that the source \
-does not say or that is false:
-- it adds a place, a date, a cause, a result, a feeling or an opinion that the source does not have;
-- it changes the meaning: who did it, what it is, how much, since when, until when, or a special term that became \
-another thing;
-- it is not correct and natural English, for example when something finished is in the present (only a headline can).
-Simpler words, missing details and correct explanations of a word are fine.
+{REVIEW_RULES}
 
-"difference": what the sentence says that the source does not say, or its mistake in English, in up to 20 words. Write \
-"nothing" if there is no difference. Do not list missing details.
-"wrong": true if the sentence is wrong, false if it is right.
+Sentence to check: "{sentence}"
 
-Words of the source: {quote}
-Sentence to check: {sentence}"""
+"evidence": the words copied from the source that are about the same thing, up to 25 words, or "none".
+"difference": what the sentence says that this evidence does not say, or "nothing".
+"wrong": true if the sentence is wrong, false if it is right."""
 
 
-def fix_prompt(source: str, name: str, quote: str, sentence: str, problem: str) -> str:
+def fix_prompt(source: str, name: str, quote: str, sentence: str, mistake: str) -> str:
     return f"""{source}
 
-Words of the source: {quote}
-Someone rewrote them for learners of English at CEFR level {name}: {sentence}
-Problem: {problem}
+{REVIEW_RULES}
 
-"sentence": write it again without the problem, only with what the source says. It is {LEVEL_GUIDE[name]} Leave it \
+Words of the source: "{quote}"
+Someone rewrote them for learners at CEFR level {name}: "{sentence}"
+This is wrong: {mistake}
+
+"sentence": write it again without the mistake, only with what the source says. It is {LEVEL_GUIDE[name]} Leave it \
 empty if nothing true and useful is left to say."""
 
 

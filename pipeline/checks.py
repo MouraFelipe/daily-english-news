@@ -7,7 +7,7 @@ import unicodedata
 from difflib import SequenceMatcher
 
 LEVELS = ("A1", "A2", "B1")
-WORD_LIMITS = {"A1": (45, 120), "A2": (75, 180), "B1": (120, 270)}  # mínimo e máximo aceitos em cada nível
+WORD_LIMITS = {"A1": (45, 120), "A2": (65, 180), "B1": (110, 270)}  # mínimo e máximo aceitos em cada nível
 LONGEST_AVERAGE = {"A1": 10, "A2": 15, "B1": 23}  # média de palavras por frase; acima disso o texto está difícil
 QUESTIONS_PER_LEVEL = 3
 MIN_VOCABULARY, MAX_VOCABULARY = 3, 5
