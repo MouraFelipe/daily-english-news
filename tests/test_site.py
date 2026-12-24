@@ -98,6 +98,14 @@ def open_page(browser):
     assert errors == []
 
 
+def publish(site, edition):
+    """Grava uma edição com o site já aberto."""
+    folder = site.folder / "editions"
+    # o servidor de teste só percebe mudanças feitas em outro segundo; o GitHub Pages não tem esse limite
+    for path in (save(folder, edition), folder / "index.json"):
+        os.utime(path, (time.time() + 60,) * 2)
+
+
 def titles(page):
     return page.locator(".story h2").all_text_contents()
 
@@ -214,6 +222,17 @@ def test_questions_are_corrected_and_remembered(open_page, site):
     assert page.locator(".option:enabled").count() == 9
 
 
+def test_old_answers_do_not_mark_the_questions_of_a_remade_edition(open_page, site):
+    page = open_story(open_page, site)
+    page.locator(".question").first.locator(".option").first.click()
+    edition = make_edition("2026-12-21", "New park")
+    edition["articles"][0]["levels"]["A2"]["questions"][0]["question"] = "Who made the park?"
+    publish(site, edition)
+    page.reload()
+    page.get_by_text("Who made the park?").wait_for()
+    assert page.locator(".option:enabled").count() == 9
+
+
 def test_perfect_score_suggests_the_next_level(open_page, site):
     page = open_story(open_page, site)
     for number in range(3):
@@ -321,9 +340,7 @@ def test_site_works_where_the_browser_forbids_storage(open_page, site):
 def test_new_edition_replaces_the_saved_copy(open_page, site):
     page = open_page(site.url, offline_copy=True)
     page.wait_for_function("navigator.serviceWorker.controller !== null")
-    save(site.folder / "editions", make_edition("2026-12-22", "Fresh park"))
-    # o servidor de teste só percebe mudanças feitas em outro segundo; o GitHub Pages não tem esse limite
-    os.utime(site.folder / "editions" / "index.json", (time.time() + 60,) * 2)
+    publish(site, make_edition("2026-12-22", "Fresh park"))
     page.reload()
     page.wait_for_selector(".story")
     assert titles(page) == ["Fresh park for A2"]

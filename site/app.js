@@ -36,7 +36,9 @@ const settings = {
 };
 if (!LEVELS[settings.level]) settings.level = "A2";
 
-const answersKey = (date, article) => `answers:${date}:${article.id}:${settings.level}`;
+// As perguntas fazem parte do endereço das respostas: se a edição for refeita, o quiz começa de novo.
+const answersKey = (date, article) =>
+  ["answers", date, article.id, settings.level, ...article.levels[settings.level].questions.map((item) => item.question)].join(":");
 
 // --- montagem da página ---
 
