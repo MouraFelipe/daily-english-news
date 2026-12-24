@@ -39,10 +39,11 @@ baixar "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA_VERSAO/$p
 baixar "$MODELO" "$PASTA/modelo.gguf" "$MODELO_SHA256"
 tar --extract --gzip --file "$PASTA/$programa" --directory "$PASTA/llama" --strip-components=1
 
-# cache-ram 0: sem isso o servidor guarda pedidos antigos na memória até ela acabar
+# swa-full: sem isso o servidor relê as notícias curtas a cada pedido, e cada conferência leva 40 segundos em vez de 4
+# cache-ram 0: sem isso ele guarda pedidos antigos na memória até ela acabar
 LD_LIBRARY_PATH="$PASTA/llama" nohup "$PASTA/llama/llama-server" \
   --model "$PASTA/modelo.gguf" --host 127.0.0.1 --port 8080 \
-  --ctx-size 8192 --parallel 1 --cache-ram 0 --threads "$(nproc)" > "$REGISTRO" 2>&1 &
+  --ctx-size 5120 --swa-full --parallel 1 --cache-ram 0 --threads "$(nproc)" > "$REGISTRO" 2>&1 &
 servidor=$!
 
 for _ in $(seq 1 150); do
