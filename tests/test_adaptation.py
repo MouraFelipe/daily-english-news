@@ -38,7 +38,7 @@ from helpers import ENGLISH, PORTUGUESE, adaptation, article, facts_answer, stud
 
 
 def test_text_is_cleaned_and_can_come_with_or_without_translation():
-    raw = {"title": "  A new   park ", "paragraphs": [[f" {ENGLISH} ", ""], []]}
+    raw = {"title": "  A new   park. ", "paragraphs": [[f" {ENGLISH} ", ""], []]}
     assert clean_text(raw) == {"title": "A new park", "title_pt": "", "paragraphs": [[{"en": ENGLISH, "pt": ""}]]}
     assert clean_text(text("A2")) == text("A2")
 
@@ -103,8 +103,8 @@ def test_number_that_the_source_does_not_have_is_a_problem():
 
 
 def test_numbers_can_be_written_in_another_way():
-    source = "About three decades ago, 50,000 women, 1.5 million trees and two dozen lakes. It started in May 2024."
-    assert {"3", "30", "50000", "1.5", "24", "2024"} <= _known_numbers(source)
+    source = "About three decades ago, 50,000 women, 1.5 million trees, two dozen lakes. In May 2024. In the 19th century."
+    assert {"3", "30", "50000", "1.5", "24", "2024", "19", "1800"} <= _known_numbers(source)
     assert "31" not in _known_numbers(source)
 
 
@@ -317,8 +317,8 @@ def test_wrong_sentence_is_written_again(sentence, reason):
     assert adapted_sentences(ai) == [ENGLISH] * 5 + [fixed] + [ENGLISH] * 6
     [request] = ai.prompts("sentence")
     assert sentence in request and reason in request and "The city opened a new park" in request
-    checked = [checked_sentence(request) for request in ai.prompts("wrong")]
-    assert checked.count(fixed) == 1 and checked[-1] == "The new park is near the big river and the old school."
+    assert f'It comes after this sentence: "{ENGLISH}"' in request
+    assert [checked_sentence(request) for request in ai.prompts("wrong")].count(fixed) == 1
 
 
 def test_wrong_sentence_without_a_reason_is_also_written_again():
@@ -362,7 +362,7 @@ def test_long_story_has_more_facts(words, least):
 def test_story_without_the_main_news_is_asked_again():
     ai = FakeAi({"The mayor cried.": "x"}, paragraphs=[facts_with("The mayor cried.", 0)], sentence=[{"sentence": ""}])
     assert adapted_sentences(ai) == [ENGLISH] * 12
-    assert "the first fact, which is the main news" in ai.prompts("paragraphs")[1]
+    assert "A1: the first fact is the main news" in ai.prompts("paragraphs")[1]
 
 
 def test_headline_is_checked_too():
@@ -370,6 +370,7 @@ def test_headline_is_checked_too():
     answer["title"]["B1"] = "The mayor cried"
     ai = FakeAi({"The mayor cried": "x"}, paragraphs=[answer], sentence=[{"sentence": "The city has a new park"}])
     assert ai.editor().adapt(article())["levels"]["B1"]["title"] == "The city has a new park"
+    assert "a short headline" in ai.prompts("sentence")[0]
 
 
 def test_refused_translation_is_asked_again_with_the_reason():

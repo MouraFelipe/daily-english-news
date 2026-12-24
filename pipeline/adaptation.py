@@ -37,6 +37,8 @@ from .checks import (
 from .ingestion import USER_AGENT, Article
 from .prompts import (
     EDITOR,
+    HEADLINE_GUIDE,
+    LEVEL_GUIDE,
     TRANSLATOR,
     answers_prompt,
     article_source,
@@ -117,13 +119,13 @@ def _answers_schema(amount: int) -> dict:
     return _object(answers=_array({"type": "string", "enum": ["A", "B", "C", "D"]}, amount, amount))
 
 
-def _by_level(title: dict, paragraphs: list[list[dict]]) -> tuple[dict[str, dict], list[str]]:
-    """Separa os fatos em um texto por nível e diz o que está errado no tamanho, na dificuldade ou na língua deles."""
-    levels = {
-        name: clean_text({"title": title[name], "paragraphs": [[fact[name] for fact in facts] for facts in paragraphs]})
-        for name in LEVELS
-    }
-    return levels, [f"{name}: {problem}" for name, level in levels.items() for problem in check_english(name, level)]
+def _level_of(raw: dict, name: str) -> dict:
+    """O texto de um nível, tirado da tabela de fatos que a IA devolve."""
+    return {"title": raw["title"][name], "paragraphs": [[fact[name] for fact in facts] for facts in raw["paragraphs"]]}
+
+
+def _problems_of(levels: dict[str, dict]) -> list[str]:
+    return [f"{name}: {problem}" for name, level in levels.items() for problem in check_english(name, level)]
 
 
 # --- conversa -------------------------------------------------------------------------------------
@@ -216,36 +218,43 @@ class Editor:
     def _texts(self, article: Article, source: str) -> dict[str, dict]:
         """Os três níveis em inglês. A IA conta os mesmos fatos em todos, e depois cada frase é conferida sozinha."""
 
-        def proofread(quote: str, sentences: dict, opening: bool = False) -> dict:
-            return {name: self._proofread(source, name, quote, sentences[name], opening) for name in LEVELS}
-
         def check(raw: dict) -> tuple[dict, list[str]]:
-            levels, problems = _by_level(raw["title"], raw["paragraphs"])
-            if problems:
+            levels = {name: clean_text(_level_of(raw, name)) for name in LEVELS}
+            problems = _problems_of(levels)
+            if problems:  # não gasta tempo com as frases de um texto que já vai ser refeito
                 return levels, problems
-            title = proofread(article.title, raw["title"])
-            main_news = raw["paragraphs"][0][0]
-            paragraphs = [
-                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts]
-                for facts in raw["paragraphs"]
-            ]
-            levels, problems = _by_level(title, paragraphs)
-            if not all(paragraphs[0][0].values()):
-                problems.append("the first fact, which is the main news, must be right at every level")
-            return levels, problems
+            lost = []
+            for name in LEVELS:
+                paragraphs = self._proofread(source, name, raw["paragraphs"])
+                title = self._right(source, name, article.title, raw["title"][name], headline=True)
+                levels[name] = clean_text({"title": title, "paragraphs": paragraphs})
+                if not paragraphs[0][0]:
+                    lost.append(f"{name}: the first fact is the main news, so its sentence must be right")
+            return levels, lost + _problems_of(levels)
 
         schema = _facts_schema(least=4 if article.words >= LONG_STORY else 3)
         return self._ask_until_good("textos", EDITOR, facts_prompt(source), schema, check)
 
-    def _proofread(self, source: str, name: str, quote: str, sentence: str, opening: bool) -> str:
-        """A frase errada é escrita de novo, com o motivo. Se continuar errada até a última tentativa, sai do texto."""
+    def _proofread(self, source: str, name: str, paragraphs: list[list[dict]]) -> list[list[str]]:
+        """As frases de um nível, na ordem de leitura. Fica vazia a que não teve conserto."""
+        done, before = [], ""
+        for facts in paragraphs:
+            done.append([])
+            for fact in facts:
+                done[-1].append(self._right(source, name, fact["quote"], fact[name], before))
+                before = done[-1][-1] or before
+        return done
+
+    def _right(self, source: str, name: str, quote: str, sentence: str, before="", headline=False) -> str:
+        """A frase, se estiver certa. A errada é escrita de novo, com o motivo, e sai se não tiver conserto."""
         for attempt in range(ATTEMPTS):
-            mistake = sentence and self._mistake(source, sentence, opening)
+            mistake = sentence and self._mistake(source, sentence, opening=not before and not headline)
             if not mistake:
                 return sentence
             fixed = ""
             if attempt < ATTEMPTS - 1:
-                prompt = fix_prompt(source, name, quote, sentence, mistake)
+                guide = HEADLINE_GUIDE if headline else LEVEL_GUIDE[name]
+                prompt = fix_prompt(source, name, guide, quote, before, sentence, mistake)
                 fixed = self._ask(EDITOR, prompt, FIX_SCHEMA, attempt)["sentence"].strip()
             self._log(f"  {name}: {sentence} [{mistake}] -> {fixed or '(cortada)'}")
             sentence = fixed
