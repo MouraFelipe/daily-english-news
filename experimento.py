@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from pipeline import adaptation
-from pipeline.ingestion import collect, fetch
+from pipeline.ingestion import Article
 
 sys.stdout.reconfigure(line_buffering=True)
 day, index = sys.argv[1], int(sys.argv[2])
@@ -25,8 +25,11 @@ def post(url, key, payload):
 
 
 old = json.loads(Path(f"site/editions/{day}.json").read_text())["articles"][index]
-articles, _ = collect(json.loads(Path("sources.json").read_text()), set(), date.today(), fetch)
-article = next(item for item in articles if item.link == old["source"]["url"])
+texts, info = json.loads(Path("originais.json").read_text()), old["source"]
+article = Article(
+    title=info["title"], link=info["url"], source=info["name"], license=info["license"], license_url=info["license_url"],
+    published=date.fromisoformat(info["published"]), text=texts[f"{day} {index}"]["texto"], author=info["author"],
+)
 start = time.time()
 adapted = adaptation.Editor(post=post).adapt(article)
 print("@@NOTICIA@@ " + json.dumps({"id": old["id"], "source": old["source"], **adapted}, ensure_ascii=False))
