@@ -1,6 +1,32 @@
 {
   "editions": [
     {
+      "date": "2026-12-24",
+      "articles": [
+        {
+          "id": "from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria",
+          "category": "Technology",
+          "title": "Volunteers put Nigeria on the internet",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/23/from-lagos-to-abuja-wikipedia-volunteers-are-making-nigeria-visible-online"
+        },
+        {
+          "id": "modern-dogs-may-have-started-to-emerge-around-1-000-years",
+          "category": "Science",
+          "title": "New history of modern dog breeds",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/modern-dogs-genetic-history-3356962"
+        },
+        {
+          "id": "economic-growth-in-the-united-states-has-been-surprisingly",
+          "category": "Economy",
+          "title": "Steady economic growth in the United States",
+          "source": "Our World in Data",
+          "url": "https://ourworldindata.org/data-insights/economic-growth-in-the-united-states-has-been-surprisingly-steady-for-150-years"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "articles": [
         {
