@@ -23,8 +23,8 @@ A primeira proposta previa FastAPI, SQLite e um agendador, o que exigiria uma m�
 2. **Limpeza.** Tira legendas, rodapés e links de "veja mais".
 3. **Filtro.** Descarta notícia repetida, já publicada, antiga, curta demais, de terceiros ou com assunto pesado. As regras ficam em `sources.json`.
 4. **Escolha.** Alterna as fontes: a que apareceu há mais tempo vem primeiro.
-5. **Fatos.** A IA escolhe os fatos principais. Para cada um, copia o trecho da notícia e, ao lado dele, escreve a mesma informação no B1, no A2 e no A1. Escrever com o trecho à vista deixa pouco espaço para inventar.
-6. **Conferência das frases.** Cada frase é comparada sozinha com a notícia inteira. A que tem erro é escrita de novo, com o motivo, e conferida outra vez. Se não tiver conserto, sai só daquele nível.
+5. **Fatos.** A IA lê as primeiras 800 palavras da notícia e escolhe os fatos principais. Para cada um, copia o trecho da notícia e, ao lado dele, escreve a mesma informação no B1, no A2 e no A1. Escrever com o trecho à vista deixa pouco espaço para inventar.
+6. **Conferência das frases.** Cada frase é comparada sozinha com a notícia. A que tem erro é escrita de novo, com o motivo, e conferida outra vez. Se não tiver conserto, sai só daquele nível.
 7. **Tradução.** É um pedido separado, feito só com frases aprovadas. O A2 e o A1 são traduzidos com o B1 à vista, para a IA entender o assunto.
 8. **Estudo.** Vocabulário e perguntas. Depois a IA responde às próprias perguntas lendo só o texto, e pergunta em que ela erra o gabarito sai.
 9. **Publicação.** Grava `site/editions/AAAA-MM-DD.json`, atualiza o índice e publica o site.
