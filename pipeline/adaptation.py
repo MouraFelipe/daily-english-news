@@ -196,7 +196,8 @@ class Editor:
         """`check` recebe a resposta e devolve (conteúdo limpo, problemas). Os problemas voltam no pedido seguinte."""
         problems: list[str] = []
         for attempt in range(ATTEMPTS):
-            note = "\n\nA previous answer was refused. Avoid these problems:\n- " + "\n- ".join(problems) if problems else ""
+            refused = "\n\nA previous answer was refused. Avoid these problems:\n- "
+            note = refused + "\n- ".join(problems) if problems else ""
             start = time.monotonic()
             try:
                 content, problems = check(self._ask(system, prompt + note, schema, attempt))
@@ -239,10 +240,12 @@ class Editor:
         """As frases de um nível, na ordem de leitura. Fica vazia a que não teve conserto."""
         done, before = [], ""
         for facts in paragraphs:
-            done.append([])
+            sentences = []
             for fact in facts:
-                done[-1].append(self._right(source, name, fact["quote"], fact[name], before))
-                before = done[-1][-1] or before
+                sentence = self._right(source, name, fact["quote"], fact[name], before)
+                sentences.append(sentence)
+                before = sentence or before
+            done.append(sentences)
         return done
 
     def _right(self, source: str, name: str, quote: str, sentence: str, before="", headline=False) -> str:

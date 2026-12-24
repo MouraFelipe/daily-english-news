@@ -336,6 +336,13 @@ def test_sentence_that_stays_wrong_is_cut_only_from_its_level():
     assert "The mayor smiled. [there is no mayor] -> (cortada)" in "\n".join(ai.log)
 
 
+def test_sentence_after_a_cut_one_is_not_the_opening():
+    answer = facts_with("The mayor cried.", 4)
+    answer["paragraphs"][1][1]["A1"] = "It opened in the city."
+    ai = FakeAi({"The mayor cried.": "there is no mayor"}, paragraphs=[answer], sentence=[{"sentence": ""}])
+    assert adapted_sentences(ai)[4] == "It opened in the city."
+
+
 def test_sentence_with_nothing_true_to_say_is_cut_at_once():
     lies = {"The mayor cried.": "there is no mayor"}
     ai = FakeAi(lies, paragraphs=[facts_with("The mayor cried.")], sentence=[{"sentence": " "}])
@@ -384,6 +391,7 @@ def test_number_of_the_list_does_not_stay_in_the_translation():
     ai = FakeAi(sentences_pt=[{"title_pt": "Um novo parque na cidade", "sentences_pt": numbered}])
     level = ai.editor().adapt(article())["levels"]["A1"]
     assert {sentence["pt"] for sentence in sentences_of(level)} == {PORTUGUESE}
+    assert len(ai.prompts("sentences_pt")) == len(LEVELS)
     assert without_number("13 pessoas foram ao parque.") == "13 pessoas foram ao parque."
 
 
