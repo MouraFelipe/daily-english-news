@@ -97,7 +97,8 @@ def test_similar_words_are_not_a_date(sentence):
 
 
 def test_number_that_the_source_does_not_have_is_a_problem():
-    assert sentence_problem("The park has 999 trees.", "The park has 30 trees.") == "these numbers are not in the source: 999"
+    problem = sentence_problem("The park has 999 trees.", "The park has 30 trees.")
+    assert problem == "these numbers are not in the source: 999"
 
 
 def test_numbers_can_be_written_in_another_way():
@@ -278,7 +279,8 @@ def test_story_is_adapted_to_the_three_levels():
 def test_easier_levels_are_translated_with_the_whole_subject_in_sight():
     ai = FakeAi()
     ai.editor().adapt(article())
-    assert ["and the old school" in prompt.split("Traduza")[0] for prompt in ai.prompts("sentences_pt")] == [True, True, False]
+    context = [prompt.split("Traduza")[0] for prompt in ai.prompts("sentences_pt")]
+    assert ["and the old school" in text for text in context] == [True, True, False]
 
 
 def test_refused_text_is_asked_again_with_the_reason():
@@ -305,8 +307,9 @@ def test_refused_text_is_asked_again_with_the_reason():
     ],
 )
 def test_wrong_sentence_is_written_again(sentence, reason):
-    ai = FakeAi({"The mayor cried.": reason}, paragraphs=[facts_with(sentence)], sentence=[{"sentence": "The city has a park."}])
-    assert adapted_sentences(ai) == [ENGLISH] * 5 + ["The city has a park."] + [ENGLISH] * 6
+    fixed = "The city has a park."
+    ai = FakeAi({"The mayor cried.": reason}, paragraphs=[facts_with(sentence)], sentence=[{"sentence": fixed}])
+    assert adapted_sentences(ai) == [ENGLISH] * 5 + [fixed] + [ENGLISH] * 6
     [request] = ai.prompts("sentence")
     assert sentence in request and reason in request and "The city opened a new park" in request
     assert ai.prompts("wrong")[-1].endswith("Sentence to check: The new park is near the big river and the old school.")
@@ -329,8 +332,9 @@ def test_sentence_with_nothing_true_to_say_is_cut_at_once():
 
 
 def test_opening_sentence_without_a_name_is_written_again():
-    ai = FakeAi(paragraphs=[facts_with("It opened in the city.", 0)], sentence=[{"sentence": "The park opened in the city."}])
-    assert adapted_sentences(ai)[0] == "The park opened in the city."
+    fixed = "The park opened in the city."
+    ai = FakeAi(paragraphs=[facts_with("It opened in the city.", 0)], sentence=[{"sentence": fixed}])
+    assert adapted_sentences(ai)[0] == fixed
     ai = FakeAi(paragraphs=[facts_with("It opened in the city.", 1)])
     assert adapted_sentences(ai)[1] == "It opened in the city."
 

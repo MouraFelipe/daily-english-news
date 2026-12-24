@@ -29,7 +29,7 @@ env:
 jobs:
   edicao:
     runs-on: ubuntu-24.04-arm # máquina grátis para repositório público e a mais rápida para rodar a IA
-    timeout-minutes: 150
+    timeout-minutes: 240
     permissions:
       contents: write
     outputs:
@@ -60,14 +60,7 @@ jobs:
         if: steps.ver.outputs.falta
         run: pip install --quiet -r requirements.txt
 
-      - name: Aproveitar a IA baixada ontem
-        if: steps.ver.outputs.falta
-        uses: actions/cache@v6
-        with:
-          path: ia
-          key: ia-${{ hashFiles('.github/scripts/ligar-ia.sh') }}
-
-      - name: Ligar a IA
+      - name: Baixar e ligar a IA
         if: steps.ver.outputs.falta
         run: bash .github/scripts/ligar-ia.sh
 

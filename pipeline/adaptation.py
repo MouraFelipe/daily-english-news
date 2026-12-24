@@ -225,7 +225,8 @@ class Editor:
             title = proofread(article.title, raw["title"])
             main_news = raw["paragraphs"][0][0]
             paragraphs = [
-                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts] for facts in raw["paragraphs"]
+                [proofread(fact["quote"], fact, opening=fact is main_news) for fact in facts]
+                for facts in raw["paragraphs"]
             ]
             levels, problems = _by_level(title, paragraphs)
             if not all(paragraphs[0][0].values()):
@@ -286,7 +287,7 @@ class Editor:
         return self._ask_until_good(f"{name} estudo", EDITOR, prompt, STUDY_SCHEMA, check)
 
     def _confirmed(self, questions: list[dict], source: str) -> list[dict]:
-        """A IA responde às próprias perguntas lendo só o texto; se errar o gabarito, a pergunta não é clara e sai."""
+        """A IA responde às próprias perguntas lendo só o texto. Se ela errar, a pergunta não é clara e sai."""
         if not questions:
             return []
         letters = self._ask(EDITOR, answers_prompt(source, questions), _answers_schema(len(questions)))["answers"]
