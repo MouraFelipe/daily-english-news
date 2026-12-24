@@ -19,8 +19,8 @@ No celular, abra o link no Chrome e toque em **Adicionar à tela inicial**: ele 
 Não há servidor, banco de dados, chave de API nem custo. Tudo roda no GitHub:
 
 1. **Coleta:** toda noite, a partir das 20h17, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes para a edição do dia seguinte.
-2. **Adaptação:** o Gemma 4 12B, um modelo de IA aberto que roda na própria máquina do GitHub, reescreve a notícia no B1, simplifica esse texto para o A2 e o A1 e depois faz a tradução, o vocabulário e as perguntas.
-3. **Conferência:** para cada frase, a IA tem que mostrar o trecho da notícia que serve de prova. Frase sem prova é reescrita ou cortada. O programa também recusa texto fora do tamanho do nível, número que não está na notícia, data solta ("na semana passada"), tradução trocada e pergunta com gabarito duvidoso.
+2. **Adaptação:** o Gemma 4 12B, um modelo de IA aberto que roda na própria máquina do GitHub, copia da notícia os trechos com os fatos principais e conta cada fato nos três níveis. Depois faz a tradução, o vocabulário e as perguntas.
+3. **Conferência:** cada frase é comparada com a notícia original. A que inventa ou muda algo é escrita de novo ou cortada. O programa também recusa texto fora do tamanho do nível, número que não está na notícia, data solta ("na semana passada"), tradução trocada e pergunta com gabarito duvidoso.
 4. **Publicação:** a edição é gravada em `site/editions/`, vai para o GitHub Pages e aparece no site quando o dia dela chega.
 
 A edição leva cerca de TEMPO para ficar pronta. O GitHub pode atrasar ou pular um horário, então há mais quatro tentativas até as 6h17. Se nenhuma der certo, o site continua com a última edição e o GitHub avisa por e-mail.

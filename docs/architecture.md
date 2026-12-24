@@ -23,8 +23,8 @@ A primeira proposta previa FastAPI, SQLite e um agendador, o que exigiria uma m�
 2. **Limpeza.** Tira legendas, rodapés e links de "veja mais".
 3. **Filtro.** Descarta notícia repetida, já publicada, antiga, curta demais, de terceiros ou com assunto pesado. As regras ficam em `sources.json`.
 4. **Escolha.** Alterna as fontes: a que apareceu há mais tempo vem primeiro.
-5. **Texto em inglês.** O B1 sai da notícia. O A2 e o A1 simplificam o B1 já conferido, que é curto e explica o que é difícil.
-6. **Prova.** Para cada frase, a IA copia o trecho da fonte que a sustenta ou diz qual é o problema. A frase com problema é reescrita e conferida de novo; se continuar errada, sai.
+5. **Fatos.** A IA escolhe os fatos principais. Para cada um, copia o trecho da notícia e, ao lado dele, escreve a mesma informação no B1, no A2 e no A1. Escrever com o trecho à vista deixa pouco espaço para inventar.
+6. **Conferência das frases.** Cada frase é comparada sozinha com a notícia inteira. A que tem erro é escrita de novo, com o motivo, e conferida outra vez. Se não tiver conserto, sai só daquele nível.
 7. **Tradução.** É um pedido separado, feito só com frases aprovadas. O A2 e o A1 são traduzidos com o B1 à vista, para a IA entender o assunto.
 8. **Estudo.** Vocabulário e perguntas. Depois a IA responde às próprias perguntas lendo só o texto, e pergunta em que ela erra o gabarito sai.
 9. **Publicação.** Grava `site/editions/AAAA-MM-DD.json`, atualiza o índice e publica o site.
@@ -37,12 +37,12 @@ A edição de um dia começa a ser feita às 20h17 da véspera, com novas chance
 ## O que a conferência garante
 - O texto tem o tamanho e o comprimento médio de frase do nível.
 - Toda frase tem tradução, de tamanho parecido, e cada idioma está no seu lugar.
-- Toda frase tem uma prova: um trecho copiado da fonte, que o programa procura nela. A exceção é a frase que só explica uma palavra.
-- Nenhum número está fora da fonte, e não há data solta, como "last week".
+- Toda frase foi comparada com a notícia original, e o primeiro fato, que é a notícia principal, está nos três níveis.
+- Nenhum número está fora da notícia original, e não há data solta, como "last week".
 - As palavras do vocabulário aparecem no texto exatamente como foram escritas.
-- Cada pergunta tem três alternativas diferentes, e a IA, lendo só o texto, chega à mesma resposta do gabarito.
+- Cada pergunta tem três alternativas diferentes, e a IA, lendo só o texto, chega à mesma resposta do gabarito. Ela também pode responder que a pergunta não faz sentido.
 
-O que ela **não** garante: que toda frase esteja fiel ao original ou que a tradução seja a melhor possível. Por isso cada notícia traz o link do original e o aviso de que foi adaptada por IA.
+O que ela **não** garante: que toda frase esteja fiel ao original ou que a tradução seja a melhor possível. Quem confere também é uma IA, e ela deixa passar parte dos erros. Por isso cada notícia traz o link do original e o aviso de que foi adaptada por IA.
 
 ## Formato de uma edição
 

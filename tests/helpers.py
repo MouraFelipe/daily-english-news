@@ -55,7 +55,11 @@ def article(title="A new park", source="Test News", link=None, published=date(20
 
 
 ENGLISH, PORTUGUESE = "The new park is near the big river.", "O novo parque é perto de um rio grande."
-_SENTENCES = {"A1": 7, "A2": 11, "B1": 16}
+_SENTENCE = {
+    "A1": (ENGLISH, PORTUGUESE),
+    "A2": (ENGLISH, PORTUGUESE),
+    "B1": ("The new park is near the big river and the old school.", "O novo parque é perto do rio e da escola antiga."),
+}
 _VOCABULARY = [
     {"word": "park", "pt": "parque", "example": "I walk in the park."},
     {"word": "near", "pt": "perto de", "example": "My house is near the school."},
@@ -64,15 +68,23 @@ _VOCABULARY = [
 _WHERE = ("Where is the park?", "What is near the park?", "Where can you walk?", "Where is the new place?")
 
 
-def text_answer(level: str) -> dict:
-    """Resposta da IA ao pedido do texto de um nível: só em inglês."""
-    return {"title": "A new park in the city", "paragraphs": [[ENGLISH] * _SENTENCES[level]]}
+def facts_answer() -> dict:
+    """Resposta da IA ao pedido dos textos: os mesmos doze fatos nos três níveis."""
+    fact = {"quote": "The city opened a new park", **{level: english for level, (english, _) in _SENTENCE.items()}}
+    return {
+        "title": {level: "A new park in the city" for level in _SENTENCE},
+        "paragraphs": [[dict(fact) for _ in range(4)] for _ in range(3)],
+    }
 
 
-def translated_text(level: str) -> dict:
-    """O mesmo texto depois da tradução."""
-    sentences = [{"en": ENGLISH, "pt": PORTUGUESE} for _ in range(_SENTENCES[level])]
-    return {"title": "A new park in the city", "title_pt": "Um novo parque na cidade", "paragraphs": [sentences]}
+def text(level: str) -> dict:
+    """Texto pronto de um nível, já com a tradução."""
+    english, portuguese = _SENTENCE[level]
+    return {
+        "title": "A new park in the city",
+        "title_pt": "Um novo parque na cidade",
+        "paragraphs": [[{"en": english, "pt": portuguese} for _ in range(4)] for _ in range(3)],
+    }
 
 
 def study_answer() -> dict:
@@ -101,7 +113,7 @@ def adaptation() -> dict:
         for question in _WHERE[:3]
     ]
     levels = {
-        level: {**translated_text(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
-        for level in _SENTENCES
+        level: {**text(level), "vocabulary": copy.deepcopy(_VOCABULARY), "questions": copy.deepcopy(questions)}
+        for level in _SENTENCE
     }
     return {"category": "Society", "levels": levels}
