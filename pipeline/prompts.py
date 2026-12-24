@@ -27,8 +27,8 @@ REVIEW_RULES = """You are now a strict fact-checker and English teacher. Someone
 English for learners. Find every mistake before it is published. A sentence is wrong when a reader would believe \
 something that the source does not say or that is false:
 - it adds a place, a date, a cause, a result, a feeling or an opinion that the source does not have;
-- it changes the meaning: who did it, what it is, how much, since when, until when, what "this" or "it" is, or a special \
-term that became another thing;
+- it changes the meaning: who did it, what it is, how much, since when, until when, or a special term that became \
+another thing;
 - it is not correct and natural English, for example when something finished is in the present (only a headline can).
 Simpler words, missing details and correct explanations of a word are fine."""
 
@@ -92,16 +92,12 @@ text. If a detail is unclear, leave it out.
 Example of one fact, from another story: {EXAMPLE}"""
 
 
-def _after(before: str) -> str:
-    return f'\nIt comes after this sentence: "{before}"' if before else ""
-
-
-def check_prompt(source: str, sentence: str, before: str) -> str:
+def check_prompt(source: str, sentence: str) -> str:
     return f"""{source}
 
 {REVIEW_RULES}
 
-Sentence to check: "{sentence}"{_after(before)}
+Sentence to check: "{sentence}"
 
 "evidence": the words copied from the source that are about the same thing, up to 25 words, or "none".
 "difference": what the sentence says that this evidence does not say, or "nothing".
@@ -109,13 +105,14 @@ Sentence to check: "{sentence}"{_after(before)}
 
 
 def fix_prompt(source: str, name: str, guide: str, quote: str, before: str, sentence: str, mistake: str) -> str:
+    place = f'It comes after this sentence: "{before}"\n' if before else ""
     return f"""{source}
 
 {REVIEW_RULES}
 
 Words of the source: "{quote}"
-Someone rewrote them for learners at CEFR level {name}: "{sentence}"{_after(before)}
-This is wrong: {mistake}
+Someone rewrote them for learners at CEFR level {name}: "{sentence}"
+{place}This is wrong: {mistake}
 
 "sentence": write it again without the mistake, only with what the source says. It is {guide} Leave it empty if nothing \
 true and useful is left to say."""
