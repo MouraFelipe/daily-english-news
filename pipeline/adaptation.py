@@ -251,7 +251,7 @@ class Editor:
     def _right(self, source: str, name: str, quote: str, sentence: str, before="", headline=False) -> str:
         """A frase, se estiver certa. A errada é escrita de novo, com o motivo, e sai se não tiver conserto."""
         for attempt in range(ATTEMPTS):
-            mistake = sentence and self._mistake(source, sentence, before, headline)
+            mistake = sentence and self._mistake(source, sentence, opening=not before and not headline)
             if not mistake:
                 return sentence
             fixed = ""
@@ -263,16 +263,16 @@ class Editor:
             sentence = fixed
         return ""
 
-    def _mistake(self, source: str, sentence: str, before: str, headline: bool) -> str:
+    def _mistake(self, source: str, sentence: str, opening: bool) -> str:
         """O que há de errado em uma frase, pelas regras ou pela comparação com a notícia. Vazio se ela está certa.
 
         A IA copia antes o trecho que trata do assunto e diz o que a frase tem de diferente. Só com o veredito, ela
         deixa passar mais erros.
         """
-        broken_rule = sentence_problem(sentence, source, opening=not before and not headline)
+        broken_rule = sentence_problem(sentence, source, opening)
         if broken_rule:
             return broken_rule
-        answer = self._ask(EDITOR, check_prompt(source, sentence, before), CHECK_SCHEMA)
+        answer = self._ask(EDITOR, check_prompt(source, sentence), CHECK_SCHEMA)
         if not answer["wrong"]:
             return ""
         reason = answer["difference"].strip()

@@ -318,8 +318,7 @@ def test_wrong_sentence_is_written_again(sentence, reason):
     [request] = ai.prompts("sentence")
     assert sentence in request and reason in request and "The city opened a new park" in request
     assert f'It comes after this sentence: "{ENGLISH}"' in request
-    [again] = [request for request in ai.prompts("wrong") if checked_sentence(request) == fixed]
-    assert f'It comes after this sentence: "{ENGLISH}"' in again
+    assert [checked_sentence(request) for request in ai.prompts("wrong")].count(fixed) == 1
 
 
 def test_wrong_sentence_without_a_reason_is_also_written_again():
