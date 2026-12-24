@@ -3,9 +3,9 @@
 A IA é um modelo aberto que roda na mesma máquina do programa (llama.cpp no GitHub Actions) e atende no
 formato da API da OpenAI. Por isso não há chave nem custo, e qualquer servidor compatível serve, como o Ollama.
 
-Cada nível vira pedidos pequenos, porque um modelo compacto erra menos assim:
-texto com a tradução -> comparação com a notícia -> vocabulário e perguntas -> conferência do gabarito.
-Primeiro saem os textos dos três níveis e só depois o estudo: assim o servidor lê a notícia uma vez só.
+A IA faz uma coisa por vez, porque um modelo compacto erra menos assim:
+texto em inglês -> prova de cada frase na fonte -> tradução -> vocabulário e perguntas -> conferência do gabarito.
+Só o B1 sai da notícia. O A2 e o A1 simplificam o B1 já conferido, que é curto e explica o que é difícil.
 """
 from __future__ import annotations
 
@@ -21,24 +21,33 @@ from .checks import (
     LEVELS,
     MIN_VOCABULARY,
     QUESTIONS_PER_LEVEL,
+    check_english,
     check_level,
     check_questions,
-    check_text,
+    check_translation,
     choose_vocabulary,
+    clean_text,
+    is_quoted,
     level_text,
+    lines_of,
+    sentence_problem,
     sentences_of,
     shuffled_questions,
 )
 from .ingestion import USER_AGENT, Article
 from .prompts import (
-    TEACHER,
-    WRITER,
+    EDITOR,
+    EXPLANATION,
+    TRANSLATOR,
     answers_prompt,
-    build_story,
+    article_source,
     category_prompt,
-    fidelity_prompt,
+    check_prompt,
+    fix_prompt,
     study_prompt,
     text_prompt,
+    text_source,
+    translation_prompt,
 )
 
 CATEGORIES = (
@@ -81,8 +90,7 @@ _TEXT = {"type": "string"}
 
 
 def _text_schema(paragraphs: tuple[int, int], sentences: tuple[int, int]) -> dict:
-    sentence = _object(en=_TEXT, pt=_TEXT)
-    return _object(title=_TEXT, title_pt=_TEXT, paragraphs=_array(_array(sentence, *sentences), *paragraphs))
+    return _object(title=_TEXT, paragraphs=_array(_array(_TEXT, *sentences), *paragraphs))
 
 
 CATEGORY_SCHEMA = _object(category={"type": "string", "enum": list(CATEGORIES)})
@@ -102,12 +110,20 @@ STUDY_SCHEMA = _object(
 )
 
 
-def _wrong_sentences_schema(amount: int) -> dict:
-    return _object(wrong_sentences=_array({"type": "integer", "enum": list(range(1, amount + 1))}, 0, 5))
+def _check_schema(amount: int) -> dict:
+    return _object(checks=_array(_object(evidence=_TEXT, problem=_TEXT), amount, amount))
+
+
+def _fix_schema(amount: int) -> dict:
+    return _object(rewritten=_array(_TEXT, amount, amount))
+
+
+def _translation_schema(amount: int) -> dict:
+    return _object(title_pt=_TEXT, sentences_pt=_array(_TEXT, amount, amount))
 
 
 def _answers_schema(amount: int) -> dict:
-    return _object(answers=_array({"type": "string", "enum": ["A", "B", "C"]}, amount, amount))
+    return _object(answers=_array({"type": "string", "enum": ["A", "B", "C", "D"]}, amount, amount))
 
 
 # --- conversa -------------------------------------------------------------------------------------
@@ -191,40 +207,74 @@ class Editor:
 
     # --- partes da notícia ---
 
-    def _category(self, story: str) -> str:
+    def _category(self, source: str) -> str:
         def check(raw: dict) -> tuple[dict, list[str]]:
             return raw, [] if raw["category"] in CATEGORIES else ["choose one of the categories"]
 
-        return self._ask_until_good("categoria", WRITER, category_prompt(story), CATEGORY_SCHEMA, check)["category"]
+        return self._ask_until_good("categoria", EDITOR, category_prompt(source), CATEGORY_SCHEMA, check)["category"]
 
-    def _text(self, name: str, story: str, source: str) -> dict:
+    def _text(self, name: str, source: str, simplify: bool = False) -> dict:
         def check(raw: dict) -> tuple[dict, list[str]]:
-            level, problems = check_text(name, raw, source)
-            return (level, problems) if problems else self._only_faithful(name, story, level)
+            level = clean_text(raw)
+            problems = check_english(name, level)
+            return (level, problems) if problems else self._proofread(name, source, level)
 
-        return self._ask_until_good(f"{name} texto", WRITER, text_prompt(story, name), TEXT_SCHEMAS[name], check)
+        prompt = text_prompt(source, name, simplify)
+        return self._ask_until_good(f"{name} texto", EDITOR, prompt, TEXT_SCHEMAS[name], check)
 
-    def _only_faithful(self, name: str, story: str, level: dict) -> tuple[dict, list[str]]:
-        """Compara com a notícia original e corta as frases que ela não sustenta. Se sobrar pouco, tem que refazer."""
-        sentences = [sentence["en"] for sentence in sentences_of(level)]
-        schema = _wrong_sentences_schema(len(sentences))
-        numbers = self._ask(WRITER, fidelity_prompt(story, sentences), schema, limit=100)["wrong_sentences"]
-        wrong = [sentences[number - 1] for number in sorted(set(numbers))]
+    def _proofread(self, name: str, source: str, level: dict) -> tuple[dict, list[str]]:
+        """Reescreve uma vez as frases com problema e corta as que continuarem assim. Se sobrar pouco, refaz o texto."""
+        wrong = self._wrong_lines(name, source, lines_of(level))
         if not wrong:
             return level, []
-        kept = [[sentence for sentence in paragraph if sentence["en"] not in wrong] for paragraph in level["paragraphs"]]
-        shorter, problems = check_text(name, {**level, "paragraphs": kept})
-        if problems:
-            return level, [f'the article does not say this: "{sentence}"' for sentence in wrong]
-        self._log(f"  {name} texto: cortei o que a notícia não diz: {' '.join(wrong)}")
-        return shorter, []
+        answer = self._ask(EDITOR, fix_prompt(source, name, wrong), _fix_schema(len(wrong)))["rewritten"]
+        fixed = {old: new.strip() for old, new in zip(wrong, answer, strict=True)}
+        still_wrong = self._wrong_lines(name, source, [new for new in fixed.values() if new])
+        fixed = {old: "" if new in still_wrong else new for old, new in fixed.items()}
+        for old, new in fixed.items():
+            self._log(f"  {name} texto: {old} [{wrong[old]}] -> {new or 'cortada'}")
+        level = clean_text(
+            {
+                "title": fixed.get(level["title"], level["title"]),
+                "paragraphs": [[fixed.get(item["en"], item["en"]) for item in items] for items in level["paragraphs"]],
+            }
+        )
+        problems = check_english(name, level)
+        return level, problems + [f'"{old}": {problem}' for old, problem in wrong.items()] if problems else []
+
+    def _wrong_lines(self, name: str, source: str, lines: list[str]) -> dict[str, str]:
+        """Frase -> problema. Para cada frase, a IA tem que copiar o trecho da fonte que serve de prova."""
+        if not lines:
+            return {}
+        checks = self._ask(EDITOR, check_prompt(source, name, lines), _check_schema(len(lines)))["checks"]
+        wrong = {}
+        for line, found in zip(lines, checks, strict=True):
+            evidence, problem = found["evidence"].strip(), sentence_problem(line, source) or found["problem"].strip()
+            if not problem and evidence != EXPLANATION and not is_quoted(evidence, source):
+                problem = "the source does not say this"
+            if problem:
+                wrong[line] = problem
+        return wrong
+
+    def _translated(self, name: str, level: dict, context: str) -> dict:
+        lines = lines_of(level)
+
+        def check(raw: dict) -> tuple[dict, list[str]]:
+            portuguese = dict(zip(lines, [raw["title_pt"], *raw["sentences_pt"]], strict=True))
+            paragraphs = [[{"en": x["en"], "pt": portuguese[x["en"]]} for x in items] for items in level["paragraphs"]]
+            translated = clean_text({**level, "title_pt": raw["title_pt"], "paragraphs": paragraphs})
+            return translated, check_translation(translated)
+
+        prompt = translation_prompt(context, lines[0], lines[1:])
+        return self._ask_until_good(f"{name} tradução", TRANSLATOR, prompt, _translation_schema(len(lines) - 1), check)
 
     def _study_material(self, name: str, level: dict, seed: str) -> dict:
         text = level_text(level)
+        source = text_source(level["title"], text)
 
         def check(raw: dict) -> tuple[dict, list[str]]:
             vocabulary = choose_vocabulary(raw["vocabulary"], text)
-            questions = self._confirmed(check_questions(shuffled_questions(raw["questions"], seed)), text)
+            questions = self._confirmed(check_questions(shuffled_questions(raw["questions"], seed)), source)
             problems = []
             if len(vocabulary) < MIN_VOCABULARY:
                 problems.append('every vocabulary "word" must be in the text exactly as written')
@@ -232,24 +282,29 @@ class Editor:
                 problems.append("some questions are not clear or have more than one correct answer in the text")
             return {"vocabulary": vocabulary, "questions": questions[:QUESTIONS_PER_LEVEL]}, problems
 
-        prompt = study_prompt(name, level["title"], text)
-        return self._ask_until_good(f"{name} estudo", TEACHER, prompt, STUDY_SCHEMA, check)
+        prompt = study_prompt(source, level_text(level, "pt"), name)
+        return self._ask_until_good(f"{name} estudo", EDITOR, prompt, STUDY_SCHEMA, check)
 
-    def _confirmed(self, questions: list[dict], text: str) -> list[dict]:
+    def _confirmed(self, questions: list[dict], source: str) -> list[dict]:
         """A IA responde às próprias perguntas lendo só o texto; se errar o gabarito, a pergunta não é clara e sai."""
         if not questions:
             return []
-        letters = self._ask(TEACHER, answers_prompt(text, questions), _answers_schema(len(questions)), limit=100)["answers"]
+        letters = self._ask(EDITOR, answers_prompt(source, questions), _answers_schema(len(questions)))["answers"]
         return [question for question, letter in zip(questions, letters) if "ABC"[question["answer"]] == letter]
 
     def adapt(self, article: Article) -> dict:
-        story = build_story(article)
-        source = f"{article.title} {article.text} {article.published}"
-        category = self._category(story)
-        levels = {name: self._text(name, story, source) for name in LEVELS}
-        for name, level in levels.items():
+        source = article_source(article)
+        category = self._category(source)
+        texts = {"B1": self._text("B1", source)}
+        context = text_source(texts["B1"]["title"], level_text(texts["B1"]))
+        for name in ("A2", "A1"):
+            texts[name] = self._text(name, context, simplify=True)
+        levels = {}
+        for name in LEVELS:
+            level = self._translated(name, texts[name], "" if name == "B1" else context)
             level.update(self._study_material(name, level, f"{article.link} {name}"))
             problems = check_level(name, level)
             if problems:
                 raise AdaptationError("; ".join(problems))
+            levels[name] = level
         return {"category": category, "levels": levels, "adapted_by": self.model}

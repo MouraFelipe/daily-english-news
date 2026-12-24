@@ -17,6 +17,14 @@ def _plain(value) -> str:
     return re.sub(r"\s+", " ", value).strip() if isinstance(value, str) else ""
 
 
+def _without_accents(text: str) -> str:
+    return unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
+
+
+def _simple_words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", _without_accents(text))
+
+
 def _contains(text: str, word: str) -> bool:
     return re.search(rf"(?<!\w){re.escape(word)}(?!\w)", text, re.IGNORECASE) is not None
 
@@ -64,6 +72,15 @@ _EMPTY = re.compile(
 )
 
 
+# datas que só fazem sentido no dia em que a notícia original saiu
+_RELATIVE_DATE = re.compile(
+    r"\b(yesterday|tomorrow|tonight|(last|next|this) (night|week|weekend|month|year|spring|summer|fall|autumn|winter|"
+    r"(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|"
+    r"november|december))\b",
+    re.IGNORECASE,
+)
+
+
 def _breaks(text: str) -> int:
     """Quantas vezes uma frase termina e outra começa."""
     return len(re.findall(r"[.!?]\s+[A-ZÀ-Ú]", text))
@@ -85,38 +102,66 @@ def sentences_of(level: dict) -> list[dict]:
     return [sentence for paragraph in level["paragraphs"] for sentence in paragraph]
 
 
-def level_text(level: dict) -> str:
-    return " ".join(sentence["en"] for sentence in sentences_of(level))
+def level_text(level: dict, language: str = "en") -> str:
+    return " ".join(sentence[language] for sentence in sentences_of(level))
 
 
-def check_text(name: str, raw: dict, source: str = "") -> tuple[dict, list[str]]:
-    """Limpa o texto de um nível e lista o que está errado nele."""
-    problems = []
-    level = {"title": _plain(raw["title"]), "title_pt": _plain(raw["title_pt"]), "paragraphs": []}
-    if not level["title"] or not level["title_pt"]:
-        problems.append("title or title_pt is missing")
+def lines_of(level: dict) -> list[str]:
+    """Título e frases em inglês, na ordem em que são lidos."""
+    return [level["title"], *(sentence["en"] for sentence in sentences_of(level))]
+
+
+def clean_text(raw: dict) -> dict:
+    """Tira espaços a mais, parágrafos vazios e frases que não contam nada. A tradução pode ainda não existir."""
+    level = {"title": _plain(raw["title"]), "title_pt": _plain(raw.get("title_pt")), "paragraphs": []}
     for paragraph in raw["paragraphs"]:
-        sentences = [{"en": _plain(sentence["en"]), "pt": _plain(sentence["pt"])} for sentence in paragraph]
+        items = [item if isinstance(item, dict) else {"en": item} for item in paragraph]
+        sentences = [{"en": _plain(item["en"]), "pt": _plain(item.get("pt"))} for item in items]
         sentences = [sentence for sentence in sentences if sentence["en"] and not _EMPTY.fullmatch(sentence["en"])]
         if sentences:
             level["paragraphs"].append(sentences)
+    return level
 
+
+def sentence_problem(sentence: str, source: str = "") -> str:
+    """O que uma regra simples já mostra de errado em uma frase. Com a fonte, confere também os números."""
+    loose_date = _RELATIVE_DATE.search(sentence)
+    if loose_date:
+        return f'do not write "{loose_date[0]}": give the date or leave it out'
+    invented = sorted(_digits(sentence) - _known_numbers(source)) if source else []
+    return f"these numbers are not in the source: {', '.join(invented)}" if invented else ""
+
+
+def check_english(name: str, level: dict) -> list[str]:
+    """O que está errado no tamanho, na dificuldade e na língua do texto."""
+    problems = []
     sentences, text = sentences_of(level), level_text(level)
     count, (low, high) = len(text.split()), WORD_LIMITS[name]
+    if not level["title"]:
+        problems.append("the title is missing")
     if not low <= count <= high:
         problems.append(f"the text has {count} words, it must have between {low} and {high}")
     elif count / len(sentences) > LONGEST_AVERAGE[name]:
         problems.append(f"the sentences are too long for {name}, use at most {LONGEST_AVERAGE[name]} words on average")
-    for sentence in sentences:
+    if _portuguese_score(text) > 0:
+        problems.append("the text must be in English")
+    return problems
+
+
+def check_translation(level: dict) -> list[str]:
+    problems = [] if level["title_pt"] else ["the title has no Portuguese translation"]
+    for sentence in sentences_of(level):
         problem = _translation_problem(sentence["en"], sentence["pt"])
         if problem:
             problems.append(f'"{sentence["en"]}" {problem}')
-    if _portuguese_score(text) > 0:
-        problems.append('every "en" must be in English')
-    invented = sorted(_digits(f"{level['title']} {text}") - _known_numbers(source)) if source else []
-    if invented:
-        problems.append(f"these numbers are not in the article: {', '.join(invented)}")
-    return level, problems
+    return problems
+
+
+def is_quoted(evidence: str, source: str) -> bool:
+    """O trecho citado como prova existe mesmo na fonte? Tolera uma ou outra palavra diferente."""
+    words, known = _simple_words(evidence), _simple_words(source)
+    pairs, known_pairs = list(zip(words, words[1:])), set(zip(known, known[1:]))
+    return bool(pairs) and sum(pair in known_pairs for pair in pairs) / len(pairs) >= 0.7
 
 
 def check_vocabulary(raw: list[dict], text: str) -> list[dict]:
@@ -132,10 +177,7 @@ def check_vocabulary(raw: list[dict], text: str) -> list[dict]:
 
 def _obvious(entry: dict) -> bool:
     """"Discrimination" e "discriminação" quase não mudam: a palavra ensina pouco a um brasileiro."""
-    word, meaning = (
-        unicodedata.normalize("NFD", entry[key].lower()).encode("ascii", "ignore").decode() for key in ("word", "pt")
-    )
-    return SequenceMatcher(None, word, meaning).ratio() > 0.75
+    return SequenceMatcher(None, _without_accents(entry["word"]), _without_accents(entry["pt"])).ratio() > 0.75
 
 
 def choose_vocabulary(raw: list[dict], text: str) -> list[dict]:
@@ -167,8 +209,9 @@ def check_questions(raw: list[dict]) -> list[dict]:
 def check_level(name: str, level: dict) -> list[str]:
     """Confere um nível já no formato do site. Vale para a edição do dia e para as que já foram publicadas."""
     try:
-        clean, problems = check_text(name, level)
-        text = level_text(clean)
+        clean, text = clean_text(level), level_text(clean_text(level))
+        problems = check_english(name, clean) + check_translation(clean)
+        problems += [problem for problem in map(sentence_problem, lines_of(clean)) if problem]
         clean["vocabulary"] = check_vocabulary(level["vocabulary"], text)
         clean["questions"] = check_questions(level["questions"])
     except (AttributeError, KeyError, TypeError, ZeroDivisionError) as error:
