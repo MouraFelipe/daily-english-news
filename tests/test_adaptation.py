@@ -91,7 +91,7 @@ def test_first_sentence_must_say_who_the_story_is_about():
     assert sentence_problem("He won a prize.") == sentence_problem("Hector won a prize.", opening=True) == ""
 
 
-@pytest.mark.parametrize("sentence", ["It is the last park.", "He may come in May 2026.", "This river is long."])
+@pytest.mark.parametrize("sentence", ["It is the last park.", "This may help in May 2026.", "The next day, he left."])
 def test_similar_words_are_not_a_date(sentence):
     assert sentence_problem(sentence, "In May 2026.") == ""
 

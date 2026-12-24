@@ -67,16 +67,15 @@ _EMPTY = re.compile(
     re.IGNORECASE,
 )
 
-
-# datas que só fazem sentido no dia em que a notícia original saiu
+# datas que só fazem sentido no dia em que a notícia original saiu; "may" fica de fora porque também é "pode"
 _RELATIVE_DATE = re.compile(
     r"\b(yesterday|tomorrow|tonight|(last|next|this) (night|week|weekend|month|year|spring|summer|fall|autumn|winter|"
-    r"(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|"
+    r"(mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|june|july|august|september|october|"
     r"november|december))\b",
     re.IGNORECASE,
 )
 
-
+# palavras que só fazem sentido quando o texto já disse de quem ou do que está falando
 _PRONOUN = re.compile(r"(he|she|it|they|his|her|its|their|this|these|those)\b", re.IGNORECASE)
 
 

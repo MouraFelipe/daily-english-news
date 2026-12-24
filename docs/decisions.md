@@ -60,9 +60,9 @@ Antes era Daily English News.
 
 ## DEC-012 — Escrever cada frase ao lado do trecho da notícia
 **Estado:** adotada em 24/12/2026.  
-Nas primeiras edições, a IA lia a notícia inteira, escrevia um texto por nível e depois dizia quais frases estavam erradas. Passaram fatos que não existiam, como um lugar e uma data. Agora ela copia um trecho da notícia por vez e escreve a mesma informação nos três níveis, e cada frase é conferida em um pedido só dela. A tradução também virou um pedido separado.
+Nas primeiras edições, a IA lia a notícia inteira, escrevia um texto por nível e depois dizia quais frases estavam erradas. Passaram fatos que não estavam na notícia, como o lugar de uma visita. Agora ela copia um trecho da notícia por vez e escreve a mesma informação nos três níveis, e cada frase é conferida em um pedido só dela. A tradução também virou um pedido separado.
 
-Para escolher o jeito de conferir, foram usados os 223 títulos e frases das edições de 23 e 24/12, com 19 erros claros marcados na leitura:
+Para escolher o jeito de conferir, foram usados os 223 títulos e frases das edições de 23 e 24/12, que a leitura separou em 19 erros claros, 165 frases boas e 39 duvidosas:
 
 | Jeito de conferir | Erros achados | Alarme falso em frase boa |
 |---|---|---|
