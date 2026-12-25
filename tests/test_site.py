@@ -159,7 +159,7 @@ def test_translation_button_shows_everything_and_is_remembered(open_page, site):
 def test_reading_aloud_follows_the_text_until_the_end(open_page, site):
     page = open_story(open_page, site)
     page.get_by_role("button", name="Ouvir", exact=True).click()
-    page.wait_for_function("window.spoken.length === 11")
+    page.wait_for_function("window.spoken.length === 12")
     page.get_by_role("button", name="Ouvir", exact=True).wait_for()
     spoken = page.evaluate("window.spoken")
     assert [item["text"] for item in spoken] == page.locator(".sentence > .en").all_text_contents()
