@@ -1,6 +1,32 @@
 {
   "editions": [
     {
+      "date": "2026-12-25",
+      "articles": [
+        {
+          "id": "tirudui-ped-a-bamboo-voice-that-carries-a-community-in-india",
+          "category": "Culture",
+          "title": "The bamboo music of the Sora people",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community"
+        },
+        {
+          "id": "1-part-of-the-brain-holds-the-secret-to-flexible-thinking",
+          "category": "Science",
+          "title": "How the brain helps us change our plans",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/thalamus-flexible-thinking-brains-3356912"
+        },
+        {
+          "id": "nasas-hubble-telescope-spots-host-star-stripping-planets",
+          "category": "Science",
+          "title": "A star steals a planet's air",
+          "source": "NASA",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere"
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "articles": [
         {

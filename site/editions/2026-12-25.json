@@ -1,0 +1,1076 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "id": "tirudui-ped-a-bamboo-voice-that-carries-a-community-in-india",
+      "category": "Culture",
+      "source": {
+        "name": "Global Voices",
+        "title": "Tirudui ped: A bamboo voice that carries a community in India",
+        "url": "https://globalvoices.org/2026/12/25/tirudui-ped-a-bamboo-voice-that-carries-a-community",
+        "author": "Guest Contributor",
+        "published": "2026-12-25",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "The bamboo music of the Sora people",
+          "title_pt": "A música de bambu do povo Sora",
+          "paragraphs": [
+            [
+              {
+                "en": "The Sora people live in India.",
+                "pt": "O povo Sora vive na Índia."
+              },
+              {
+                "en": "They play a bamboo instrument.",
+                "pt": "Eles tocam um instrumento de bambu."
+              },
+              {
+                "en": "The instrument is called Tirudui ped.",
+                "pt": "O instrumento se chama Tirudui ped."
+              },
+              {
+                "en": "It is small and easy to carry.",
+                "pt": "Ele é pequeno e fácil de carregar."
+              }
+            ],
+            [
+              {
+                "en": "Farmers use it in the fields.",
+                "pt": "Os agricultores o usam nos campos."
+              },
+              {
+                "en": "The sound is soft and sweet.",
+                "pt": "O som é suave e doce."
+              },
+              {
+                "en": "It helps people work together.",
+                "pt": "Ele ajuda as pessoas a trabalharem juntas."
+              },
+              {
+                "en": "The music calls them to farm.",
+                "pt": "A música os chama para a agricultura."
+              }
+            ],
+            [
+              {
+                "en": "People use it every day.",
+                "pt": "As pessoas o usam todos os dias."
+              },
+              {
+                "en": "It is not only for festivals.",
+                "pt": "Não é apenas para festivais."
+              },
+              {
+                "en": "The Sora people keep this music.",
+                "pt": "O povo Sora mantém essa música."
+              },
+              {
+                "en": "It is a part of their life.",
+                "pt": "É uma parte da vida deles."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "bamboo",
+              "pt": "bambu",
+              "example": "The house is made of bamboo."
+            },
+            {
+              "word": "carry",
+              "pt": "carregar",
+              "example": "I can carry the bag."
+            },
+            {
+              "word": "fields",
+              "pt": "campos",
+              "example": "The cows are in the fields."
+            },
+            {
+              "word": "soft",
+              "pt": "suave",
+              "example": "The pillow is very soft."
+            },
+            {
+              "word": "sweet",
+              "pt": "doce",
+              "example": "The apple is sweet."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Where do the Sora people live?",
+              "options": [
+                "In Brazil",
+                "In India",
+                "In China"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o povo Sora vive na Índia."
+            },
+            {
+              "question": "What is the instrument called?",
+              "options": [
+                "Sora music",
+                "Bamboo flute",
+                "Tirudui ped"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o instrumento se chama Tirudui ped."
+            },
+            {
+              "question": "Where do farmers use it?",
+              "options": [
+                "In the fields",
+                "In the house",
+                "In the school"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que os agricultores o usam nos campos."
+            }
+          ]
+        },
+        "A2": {
+          "title": "The bamboo music of the Sora people",
+          "title_pt": "A música de bambu do povo Sora",
+          "paragraphs": [
+            [
+              {
+                "en": "The Sora people live in the southern part of India.",
+                "pt": "O povo Sora vive na parte sul da Índia."
+              },
+              {
+                "en": "They play a traditional bamboo instrument called the Tirudui ped.",
+                "pt": "Eles tocam um instrumento tradicional de bambu chamado Tirudui ped."
+              },
+              {
+                "en": "This wind instrument makes a soft and silky sound.",
+                "pt": "Este instrumento de sopro produz um som suave e sedoso."
+              },
+              {
+                "en": "People make it from hollow bamboo and forest leaves.",
+                "pt": "As pessoas o fazem de bambu oco e folhas da floresta."
+              }
+            ],
+            [
+              {
+                "en": "The instrument is small and very easy to carry.",
+                "pt": "O instrumento é pequeno e muito fácil de carregar."
+              },
+              {
+                "en": "Farmers use it every day during their work in fields.",
+                "pt": "Os agricultores o usam todos os dias durante o trabalho nos campos."
+              },
+              {
+                "en": "They play specific tunes to call people for farming.",
+                "pt": "Eles tocam melodias específicas para chamar as pessoas para a agricultura."
+              },
+              {
+                "en": "The music helps the community work together at the right time.",
+                "pt": "A música ajuda a comunidade a trabalhar junta na hora certa."
+              }
+            ],
+            [
+              {
+                "en": "The Sora people also use it for social gatherings.",
+                "pt": "O povo Sora também o usa para encontros sociais."
+              },
+              {
+                "en": "Elders play old songs and share their cultural memories.",
+                "pt": "Os mais velhos tocam canções antigas e compartilham suas memórias culturais."
+              },
+              {
+                "en": "It is a simple tool for music and community life.",
+                "pt": "É uma ferramenta simples para a música e a vida comunitária."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "silky",
+              "pt": "sedoso",
+              "example": "The fabric feels very silky."
+            },
+            {
+              "word": "hollow",
+              "pt": "oco",
+              "example": "The tree trunk is hollow."
+            },
+            {
+              "word": "carry",
+              "pt": "carregar",
+              "example": "I can carry the bag."
+            },
+            {
+              "word": "tunes",
+              "pt": "melodias",
+              "example": "She plays happy tunes."
+            },
+            {
+              "word": "gatherings",
+              "pt": "reuniões",
+              "example": "We have family gatherings."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Where do the Sora people live?",
+              "options": [
+                "Western Africa",
+                "Northern India",
+                "Southern India"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o povo Sora vive no sul da Índia."
+            },
+            {
+              "question": "What is the Tirudui ped?",
+              "options": [
+                "A bamboo instrument",
+                "A forest animal",
+                "A wooden chair"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o Tirudui ped é um instrumento de bambu."
+            },
+            {
+              "question": "When do farmers use it?",
+              "options": [
+                "Only at night",
+                "Only on Sundays",
+                "Every day"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que os agricultores o usam todos os dias."
+            }
+          ]
+        },
+        "B1": {
+          "title": "The bamboo instrument of the Sora people",
+          "title_pt": "O instrumento de bambu do povo Sora",
+          "paragraphs": [
+            [
+              {
+                "en": "The Tirudui ped is a traditional wind instrument from the Sora people in eastern India.",
+                "pt": "O Tirudui ped é um instrumento de sopro tradicional do povo Sora no leste da Índia."
+              },
+              {
+                "en": "This musical tool is made from hollow bamboo and special leaves from the Sal tree.",
+                "pt": "Esta ferramenta musical é feita de bambu oco e folhas especiais da árvore Sal."
+              },
+              {
+                "en": "Players blow air through several holes to create a soft and silky sound.",
+                "pt": "Os músicos sopram ar através de vários furos para criar um som suave e sedoso."
+              },
+              {
+                "en": "The instrument is small and easy to carry during daily walks or farm work.",
+                "pt": "O instrumento é pequeno e fácil de carregar durante caminhadas diárias ou trabalhos na fazenda."
+              }
+            ],
+            [
+              {
+                "en": "Sora cultural activists say the music carries the memory of the local forest.",
+                "pt": "Ativistas culturais Sora dizem que a música carrega a memória da floresta local."
+              },
+              {
+                "en": "The Tirudui ped is used by farmers to call people to the fields for work.",
+                "pt": "O Tirudui ped é usado por agricultores para chamar as pessoas para os campos para trabalhar."
+              },
+              {
+                "en": "Farmers recognize specific tunes that signal the correct time to plant or harvest crops.",
+                "pt": "Os agricultores reconhecem melodias específicas que sinalizam o momento correto para plantar ou colher as safras."
+              },
+              {
+                "en": "Because it has no strings or metal parts, anyone can learn to play it.",
+                "pt": "Por não ter cordas ou peças de metal, qualquer pessoa pode aprender a tocá-lo."
+              }
+            ],
+            [
+              {
+                "en": "The community uses this instrument for social gatherings and for personal enjoyment too.",
+                "pt": "A comunidade usa este instrumento para reuniões sociais e também para prazer pessoal."
+              },
+              {
+                "en": "Elders play the bamboo flute to remember songs from many decades ago.",
+                "pt": "Os mais velhos tocam a flauta de bambu para lembrar canções de muitas décadas atrás."
+              },
+              {
+                "en": "Cultural researchers believe that heritage is preserved by playing and passing it on.",
+                "pt": "Pesquisadores culturais acreditam que o patrimônio é preservado ao ser tocado e transmitido."
+              },
+              {
+                "en": "The Tirudui ped remains a unifying factor for the Sora people in southern Odisha.",
+                "pt": "O Tirudui ped continua sendo um fator de união para o povo Sora no sul de Odisha."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "hollow",
+              "pt": "oco",
+              "example": "The tree trunk is hollow."
+            },
+            {
+              "word": "silky",
+              "pt": "sedoso",
+              "example": "The fabric feels very silky."
+            },
+            {
+              "word": "signal",
+              "pt": "sinalizar",
+              "example": "The red light will signal the start."
+            },
+            {
+              "word": "harvest",
+              "pt": "colheita",
+              "example": "The farmers are ready for the harvest."
+            },
+            {
+              "word": "heritage",
+              "pt": "herança",
+              "example": "They want to protect their heritage."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the Tirudui ped?",
+              "options": [
+                "A dance style",
+                "A wind instrument",
+                "A farming tool"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o Tirudui ped é um instrumento de sopro tradicional."
+            },
+            {
+              "question": "What is it made of?",
+              "options": [
+                "Bamboo and leaves",
+                "Plastic and silk",
+                "Wood and metal"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto afirma que o instrumento é feito de bambu oco e folhas da árvore Sal."
+            },
+            {
+              "question": "Why do farmers use it?",
+              "options": [
+                "To play at parties",
+                "To call people to work",
+                "To scare away birds"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto explica que os agricultores o usam para chamar as pessoas para o trabalho nos campos."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1-part-of-the-brain-holds-the-secret-to-flexible-thinking",
+      "category": "Science",
+      "source": {
+        "name": "Futurity",
+        "title": "1 part of the brain holds the secret to flexible thinking",
+        "url": "https://www.futurity.org/thalamus-flexible-thinking-brains-3356912",
+        "author": "John Pastor - Virginia Tech",
+        "published": "2026-12-22",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "A small part of the brain helps us think",
+          "title_pt": "Uma pequena parte do cérebro nos ajuda a pensar",
+          "paragraphs": [
+            [
+              {
+                "en": "Scientists study a part of the brain.",
+                "pt": "Cientistas estudam uma parte do cérebro."
+              },
+              {
+                "en": "This part is called the thalamus.",
+                "pt": "Essa parte se chama tálamo."
+              },
+              {
+                "en": "The thalamus helps people change their thoughts.",
+                "pt": "O tálamo ajuda as pessoas a mudarem seus pensamentos."
+              },
+              {
+                "en": "Making complex decisions is a difficult thing.",
+                "pt": "Tomar decisões complexas é uma coisa difícil."
+              },
+              {
+                "en": "The brain has limited energy for tasks.",
+                "pt": "O cérebro tem energia limitada para as tarefas."
+              }
+            ],
+            [
+              {
+                "en": "The thalamus and the cortex work together.",
+                "pt": "O tálamo e o córtex trabalham juntos."
+              },
+              {
+                "en": "The cortex holds a lot of information.",
+                "pt": "O córtex guarda muita informação."
+              },
+              {
+                "en": "The thalamus identifies the current situation.",
+                "pt": "O tálamo identifica a situação atual."
+              },
+              {
+                "en": "It tells the brain when to change.",
+                "pt": "Ele diz ao cérebro quando mudar."
+              },
+              {
+                "en": "This helps the brain save energy.",
+                "pt": "Isso ajuda o cérebro a economizar energia."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "thalamus",
+              "pt": "tálamo",
+              "example": "The thalamus is in the brain."
+            },
+            {
+              "word": "complex",
+              "pt": "complexo",
+              "example": "The math problem is complex."
+            },
+            {
+              "word": "tasks",
+              "pt": "tarefas",
+              "example": "I have many tasks today."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What do scientists study?",
+              "options": [
+                "A new animal",
+                "A part of the brain",
+                "A big city"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que os cientistas estudam uma parte do cérebro."
+            },
+            {
+              "question": "What is the name of this part?",
+              "options": [
+                "The cortex",
+                "The energy",
+                "The thalamus"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que essa parte é chamada de tálamo."
+            },
+            {
+              "question": "What does the cortex do?",
+              "options": [
+                "It saves energy",
+                "It holds information",
+                "It identifies situations"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que o córtex guarda muita informação."
+            }
+          ]
+        },
+        "A2": {
+          "title": "How the brain helps us change our plans",
+          "title_pt": "Como o cérebro nos ajuda a mudar nossos planos",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers studied how the brain helps people adapt to changes.",
+                "pt": "Pesquisadores estudaram como o cérebro ajuda as pessoas a se adaptarem a mudanças."
+              },
+              {
+                "en": "They looked at a small part of the brain called the thalamus.",
+                "pt": "Eles olharam para uma pequena parte do cérebro chamada tálamo."
+              },
+              {
+                "en": "The thalamus is a deep structure that sends signals to the cortex.",
+                "pt": "O tálamo é uma estrutura profunda que envia sinais para o córtex."
+              },
+              {
+                "en": "The cortex is the outer part of the brain for thinking.",
+                "pt": "O córtex é a parte externa do cérebro para o pensamento."
+              }
+            ],
+            [
+              {
+                "en": "The team studied 14 healthy adults using special brain scans.",
+                "pt": "A equipe estudou 14 adultos saudáveis usando exames cerebrais especiais."
+              },
+              {
+                "en": "The people did tasks to identify faces and different scenes.",
+                "pt": "As pessoas fizeram tarefas para identificar rostos e diferentes cenas."
+              },
+              {
+                "en": "The rules of the tasks changed without any warning.",
+                "pt": "As regras das tarefas mudaram sem qualquer aviso."
+              },
+              {
+                "en": "The thalamus helped the brain know when to change the plan.",
+                "pt": "O tálamo ajudou o cérebro a saber quando mudar o plano."
+              }
+            ],
+            [
+              {
+                "en": "The thalamus tracks the rules and the current situation.",
+                "pt": "O tálamo acompanha as regras e a situação atual."
+              },
+              {
+                "en": "It tells the cortex which information is important at that moment.",
+                "pt": "Ele diz ao córtex qual informação é importante naquele momento."
+              },
+              {
+                "en": "This helps the brain use energy in a very efficient way.",
+                "pt": "Isso ajuda o cérebro a usar energia de uma forma muito eficiente."
+              },
+              {
+                "en": "The study helps scientists understand how we make complex decisions.",
+                "pt": "O estudo ajuda os cientistas a entenderem como tomamos decisões complexas."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "identify",
+              "pt": "identificar",
+              "example": "Can you identify that bird?"
+            },
+            {
+              "word": "scenes",
+              "pt": "cenas",
+              "example": "The movie has many scenes."
+            },
+            {
+              "word": "warning",
+              "pt": "aviso",
+              "example": "The sign is a warning."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did researchers study?",
+              "options": [
+                "How the brain sleeps",
+                "How the brain grows",
+                "How the brain adapts"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que os pesquisadores estudaram como o cérebro ajuda as pessoas a se adaptarem a mudanças."
+            },
+            {
+              "question": "What is the thalamus?",
+              "options": [
+                "A part of the eye",
+                "A deep brain structure",
+                "A small brain cell"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto descreve o tálamo como uma estrutura profunda que envia sinais para o córtex."
+            },
+            {
+              "question": "How many adults were studied?",
+              "options": [
+                "20 healthy adults",
+                "14 healthy adults",
+                "10 healthy adults"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto afirma que a equipe estudou 14 adultos saudáveis."
+            }
+          ]
+        },
+        "B1": {
+          "title": "How the brain manages flexible thinking",
+          "title_pt": "Como o cérebro gerencia o pensamento flexível",
+          "paragraphs": [
+            [
+              {
+                "en": "Researchers have discovered how a small brain structure helps people adapt to new environments.",
+                "pt": "Pesquisadores descobriram como uma pequena estrutura cerebral ajuda as pessoas a se adaptarem a novos ambientes."
+              },
+              {
+                "en": "The study focuses on the thalamus, which is a deep part of the human brain.",
+                "pt": "O estudo foca no tálamo, que é uma parte profunda do cérebro humano."
+              },
+              {
+                "en": "This region works with the cerebral cortex to organize thoughts and manage complex decisions.",
+                "pt": "Essa região trabalha com o córtex cerebral para organizar pensamentos e gerenciar decisões complexas."
+              },
+              {
+                "en": "The thalamus holds two signals for encoding a strategy and updating it when necessary.",
+                "pt": "O tálamo contém dois sinais para codificar uma estratégia e atualizá-la quando necessário."
+              }
+            ],
+            [
+              {
+                "en": "Scientists studied 14 healthy adults who performed tasks involving faces and different scenes.",
+                "pt": "Cientistas estudaram 14 adultos saudáveis que realizaram tarefas envolvendo rostos e diferentes cenas."
+              },
+              {
+                "en": "The participants had to follow rules that changed without warning during the experiment.",
+                "pt": "Os participantes tiveram que seguir regras que mudavam sem aviso durante o experimento."
+              },
+              {
+                "en": "The mediodorsal thalamus identifies the current situation and signals when to change the approach.",
+                "pt": "O tálamo mediodorsal identifica a situação atual e sinaliza quando mudar a abordagem."
+              },
+              {
+                "en": "This division of labor allows the brain to use its resources very efficiently.",
+                "pt": "Essa divisão de trabalho permite que o cérebro use seus recursos de forma muito eficiente."
+              }
+            ],
+            [
+              {
+                "en": "The thalamus helps reorganize activity in the prefrontal cortex when the rules change.",
+                "pt": "O tálamo ajuda a reorganizar a atividade no córtex pré-frontal quando as regras mudam."
+              },
+              {
+                "en": "This system helps the brain change complex plans without reconsidering every single detail.",
+                "pt": "Esse sistema ajuda o cérebro a mudar planos complexos sem reconsiderar cada detalhe individualmente."
+              },
+              {
+                "en": "The researchers say these shortcuts might also create biases in how people think.",
+                "pt": "Os pesquisadores dizem que esses atalhos também podem criar vieses em como as pessoas pensam."
+              },
+              {
+                "en": "Understanding these processes could help scientists study conditions like schizophrenia in the future.",
+                "pt": "Compreender esses processos pode ajudar cientistas a estudar condições como a esquizofrenia no futuro."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "thalamus",
+              "pt": "tálamo",
+              "example": "The thalamus is part of the brain."
+            },
+            {
+              "word": "cerebral cortex",
+              "pt": "córtex cerebral",
+              "example": "The cerebral cortex helps us think."
+            },
+            {
+              "word": "encoding",
+              "pt": "codificação",
+              "example": "The brain is encoding new information."
+            },
+            {
+              "word": "without warning",
+              "pt": "sem aviso",
+              "example": "The alarm rang without warning."
+            },
+            {
+              "word": "division of labor",
+              "pt": "divisão de trabalho",
+              "example": "The team has a clear division of labor."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What part of the brain did researchers study?",
+              "options": [
+                "The thalamus",
+                "The lungs",
+                "The heart"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto foca no tálamo, uma parte profunda do cérebro humano."
+            },
+            {
+              "question": "How many healthy adults participated in the study?",
+              "options": [
+                "14",
+                "20",
+                "10"
+              ],
+              "answer": 0,
+              "explanation_pt": "Os cientistas estudaram 14 adultos saudáveis."
+            },
+            {
+              "question": "How does the mediodorsal thalamus help the brain?",
+              "options": [
+                "It controls sleep",
+                "It stores memories",
+                "It signals when to change"
+              ],
+              "answer": 2,
+              "explanation_pt": "O tálamo mediodorsal identifica a situação e sinaliza quando mudar a abordagem."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nasas-hubble-telescope-spots-host-star-stripping-planets",
+      "category": "Science",
+      "source": {
+        "name": "NASA",
+        "title": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+        "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere",
+        "author": "",
+        "published": "2026-12-24",
+        "license": "domínio público",
+        "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "A star takes a planet's air",
+          "title_pt": "Uma estrela tira o ar de um planeta",
+          "paragraphs": [
+            [
+              {
+                "en": "NASA uses the Hubble telescope to see space.",
+                "pt": "A NASA usa o telescópio Hubble para ver o espaço."
+              },
+              {
+                "en": "Scientists find a planet near a young star.",
+                "pt": "Cientistas encontram um planeta perto de uma estrela jovem."
+              },
+              {
+                "en": "The planet is small and very warm.",
+                "pt": "O planeta é pequeno e muito quente."
+              },
+              {
+                "en": "The star has very strong winds.",
+                "pt": "A estrela tem ventos muito fortes."
+              },
+              {
+                "en": "These winds blow the planet's air away.",
+                "pt": "Esses ventos sopram o ar do planeta para longe."
+              }
+            ],
+            [
+              {
+                "en": "The star has a magnetic field.",
+                "pt": "A estrela tem um campo magnético."
+              },
+              {
+                "en": "This field pulls the gas toward the star.",
+                "pt": "Esse campo puxa o gás em direção à estrela."
+              },
+              {
+                "en": "This process is very hard to see.",
+                "pt": "Esse processo é muito difícil de ver."
+              },
+              {
+                "en": "The gas moves very fast in space.",
+                "pt": "O gás se move muito rápido no espaço."
+              },
+              {
+                "en": "The planet loses a lot of gas.",
+                "pt": "O planeta perde muito gás."
+              }
+            ],
+            [
+              {
+                "en": "The planet might lose its whole atmosphere.",
+                "pt": "O planeta pode perder toda a sua atmosfera."
+              },
+              {
+                "en": "Only a rocky core can stay.",
+                "pt": "Apenas um núcleo rochoso pode permanecer."
+              },
+              {
+                "en": "Scientists want to find more planets like this.",
+                "pt": "Cientistas querem encontrar mais planetas como este."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "warm",
+              "pt": "quente",
+              "example": "The soup is very warm."
+            },
+            {
+              "word": "winds",
+              "pt": "ventos",
+              "example": "Strong winds blow the trees."
+            },
+            {
+              "word": "blow",
+              "pt": "soprar",
+              "example": "The wind can blow the hat."
+            },
+            {
+              "word": "field",
+              "pt": "campo",
+              "example": "The magnetic field is strong."
+            },
+            {
+              "word": "pulls",
+              "pt": "puxa",
+              "example": "The magnet pulls the metal."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does NASA use to see space?",
+              "options": [
+                "a big camera",
+                "a small plane",
+                "the Hubble telescope"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a NASA usa o telescópio Hubble."
+            },
+            {
+              "question": "Where is the planet?",
+              "options": [
+                "near a big moon",
+                "near a cold planet",
+                "near a young star"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que o planeta está perto de uma estrela jovem."
+            },
+            {
+              "question": "How do the winds move the air?",
+              "options": [
+                "They keep it there",
+                "They blow it away",
+                "They push it down"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que os ventos sopram o ar do planeta para longe."
+            }
+          ]
+        },
+        "A2": {
+          "title": "A star steals a planet's air",
+          "title_pt": "Uma estrela rouba o ar de um planeta",
+          "paragraphs": [
+            [
+              {
+                "en": "NASA used the Hubble Telescope to study a young planet.",
+                "pt": "A NASA usou o Telescópio Hubble para estudar um planeta jovem."
+              },
+              {
+                "en": "The planet is called DS Tucanae A b and it is warm.",
+                "pt": "O planeta se chama DS Tucanae A b e ele é quente."
+              },
+              {
+                "en": "It orbits a star that is very close to Earth.",
+                "pt": "Ele orbita uma estrela que está muito próxima da Terra."
+              },
+              {
+                "en": "The star has strong winds and a magnetic field.",
+                "pt": "A estrela tem ventos fortes e um campo magnético."
+              }
+            ],
+            [
+              {
+                "en": "The star's magnetic field is like an invisible force.",
+                "pt": "O campo magnético da estrela é como uma força invisível."
+              },
+              {
+                "en": "This force pulls the planet's atmosphere toward the star.",
+                "pt": "Essa força puxa a atmosfera do planeta em direção à estrela."
+              },
+              {
+                "en": "The gas moves very fast because of this interaction.",
+                "pt": "O gás se move muito rápido por causa dessa interação."
+              },
+              {
+                "en": "The astronomers saw the gas move inward instead of outward.",
+                "pt": "Os astrônomos viram o gás se mover para dentro em vez de para fora."
+              }
+            ],
+            [
+              {
+                "en": "One day the planet might lose its whole atmosphere.",
+                "pt": "Um dia o planeta pode perder toda a sua atmosfera."
+              },
+              {
+                "en": "Only a rocky core will stay in space.",
+                "pt": "Apenas um núcleo rochoso restará no espaço."
+              },
+              {
+                "en": "Scientists want to find more planets like this one.",
+                "pt": "Os cientistas querem encontrar mais planetas como este."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "strong",
+              "pt": "forte",
+              "example": "The coffee is very strong."
+            },
+            {
+              "word": "atmosphere",
+              "pt": "atmosfera",
+              "example": "The Earth has an atmosphere."
+            },
+            {
+              "word": "rocky",
+              "pt": "rochoso",
+              "example": "The moon has a rocky surface."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did NASA use to study the planet?",
+              "options": [
+                "A big rocket",
+                "The Hubble Telescope",
+                "A small camera"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a NASA usou o Telescópio Hubble."
+            },
+            {
+              "question": "Where is the star located?",
+              "options": [
+                "Near the moon",
+                "Far from Earth",
+                "Very close to Earth"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a estrela está muito perto da Terra."
+            },
+            {
+              "question": "How does the force move the gas?",
+              "options": [
+                "It pushes it away",
+                "It keeps it still",
+                "It pulls it toward the star"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a força puxa a atmosfera em direção à estrela."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Hubble telescope finds a planet losing its atmosphere",
+          "title_pt": "Telescópio Hubble encontra um planeta perdendo sua atmosfera",
+          "paragraphs": [
+            [
+              {
+                "en": "NASA's Hubble Space Telescope found a planet losing its atmosphere to a nearby star.",
+                "pt": "O Telescópio Espacial Hubble da NASA encontrou um planeta perdendo sua atmosfera para uma estrela próxima."
+              },
+              {
+                "en": "The planet is called DS Tucanae A b and it orbits a young star.",
+                "pt": "O planeta é chamado de DS Tucanae A b e ele orbita uma estrela jovem."
+              },
+              {
+                "en": "This world is a warm planet that is similar in size to Neptune.",
+                "pt": "Este mundo é um planeta quente que é semelhante em tamanho a Netuno."
+              },
+              {
+                "en": "The planet stays very close to its star and experiences strong radiation every day.",
+                "pt": "O planeta fica muito perto de sua estrela e sofre radiação forte todos os dias."
+              }
+            ],
+            [
+              {
+                "en": "Astronomers observed hydrogen gas moving toward the star at very high speeds.",
+                "pt": "Astrônomos observaram gás de hidrogênio movendo-se em direção à estrela em velocidades muito altas."
+              },
+              {
+                "en": "Usually, the star's winds blow the gas away into the empty space.",
+                "pt": "Geralmente, os ventos da estrela empurram o gás para longe em direção ao espaço vazio."
+              },
+              {
+                "en": "However, the star's magnetic field captures the gas and pulls it inward.",
+                "pt": "No entanto, o campo magnético da estrela captura o gás e o puxa para dentro."
+              },
+              {
+                "en": "This process is called magnetic siphoning, which is a new discovery for scientists.",
+                "pt": "Esse processo é chamado de sifonamento magnético, que é uma nova descoberta para os cientistas."
+              }
+            ],
+            [
+              {
+                "en": "The team says the planet might lose its entire atmosphere over a long time.",
+                "pt": "A equipe diz que o planeta pode perder toda a sua atmosfera ao longo de muito tempo."
+              },
+              {
+                "en": "Researchers are now looking for other planets that show this same pattern.",
+                "pt": "Os pesquisadores estão agora procurando por outros planetas que mostrem esse mesmo padrão."
+              },
+              {
+                "en": "This study helps us understand how young planets evolve in extreme environments.",
+                "pt": "Este estudo nos ajuda a entender como planetas jovens evoluem em ambientes extremos."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "radiation",
+              "pt": "radiação",
+              "example": "Sunlight is a type of radiation."
+            },
+            {
+              "word": "observed",
+              "pt": "observaram",
+              "example": "The scientists observed the birds."
+            },
+            {
+              "word": "winds",
+              "pt": "ventos",
+              "example": "Strong winds blew the trees."
+            },
+            {
+              "word": "siphoning",
+              "pt": "sifonagem",
+              "example": "The machine is siphoning the liquid."
+            },
+            {
+              "word": "evolve",
+              "pt": "evoluir",
+              "example": "Plants evolve over many years."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What did the Hubble Space Telescope find?",
+              "options": [
+                "A planet losing its atmosphere",
+                "A new star",
+                "A large moon"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que o telescópio encontrou um planeta perdendo sua atmosfera."
+            },
+            {
+              "question": "What is the planet similar in size to?",
+              "options": [
+                "Mars",
+                "Neptune",
+                "Jupiter"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto afirma que o planeta tem um tamanho semelhante ao de Netuno."
+            },
+            {
+              "question": "What is the process of pulling gas inward called?",
+              "options": [
+                "solar blowing",
+                "gas capture",
+                "magnetic siphoning"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que esse processo é chamado de sifonagem magnética."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
