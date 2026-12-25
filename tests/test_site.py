@@ -346,6 +346,18 @@ def test_new_edition_replaces_the_saved_copy(open_page, site):
     assert titles(page) == ["Fresh park for A2"]
 
 
+@pytest.mark.parametrize("width", [390, 768])
+def test_number_in_the_headline_does_not_go_past_the_screen(open_page, site, width):
+    """Na fonte estreita, os números ficam mais largos que as letras."""
+    edition = make_edition("2026-12-22", "New park")
+    edition["articles"][0]["levels"]["A1"]["title"] = "Modern dog genetic lines started 1,000 years ago"
+    publish(site, edition)
+    page = open_page(site.url, viewport={"width": width, "height": 800})
+    page.locator('input[value="A1"]').check()
+    page.wait_for_selector(".headline.set[data-level=A1]")
+    assert page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") == 0
+
+
 @pytest.mark.parametrize("width", [320, 390, 768, 1280])
 def test_published_edition_fits_every_screen(open_page, width):
     server = Server(SITE)

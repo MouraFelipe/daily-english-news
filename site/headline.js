@@ -102,8 +102,10 @@ export function setHeadline(element, { animate = false } = {}) {
     const line = document.createElement("span");
     line.className = "line";
     line.textContent = words.slice(from, to).join(" ");
-    line.style.fontSize = `${resize}em`;
     const stretch = stretchToFill(line.textContent, composed.size * resize, width);
+    // os números estreitam menos que as letras: se a linha ainda sobrar, diminui o corpo dela
+    const filled = (widthOf(line.textContent, stretch) * composed.size * resize) / width;
+    line.style.fontSize = `${filled > 1 ? (0.995 * resize) / filled : resize}em`;
     line.style.fontStretch = `${animate ? STRETCH[0] : stretch}%`;
     if (animate) requestAnimationFrame(() => requestAnimationFrame(() => (line.style.fontStretch = `${stretch}%`)));
     return line;
