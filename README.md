@@ -18,12 +18,12 @@ No celular, abra o link no Chrome e toque em **Adicionar à tela inicial**: ele 
 
 Não há servidor, banco de dados, chave de API nem custo. Tudo roda no GitHub:
 
-1. **Coleta:** todo dia, às 4h23, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes.
-2. **Adaptação:** o Gemma 4 12B, um modelo de IA aberto que roda na própria máquina do GitHub, escreve os três níveis, a tradução, o vocabulário e as perguntas.
-3. **Conferência:** o programa recusa texto fora do tamanho do nível, tradução trocada, número que não está na notícia e pergunta com gabarito duvidoso, e corta frase que a notícia não sustenta. O que não passa é refeito ou trocado por outra notícia.
-4. **Publicação:** a edição é gravada em `site/editions/` e o site é publicado no GitHub Pages. Tudo leva cerca de 1 hora.
+1. **Coleta:** toda noite, a partir das 20h17, o GitHub Actions lê os feeds de `sources.json` e escolhe três notícias de fontes diferentes para a edição do dia seguinte.
+2. **Adaptação:** o Gemma 4 26B, um modelo de IA aberto que roda na própria máquina do GitHub, copia da notícia os trechos com os fatos principais e conta cada fato nos três níveis. Depois faz a tradução, o vocabulário e as perguntas.
+3. **Conferência:** cada frase é comparada com a notícia original. A que inventa ou muda algo é escrita de novo ou cortada. O programa também recusa texto fora do tamanho do nível, número que não está na notícia, data solta ("na semana passada"), tradução trocada e pergunta com gabarito duvidoso.
+4. **Publicação:** a edição é gravada em `site/editions/`, vai para o GitHub Pages e aparece no site quando o dia dela chega.
 
-Se algo falhar, o site continua com a última edição, há uma segunda tentativa às 7h23 e o GitHub avisa por e-mail.
+A edição leva cerca de 1 hora e meia para ficar pronta. O GitHub pode atrasar ou pular um horário, então há mais quatro tentativas até as 6h17. Se nenhuma der certo, o site continua com a última edição e o GitHub avisa por e-mail.
 
 ## Fontes
 
@@ -42,10 +42,12 @@ Só entram fontes que permitem adaptar o texto com crédito. Cada notícia mostr
 | Quero | Como |
 |---|---|
 | Gerar a edição agora | Aba **Actions** → **Edição do dia** → **Run workflow** |
-| Refazer a edição de hoje | O mesmo, marcando **Refazer** |
+| Refazer a edição | O mesmo, marcando **Refazer** |
 | Publicar de novo o site | **Actions** → **Publicar o site** → **Run workflow** |
 | Mudar as fontes, o filtro ou a quantidade de notícias | Editar `sources.json` |
 | Trocar o modelo de IA | Editar `.github/scripts/ligar-ia.sh` |
+
+Até as 20h, "gerar" e "refazer" valem para a edição de hoje. Depois das 20h, valem para a de amanhã.
 
 ## Rodar no computador
 
