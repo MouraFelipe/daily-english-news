@@ -12,7 +12,7 @@ from .ingestion import Article, SourceReport, fetch, collect, rank, title_key
 BRASILIA = timezone(timedelta(hours=-3))
 INDEX = "index.json"
 EXTRA_ATTEMPTS = 3  # notícias a mais que podem ser tentadas quando alguma dá problema
-TIME_LIMIT_MINUTES = 75  # depois disso a edição sai com o que já está pronto
+TIME_LIMIT_MINUTES = 120  # depois disso a edição sai com o que já está pronto
 
 
 def today_in_brasilia() -> date:
