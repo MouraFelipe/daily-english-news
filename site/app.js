@@ -36,7 +36,9 @@ const settings = {
 };
 if (!LEVELS[settings.level]) settings.level = "A2";
 
-const answersKey = (date, article) => `answers:${date}:${article.id}:${settings.level}`;
+// As perguntas fazem parte do endereço das respostas: se a edição for refeita, o quiz começa de novo.
+const answersKey = (date, article) =>
+  ["answers", date, article.id, settings.level, ...article.levels[settings.level].questions.map((item) => item.question)].join(":");
 
 // --- montagem da página ---
 
@@ -500,6 +502,15 @@ function load(file) {
   return loaded.get(file);
 }
 
+// A edição de amanhã fica pronta na véspera e só aparece quando o dia chega neste aparelho.
+function released(editions) {
+  const now = new Date();
+  const today = new Date(now - now.getTimezoneOffset() * 60 * 1000).toISOString().slice(0, 10);
+  const until = editions.findIndex((entry) => entry.date <= today);
+  if (until > 0) load(editions[0].date).catch(() => {}); // já guarda a próxima, para ela abrir de manhã sem internet
+  return until > 0 ? editions.slice(until) : editions;
+}
+
 let shown = null; // endereço que está na tela
 let renders = 0;
 const scrollPositions = new Map();
@@ -513,7 +524,8 @@ async function render({ animate = false, top = false, keepFocus = null } = {}) {
   let content;
   let title = "English News";
   try {
-    const [{ editions }] = await Promise.all([load("index"), headlineFont().catch(() => null)]);
+    const [index] = await Promise.all([load("index"), headlineFont().catch(() => null)]);
+    const editions = released(index.editions);
     const entry = editions.find((item) => item.date === address.slice(0, 10)) ?? editions[0];
     const file = entry && (await load(entry.date));
     if (turn !== renders) return; // a pessoa já foi para outra página

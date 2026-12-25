@@ -1,13 +1,18 @@
 name: Edição do dia
 
 on:
+  # O GitHub atrasa os horários marcados, às vezes por horas, e pode pular algum. Por isso a edição começa na véspera
+  # e tem cinco chances: depois que ela sai, as outras terminam em segundos. O site só mostra a edição no dia dela.
   schedule:
-    - cron: "23 7 * * *" # 4h23 em Brasília; leva cerca de 1 hora
-    - cron: "23 10 * * *" # 7h23: segunda chance; termina em segundos se a edição já saiu
+    - cron: "17 23 * * *" # 20h17 em Brasília
+    - cron: "47 1 * * *" # 22h47
+    - cron: "17 4 * * *" # 1h17
+    - cron: "47 6 * * *" # 3h47
+    - cron: "17 9 * * *" # 6h17
   workflow_dispatch:
     inputs:
       refazer:
-        description: Refazer a edição de hoje, mesmo que ela já tenha saído
+        description: Refazer a edição, mesmo que ela já tenha saído (depois das 20h, vale a de amanhã)
         type: boolean
         default: false
 
@@ -24,7 +29,7 @@ env:
 jobs:
   edicao:
     runs-on: ubuntu-24.04-arm # máquina grátis para repositório público e a mais rápida para rodar a IA
-    timeout-minutes: 150
+    timeout-minutes: 240
     permissions:
       contents: write
     outputs:
@@ -34,47 +39,43 @@ jobs:
         with:
           ref: main
 
-      - name: Ver se a edição de hoje já saiu
-        id: hoje
+      - name: Ver qual é a edição e se ela já saiu
+        id: ver
         run: |
-          if [ "$REFAZER" != true ] && [ -f "site/editions/$(TZ=America/Sao_Paulo date +%F).json" ]; then
-            echo "A edição de hoje já saiu."
+          dia=$(TZ=America/Sao_Paulo date --date '+4 hours' +%F) # a partir das 20h, já é a edição de amanhã
+          echo "DIA=$dia" >> "$GITHUB_ENV"
+          if [ "$REFAZER" != true ] && [ -f "site/editions/$dia.json" ]; then
+            echo "A edição de $dia já saiu."
           else
+            echo "Vai sair a edição de $dia."
             echo "falta=sim" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/setup-python@v7
-        if: steps.hoje.outputs.falta
+        if: steps.ver.outputs.falta
         with:
           python-version: "3.13"
 
       - name: Instalar o leitor de feeds
-        if: steps.hoje.outputs.falta
+        if: steps.ver.outputs.falta
         run: pip install --quiet -r requirements.txt
 
-      - name: Aproveitar a IA baixada ontem
-        if: steps.hoje.outputs.falta
-        uses: actions/cache@v6
-        with:
-          path: ia
-          key: ia-${{ hashFiles('.github/scripts/ligar-ia.sh') }}
-
-      - name: Ligar a IA
-        if: steps.hoje.outputs.falta
+      - name: Baixar e ligar a IA
+        if: steps.ver.outputs.falta
         run: bash .github/scripts/ligar-ia.sh
 
       - name: Montar a edição
-        if: steps.hoje.outputs.falta
-        run: python -m pipeline $([ "$REFAZER" = true ] && echo --force)
+        if: steps.ver.outputs.falta
+        run: python -m pipeline --date "$DIA" $([ "$REFAZER" = true ] && echo --force)
 
       - name: Gravar a edição no repositório
         id: gravar
-        if: steps.hoje.outputs.falta
+        if: steps.ver.outputs.falta
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/editions
-          git commit --quiet --message "Edição de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git commit --quiet --message "Edição de $(date --date "$DIA" +%d/%m/%Y)"
           git pull --quiet --rebase origin main
           git push --quiet origin HEAD:main
           echo "nova=sim" >> "$GITHUB_OUTPUT"

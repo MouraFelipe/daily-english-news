@@ -23,19 +23,26 @@ A primeira proposta previa FastAPI, SQLite e um agendador, o que exigiria uma m�
 2. **Limpeza.** Tira legendas, rodapés e links de "veja mais".
 3. **Filtro.** Descarta notícia repetida, já publicada, antiga, curta demais, de terceiros ou com assunto pesado. As regras ficam em `sources.json`.
 4. **Escolha.** Alterna as fontes: a que apareceu há mais tempo vem primeiro.
-5. **Adaptação.** Para cada nível são quatro pedidos pequenos à IA: o texto com a tradução, a comparação com a notícia original, o material de estudo e a conferência do gabarito.
-6. **Conferência.** Ver a seção abaixo. O que não passa é pedido de novo, dizendo o que estava errado. Depois de três tentativas, entra a próxima notícia da fila.
-7. **Publicação.** Grava `site/editions/AAAA-MM-DD.json`, atualiza o índice e publica o site.
+5. **Fatos.** A IA lê as primeiras 800 palavras da notícia e escolhe os fatos principais. Para cada um, copia o trecho da notícia e, ao lado dele, escreve a mesma informação no B1, no A2 e no A1. Escrever com o trecho à vista deixa pouco espaço para inventar.
+6. **Conferência das frases.** Cada frase é comparada sozinha com a notícia. A que tem erro é escrita de novo, com o motivo, e conferida outra vez. Se não tiver conserto, sai só daquele nível.
+7. **Tradução.** É um pedido separado, feito só com frases aprovadas. O A2 e o A1 são traduzidos com o B1 à vista, para a IA entender o assunto.
+8. **Estudo.** Vocabulário e perguntas. Depois a IA responde às próprias perguntas lendo só o texto, e pergunta em que ela erra o gabarito sai.
+9. **Publicação.** Grava `site/editions/AAAA-MM-DD.json`, atualiza o índice e publica o site.
+
+Cada resposta passa pela conferência da seção abaixo. O que não passa é pedido de novo, dizendo o que estava errado. Depois de três tentativas, entra a próxima notícia da fila.
+
+## Horário
+A edição de um dia começa a ser feita às 20h17 da véspera, com novas chances às 22h47, 1h17, 3h47 e 6h17. Se ela já saiu, a execução termina em segundos. A data vem do próprio robô: das 20h em diante, vale o dia seguinte. O site esconde a edição de amanhã até o dia chegar no aparelho do leitor, mas já a guarda para abrir sem internet.
 
 ## O que a conferência garante
 - O texto tem o tamanho e o comprimento médio de frase do nível.
 - Toda frase tem tradução, de tamanho parecido, e cada idioma está no seu lugar.
-- Nenhum número do texto está fora da notícia original.
-- A IA compara o texto com a notícia, e a frase que a notícia não sustenta é cortada.
+- Toda frase foi comparada com a notícia original, e o primeiro fato, que é a notícia principal, está nos três níveis.
+- Nenhum número está fora da notícia original, e não há data solta, como "last week".
 - As palavras do vocabulário aparecem no texto exatamente como foram escritas.
-- Cada pergunta tem três alternativas diferentes, e a IA, lendo só o texto, chega à mesma resposta do gabarito.
+- Cada pergunta tem três alternativas diferentes, e a IA, lendo só o texto, chega à mesma resposta do gabarito. Ela também pode responder que a pergunta não faz sentido.
 
-O que ela **não** garante: que toda frase esteja fiel ao original ou que a tradução seja a melhor possível. Por isso cada notícia traz o link do original e o aviso de que foi adaptada por IA.
+O que ela **não** garante: que toda frase esteja fiel ao original ou que a tradução seja a melhor possível. Quem confere também é uma IA, e ela deixa passar parte dos erros. Por isso cada notícia traz o link do original e o aviso de que foi adaptada por IA.
 
 ## Formato de uma edição
 
@@ -59,7 +66,7 @@ articles[]
 | Uma notícia não passa na conferência | Entra a próxima da fila |
 | A IA para ou demora demais | A edição sai com o que ficou pronto |
 | Nada ficou pronto | O site continua com a última edição e o GitHub avisa por e-mail |
-| O agendamento das 4h23 falha | O das 7h23 tenta de novo |
+| O GitHub atrasa ou pula um horário | Um dos outros quatro da noite faz a edição |
 | O leitor está sem internet | O aplicativo abre a última edição guardada |
 
 ## Cuidados

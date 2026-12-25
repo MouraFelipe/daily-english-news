@@ -13,347 +13,362 @@
         "license": "CC BY 3.0",
         "license_url": "https://creativecommons.org/licenses/by/3.0/"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "The life of Raoni Metuktire",
-          "title_pt": "A vida de Raoni Metuktire",
+          "title": "Indigenous leader Raoni Metuktire dies at 94",
+          "title_pt": "O líder indígena Raoni Metuktire morreu aos 94 anos",
           "paragraphs": [
             [
               {
-                "en": "Raoni Metuktire was a famous leader.",
-                "pt": "Raoni Metuktire foi um líder famoso."
+                "en": "Raoni Metuktire died on December 14, 2026.",
+                "pt": "Raoni Metuktire morreu em 14 de dezembro de 2026."
               },
               {
-                "en": "He is a chief of the Kayapó people.",
-                "pt": "Ele é um chefe do povo Kayapó."
+                "en": "He received palliative care for weeks.",
+                "pt": "Ele recebeu cuidados paliativos durante semanas."
               },
               {
-                "en": "He fights for the forest and the land.",
-                "pt": "Ele luta pela floresta e pela terra."
+                "en": "He was 94 years old.",
+                "pt": "Ele tinha 94 anos."
               },
               {
-                "en": "He protects the rivers and the trees.",
-                "pt": "Ele protege os rios e as árvores."
+                "en": "He fought for Indigenous people for 70 years.",
+                "pt": "Ele lutou pelos povos indígenas por 70 anos."
               }
             ],
             [
               {
-                "en": "Illegal mining and logging are very difficult.",
-                "pt": "A mineração ilegal e a extração de madeira são muito difíceis."
+                "en": "He helped write laws for people.",
+                "pt": "Ele ajudou a escrever leis para o povo."
               },
               {
-                "en": "Raoni speaks to the world about these problems.",
-                "pt": "Raoni fala com o mundo sobre esses problemas."
+                "en": "He helped stop a big dam.",
+                "pt": "Ele ajudou a impedir a construção de uma grande represa."
               },
               {
-                "en": "He works with other leaders for peace.",
-                "pt": "Ele trabalha com outros líderes pela paz."
+                "en": "He helped Indigenous groups have peace.",
+                "pt": "Ele ajudou grupos indígenas a estabelecerem a paz."
               },
               {
-                "en": "He also helps to make new laws.",
-                "pt": "Ele também ajuda a criar novas leis."
+                "en": "He fought against white occupiers.",
+                "pt": "Ele lutou contra os ocupantes brancos."
               }
             ],
             [
               {
-                "en": "Raoni is a shaman and a spiritual leader.",
-                "pt": "Raoni é um xamã e um líder espiritual."
+                "en": "Raoni was a spiritual leader.",
+                "pt": "Raoni era um líder espiritual."
               },
               {
-                "en": "He sees visions in his dreams.",
-                "pt": "Ele vê visões em seus sonhos."
+                "en": "He saw things in dreams.",
+                "pt": "Ele tinha visões em seus sonhos."
               },
               {
-                "en": "He died in December 2026.",
-                "pt": "Ele morreu em dezembro de 2026."
+                "en": "President Lula signed the land papers.",
+                "pt": "O presidente Lula assinou os documentos da terra."
               },
               {
-                "en": "Brazil remembers his long and brave life.",
-                "pt": "O Brasil lembra de sua longa e corajosa vida."
+                "en": "His parents are buried in that land.",
+                "pt": "Seus pais estão enterrados naquela terra."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "logging",
-              "pt": "exploração madeireira",
-              "example": "Logging hurts the trees."
+              "word": "died",
+              "pt": "morreu",
+              "example": "The old dog died yesterday."
             },
             {
-              "word": "shaman",
-              "pt": "xamã",
-              "example": "The shaman lives in the woods."
+              "word": "palliative care",
+              "pt": "cuidados paliativos",
+              "example": "The patient needs palliative care."
             },
             {
-              "word": "brave",
-              "pt": "corajoso",
-              "example": "The brave man saved the dog."
+              "word": "fought",
+              "pt": "lutou",
+              "example": "The soldier fought for his country."
+            },
+            {
+              "word": "dam",
+              "pt": "represa",
+              "example": "The water is behind the dam."
+            },
+            {
+              "word": "peace",
+              "pt": "paz",
+              "example": "We want world peace."
             }
           ],
           "questions": [
             {
-              "question": "Who was Raoni Metuktire?",
+              "question": "When did Raoni Metuktire die?",
               "options": [
-                "A famous singer",
-                "A famous doctor",
-                "A famous leader"
+                "December 14, 2025",
+                "December 14, 2027",
+                "December 14, 2026"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que Raoni Metuktire foi um líder famoso."
+              "explanation_pt": "O texto diz a data exata da morte dele."
             },
             {
-              "question": "What does he protect?",
+              "question": "How old was he?",
               "options": [
-                "Rivers and trees",
-                "Mountains and lakes",
-                "Roads and houses"
+                "94 years old",
+                "70 years old",
+                "84 years old"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que ele protege os rios e as árvores."
+              "explanation_pt": "O texto informa que ele tinha 94 anos."
             },
             {
-              "question": "What is he also?",
+              "question": "What did he help stop?",
               "options": [
-                "A teacher",
-                "A farmer",
-                "A shaman"
+                "A big war",
+                "A big fire",
+                "A big dam"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que Raoni é um xamã."
+              "explanation_pt": "O texto diz que ele ajudou a impedir uma grande represa."
             }
           ]
         },
         "A2": {
-          "title": "Brazil says goodbye to a great leader",
-          "title_pt": "O Brasil se despede de um grande líder",
+          "title": "Famous Indigenous leader Raoni Metuktire dies at 94",
+          "title_pt": "O famoso líder indígena Raoni Metuktire morre aos 94 anos",
           "paragraphs": [
             [
               {
-                "en": "Raoni Metuktire was a famous Indigenous leader in Brazil.",
-                "pt": "Raoni Metuktire foi um famoso líder indígena no Brasil."
+                "en": "Raoni Metuktire, a great leader, died on December 14, 2026.",
+                "pt": "Raoni Metuktire, um grande líder, morreu em 14 de dezembro de 2026."
               },
               {
-                "en": "He died on December 14, 2026, at the age of 94.",
-                "pt": "Ele morreu em 14 de dezembro de 2026, aos 94 anos."
+                "en": "He had cancer and received medical care for pain.",
+                "pt": "Ele teve câncer e recebeu cuidados médicos para o controle da dor."
               },
               {
-                "en": "He fought for over 70 years to protect the forest.",
-                "pt": "Ele lutou por mais de 70 anos para proteger a floresta."
+                "en": "He was 94 years old when he died.",
+                "pt": "Ele tinha 94 anos quando faleceu."
               },
               {
-                "en": "He protected the land from illegal miners and loggers.",
-                "pt": "Ele protegeu a terra de mineradores ilegais e madeireiros."
+                "en": "He fought for Indigenous people for 70 years.",
+                "pt": "Ele lutou pelos povos indígenas durante 70 anos."
               }
             ],
             [
               {
-                "en": "Raoni was also a shaman, which is a spiritual leader.",
-                "pt": "Raoni também era um xamã, que é um líder espiritual."
+                "en": "He helped write laws for Indigenous people.",
+                "pt": "Ele ajudou a escrever leis para os indígenas."
               },
               {
-                "en": "He believed in spirits and had many special dreams.",
-                "pt": "Ele acreditava em espíritos e tinha muitos sonhos especiais."
+                "en": "He helped stop a big dam on the Xingu River.",
+                "pt": "Ele ajudou a impedir a construção de uma grande barragem no Rio Xingu."
               },
               {
-                "en": "He helped other Indigenous groups stay united and peaceful.",
-                "pt": "Ele ajudou outros grupos indígenas a permanecerem unidos e pacíficos."
+                "en": "When he was young, he helped Indigenous groups have peace.",
+                "pt": "Quando era jovem, ele ajudou grupos indígenas a estabelecerem a paz."
               },
               {
-                "en": "He worked with the government to create new land borders.",
-                "pt": "Ele trabalhou com o governo para criar novas fronteiras de terra."
+                "en": "He stopped attacks between groups to fight white occupiers.",
+                "pt": "Ele interrompeu ataques entre grupos para combater os ocupantes brancos."
               }
             ],
             [
               {
-                "en": "In 2026, President Lula visited him in the hospital.",
-                "pt": "Em 2026, o presidente Lula o visitou no hospital."
+                "en": "Raoni was also a shaman, a spiritual leader.",
+                "pt": "Raoni também era um xamã, um líder espiritual."
               },
               {
-                "en": "The president signed a paper for his people's land.",
-                "pt": "O presidente assinou um documento para a terra do seu povo."
+                "en": "He saw things in his dreams.",
+                "pt": "Ele tinha visões em seus sonhos."
               },
               {
-                "en": "Raoni showed the world the struggle of Indigenous peoples.",
-                "pt": "Raoni mostrou ao mundo a luta dos povos indígenas."
+                "en": "President Lula visited him and signed the demarcation of the Kapôt Nhĩnore territory.",
+                "pt": "O presidente Lula o visitou e assinou a demarcação do território Kapôt Nhĩnore."
               },
               {
-                "en": "People remember him as a brave hero for the forest.",
-                "pt": "As pessoas se lembram dele como um herói corajoso para a floresta."
+                "en": "His parents are buried in this territory.",
+                "pt": "Seus pais estão enterrados neste território."
               }
             ]
           ],
           "vocabulary": [
             {
+              "word": "died",
+              "pt": "morreu",
+              "example": "The old tree died last year."
+            },
+            {
               "word": "fought",
               "pt": "lutou",
-              "example": "He fought for his rights."
+              "example": "She fought for her rights."
             },
             {
-              "word": "miners",
-              "pt": "mineradores",
-              "example": "The miners work underground."
+              "word": "laws",
+              "pt": "leis",
+              "example": "We must follow the laws."
             },
             {
-              "word": "loggers",
-              "pt": "madeireiros",
-              "example": "The loggers cut down trees."
+              "word": "dam",
+              "pt": "barragem",
+              "example": "The water is behind the dam."
             },
             {
-              "word": "shaman",
-              "pt": "xamã",
-              "example": "The shaman lives in the forest."
-            },
-            {
-              "word": "united",
-              "pt": "unidos",
-              "example": "The team is united."
+              "word": "peace",
+              "pt": "paz",
+              "example": "They want peace in the world."
             }
           ],
           "questions": [
             {
-              "question": "Who was Raoni Metuktire?",
+              "question": "When did Raoni Metuktire die?",
               "options": [
-                "A famous singer",
-                "An Indigenous leader",
-                "A forest worker"
+                "December 14, 2025",
+                "December 14, 2026",
+                "December 14, 2027"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que Raoni era um líder indígena famoso."
-            },
-            {
-              "question": "When did he die?",
-              "options": [
-                "December 14, 2026",
-                "December 14, 2025",
-                "December 14, 2020"
-              ],
-              "answer": 0,
               "explanation_pt": "O texto diz que ele morreu em 14 de dezembro de 2026."
             },
             {
-              "question": "What did he protect the land from?",
+              "question": "How long did he fight for Indigenous people?",
               "options": [
-                "Illegal miners and loggers",
-                "Wild animals",
-                "Forest fires"
+                "70 years",
+                "80 years",
+                "60 years"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que ele protegeu a terra de mineradores e madeireiros ilegais."
+              "explanation_pt": "O texto diz que ele lutou pelos povos indígenas durante 70 anos."
+            },
+            {
+              "question": "What did he help stop on the Xingu River?",
+              "options": [
+                "A big dam",
+                "A big bridge",
+                "A big boat"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que ele ajudou a impedir uma grande barragem no Rio Xingu."
             }
           ]
         },
         "B1": {
-          "title": "Brazil says goodbye to a great Indigenous leader",
-          "title_pt": "O Brasil se despede de um grande líder indígena",
+          "title": "Famous Indigenous leader Raoni Metuktire dies at 94",
+          "title_pt": "O famoso líder indígena Raoni Metuktire morre aos 94 anos",
           "paragraphs": [
             [
               {
-                "en": "Raoni Metuktire was a famous Indigenous leader who died at the age of 94.",
-                "pt": "Raoni Metuktire foi um famoso líder indígena que morreu aos 94 anos."
+                "en": "Raoni Metuktire, a great Indigenous leader in Brazil, died on December 14, 2026.",
+                "pt": "Raoni Metuktire, um grande líder indígena no Brasil, morreu em 14 de dezembro de 2026."
               },
               {
-                "en": "He passed away on December 14, 2026, after a long fight against cancer.",
-                "pt": "Ele faleceu em 14 de dezembro de 2026, após uma longa luta contra o câncer."
+                "en": "He had cancer in his digestive system and received palliative care, which is medical help for pain.",
+                "pt": "Ele tinha câncer no sistema digestivo e recebeu cuidados paliativos, que é o auxílio médico para o controle da dor."
               },
               {
-                "en": "For over 70 years, he protected the forest from illegal miners and loggers.",
-                "pt": "Por mais de 70 anos, ele protegeu a floresta de mineradores e madeireiros ilegais."
+                "en": "He was 94 years old when he died from cancer.",
+                "pt": "Ele tinha 94 anos quando morreu de câncer."
               },
               {
-                "en": "He was a cacique, which is a special word for an Indigenous chief.",
-                "pt": "Ele era um cacique, que é uma palavra especial para um chefe indígena."
+                "en": "He fought for Indigenous people for over 70 years against illegal miners and people who destroy the forest.",
+                "pt": "Ele lutou pelos povos indígenas por mais de 70 anos contra garimpeiros ilegais e pessoas que destroem a floresta."
               }
             ],
             [
               {
-                "en": "Raoni fought against the construction of a highway that divided his people's land.",
-                "pt": "Raoni lutou contra a construção de uma rodovia que dividiu a terra de seu povo."
+                "en": "He worked with other leaders to write a part of the 1988 Constitution about Indigenous rights.",
+                "pt": "Ele trabalhou com outros líderes para redigir uma parte da Constituição de 1988 sobre os direitos indígenas."
               },
               {
-                "en": "He also worked with other leaders to write rights into the Brazilian Constitution.",
-                "pt": "Ele também trabalhou com outros líderes para escrever direitos na Constituição Brasileira."
+                "en": "He also helped to stop the construction of the Kararaô dam on the Xingu River.",
+                "pt": "Ele também ajudou a impedir a construção da barragem de Kararaô no rio Xingu."
               },
               {
-                "en": "The leader helped stop a large dam project on the Xingu River.",
-                "pt": "O líder ajudou a impedir um grande projeto de barragem no Rio Xingu."
+                "en": "When he was young, he helped to create peace between different Indigenous groups.",
+                "pt": "Quando era jovem, ele ajudou a promover a paz entre diferentes grupos indígenas."
               },
               {
-                "en": "He wanted different Indigenous groups to stay united against white invaders of the land.",
-                "pt": "Ele queria que diferentes grupos indígenas permanecessem unidos contra os invasores brancos da terra."
+                "en": "He fought to stop attacks between ethnic groups because he said the real enemy was the white occupiers.",
+                "pt": "Ele lutou para interromper ataques entre grupos étnicos porque dizia que o verdadeiro inimigo eram os invasores brancos."
               }
             ],
             [
               {
-                "en": "Raoni was also a shaman, which means he was a spiritual leader for his people.",
-                "pt": "Raoni também era um xamã, o que significa que ele era um líder espiritual para seu povo."
+                "en": "Raoni was also a shaman, which is an Indigenous spiritual leader.",
+                "pt": "Raoni também era um xamã, que é um líder espiritual indígena."
               },
               {
-                "en": "He believed he could see visions and talk to spirits in his dreams.",
-                "pt": "Ele acreditava que podia ter visões e falar com espíritos em seus sonhos."
+                "en": "He had visions in his dreams where he talked to beings in the forest.",
+                "pt": "Ele tinha visões em seus sonhos, nas quais conversava com seres da floresta."
               },
               {
-                "en": "In November 2026, President Lula signed the land demarcation for Raoni's ancestral territory.",
-                "pt": "Em novembro de 2026, o Presidente Lula assinou a demarcação da terra do território ancestral de Raoni."
+                "en": "President Lula visited him in November and signed the demarcation, which is the official marking of land.",
+                "pt": "O presidente Lula o visitou em novembro e assinou a demarcação, que é a marcação oficial de terras."
               },
               {
-                "en": "This final victory happened in the place where his parents are buried today.",
-                "pt": "Esta vitória final aconteceu no lugar onde seus pais estão enterrados hoje."
+                "en": "This land is the Kapôt Nhĩnore territory where his parents are buried.",
+                "pt": "Essa terra é o território Kapôt Nhĩnore, onde seus pais estão sepultados."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "passed away",
-              "pt": "faleceu",
-              "example": "The old man passed away last night."
+              "word": "palliative care",
+              "pt": "cuidados paliativos",
+              "example": "The patient received palliative care to manage the pain."
             },
             {
-              "word": "miners",
-              "pt": "mineradores",
-              "example": "The miners are looking for gold."
+              "word": "illegal miners",
+              "pt": "garimpeiros ilegais",
+              "example": "The government is fighting against illegal miners in the jungle."
             },
             {
-              "word": "loggers",
-              "pt": "madeireiros",
-              "example": "The loggers are cutting down trees."
+              "word": "dam",
+              "pt": "barragem",
+              "example": "The water in the dam is very deep."
             },
             {
-              "word": "cacique",
-              "pt": "chefe indígena",
-              "example": "The cacique leads the tribe."
+              "word": "ethnic groups",
+              "pt": "grupos étnicos",
+              "example": "The festival celebrates many different ethnic groups."
+            },
+            {
+              "word": "occupiers",
+              "pt": "invasores",
+              "example": "The soldiers were not occupiers of the land."
             }
           ],
           "questions": [
             {
-              "question": "Who was Raoni Metuktire?",
+              "question": "When did Raoni Metuktire die?",
               "options": [
-                "A famous singer",
-                "A local farmer",
-                "An Indigenous leader"
+                "December 14, 1988",
+                "December 14, 2024",
+                "December 14, 2026"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que ele era um líder indígena famoso."
+              "explanation_pt": "O texto diz que ele morreu em 14 de dezembro de 2026."
             },
             {
               "question": "What did he fight against for over 70 years?",
               "options": [
-                "A large dam",
-                "A new highway",
-                "Illegal miners and loggers"
+                "illegal farmers",
+                "illegal soldiers",
+                "illegal miners"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que ele protegeu a floresta contra mineradores e madeireiros ilegais."
+              "explanation_pt": "O texto diz que ele lutou contra garimpeiros ilegais."
             },
             {
-              "question": "What was his role as a shaman?",
+              "question": "What did he help to stop on the Xingu River?",
               "options": [
-                "A land owner",
-                "A spiritual leader",
-                "A forest guide"
+                "the new road",
+                "the Kararaô dam",
+                "the big bridge"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que ele era um líder espiritual para o seu povo."
+              "explanation_pt": "O texto diz que ele ajudou a impedir a construção da barragem de Kararaô."
             }
           ]
         }
@@ -361,7 +376,7 @@
     },
     {
       "id": "new-tech-can-diagnose-4-deadly-diseases-in-an-hour",
-      "category": "Health",
+      "category": "Science",
       "source": {
         "name": "Futurity",
         "title": "New tech can diagnose 4 deadly diseases in an hour",
@@ -371,347 +386,358 @@
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "A new test for four diseases",
-          "title_pt": "Um novo teste para quatro doenças",
+          "title": "New technology can find four diseases",
+          "title_pt": "Nova tecnologia pode identificar quatro doenças",
           "paragraphs": [
             [
               {
-                "en": "Researchers at Notre Dame make a new test.",
-                "pt": "Pesquisadores da Notre Dame criam um novo teste."
+                "en": "A new tool finds four diseases in one hour.",
+                "pt": "Uma nova ferramenta identifica quatro doenças em uma hora."
               },
               {
-                "en": "The test finds four different diseases.",
-                "pt": "O teste encontra quatro doenças diferentes."
+                "en": "Hsueh-Chia Chang and his team made it.",
+                "pt": "Hsueh-Chia Chang e sua equipe a desenvolveram."
               },
               {
-                "en": "It finds cancer and Alzheimer's disease.",
-                "pt": "Ele encontra câncer e a doença de Alzheimer."
-              },
-              {
-                "en": "The test uses a small amount of blood.",
-                "pt": "O teste usa uma pequena quantidade de sangue."
-              },
-              {
-                "en": "It works in only one hour.",
-                "pt": "Ele funciona em apenas uma hora."
+                "en": "The tool is very accurate.",
+                "pt": "A ferramenta é muito precisa."
               }
             ],
             [
               {
-                "en": "The test looks for tiny parts in blood.",
-                "pt": "O teste procura por partes minúsculas no sangue."
+                "en": "The tool finds tiny pieces in the blood.",
+                "pt": "A ferramenta identifica pequenas partículas no sangue."
               },
               {
-                "en": "These parts show signs of sickness.",
-                "pt": "Essas partes mostram sinais de doença."
+                "en": "The lab made tiny spheres.",
+                "pt": "O laboratório criou esferas minúsculas."
               },
               {
-                "en": "The test is very fast and cheap.",
-                "pt": "O teste é muito rápido e barato."
+                "en": "One half glows.",
+                "pt": "Uma das metades brilha."
               },
               {
-                "en": "It is very accurate for patients.",
-                "pt": "Ele é muito preciso para os pacientes."
+                "en": "The antibodies lock onto proteins.",
+                "pt": "Os anticorpos se fixam às proteínas."
+              }
+            ],
+            [
+              {
+                "en": "They look at the blood with a microscope.",
+                "pt": "Eles analisam o sangue com um microscópio."
               },
               {
-                "en": "Early tests help people live longer.",
-                "pt": "Testes precoces ajudam as pessoas a viverem mais."
+                "en": "The glowing part shows researchers the markers.",
+                "pt": "A parte que brilha mostra os marcadores aos pesquisadores."
+              },
+              {
+                "en": "A computer program studies the movement.",
+                "pt": "Um programa de computador estuda o movimento."
+              },
+              {
+                "en": "The method is fast and cheap.",
+                "pt": "O método é rápido e barato."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "researchers",
-              "pt": "pesquisadores",
-              "example": "The researchers study plants."
+              "word": "tool",
+              "pt": "ferramenta",
+              "example": "This tool is for the garden."
             },
             {
-              "word": "diseases",
-              "pt": "doenças",
-              "example": "Some diseases are common."
-            },
-            {
-              "word": "amount",
-              "pt": "quantidade",
-              "example": "I need a small amount of water."
+              "word": "accurate",
+              "pt": "precisa",
+              "example": "The clock is very accurate."
             },
             {
               "word": "tiny",
               "pt": "minúsculas",
-              "example": "The insects are tiny."
-            },
-            {
-              "word": "signs",
-              "pt": "sinais",
-              "example": "There are signs of rain."
-            }
-          ],
-          "questions": [
-            {
-              "question": "Who made a new test?",
-              "options": [
-                "Researchers",
-                "Doctors",
-                "Patients"
-              ],
-              "answer": 0,
-              "explanation_pt": "O texto diz que pesquisadores fizeram um novo teste."
-            },
-            {
-              "question": "What does the test find?",
-              "options": [
-                "Four diseases",
-                "Three diseases",
-                "Five diseases"
-              ],
-              "answer": 0,
-              "explanation_pt": "O texto diz que o teste encontra quatro doenças diferentes."
-            },
-            {
-              "question": "How much blood does it use?",
-              "options": [
-                "No blood",
-                "A lot of blood",
-                "A small amount"
-              ],
-              "answer": 2,
-              "explanation_pt": "O texto diz que o teste usa uma pequena quantidade de sangue."
-            }
-          ]
-        },
-        "A2": {
-          "title": "New blood test finds four diseases",
-          "title_pt": "Novo exame de sangue encontra quatro doenças",
-          "paragraphs": [
-            [
-              {
-                "en": "Researchers at the University of Notre Dame created a new technology.",
-                "pt": "Pesquisadores da Universidade de Notre Dame criaram uma nova tecnologia."
-              },
-              {
-                "en": "This platform can find four different diseases in one hour.",
-                "pt": "Esta plataforma pode encontrar quatro doenças diferentes em uma hora."
-              },
-              {
-                "en": "The test looks for cancer and Alzheimer’s disease in blood.",
-                "pt": "O teste procura por câncer e doença de Alzheimer no sangue."
-              },
-              {
-                "en": "The team used small blood samples from many different people.",
-                "pt": "A equipe usou pequenas amostras de sangue de muitas pessoas diferentes."
-              }
-            ],
-            [
-              {
-                "en": "The technology detects tiny particles called exosomes in the blood.",
-                "pt": "A tecnologia detecta partículas minúsculas chamadas exossomos no sangue."
-              },
-              {
-                "en": "Exosomes carry proteins that show signs of a disease early.",
-                "pt": "Exossomos carregam proteínas que mostram sinais de uma doença cedo."
-              },
-              {
-                "en": "The lab made special spheres with antibodies and bright lights.",
-                "pt": "O laboratório fez esferas especiais com anticorpos e luzes brilhantes."
-              },
-              {
-                "en": "These spheres lock onto the proteins when they find them.",
-                "pt": "Essas esferas se prendem às proteínas quando as encontram."
-              }
-            ],
-            [
-              {
-                "en": "A computer program watches the movement of these small spheres.",
-                "pt": "Um programa de computador observa o movimento dessas pequenas esferas."
-              },
-              {
-                "en": "The program tells the researchers if a disease is present.",
-                "pt": "O programa diz aos pesquisadores se uma doença está presente."
-              },
-              {
-                "en": "The test is very accurate and it is also very fast.",
-                "pt": "O teste é muito preciso e também é muito rápido."
-              },
-              {
-                "en": "Professor Chang says this helps patients have a better chance.",
-                "pt": "O professor Chang diz que isso ajuda os pacientes a terem uma chance melhor."
-              }
-            ]
-          ],
-          "vocabulary": [
-            {
-              "word": "samples",
-              "pt": "amostras",
-              "example": "The doctor took three blood samples."
+              "example": "The baby has tiny hands."
             },
             {
               "word": "spheres",
               "pt": "esferas",
-              "example": "The children played with small spheres."
+              "example": "The planets are spheres."
             },
             {
-              "word": "antibodies",
-              "pt": "anticorpos",
-              "example": "The body makes antibodies to fight germs."
-            },
-            {
-              "word": "accurate",
-              "pt": "preciso",
-              "example": "The new clock is very accurate."
+              "word": "glows",
+              "pt": "brilha",
+              "example": "The moon glows at night."
             }
           ],
           "questions": [
             {
-              "question": "Who created the new technology?",
+              "question": "Who made the new tool?",
               "options": [
-                "Doctors",
-                "Patients",
-                "Researchers"
+                "Hsueh-Chia Chang and his team",
+                "A big hospital",
+                "A computer program"
               ],
-              "answer": 2,
-              "explanation_pt": "O texto diz que pesquisadores criaram a tecnologia."
+              "answer": 0,
+              "explanation_pt": "O texto diz que Hsueh-Chia Chang e sua equipe fizeram a ferramenta."
             },
             {
-              "question": "What can the platform find in one hour?",
+              "question": "What does the tool find in the blood?",
               "options": [
-                "Three diseases",
-                "Four diseases",
-                "Five diseases"
+                "tiny pieces",
+                "large cells",
+                "red liquids"
               ],
-              "answer": 1,
-              "explanation_pt": "O texto diz que a plataforma pode encontrar quatro doenças em uma hora."
+              "answer": 0,
+              "explanation_pt": "O texto diz que a ferramenta identifica pequenas partículas no sangue."
             },
             {
-              "question": "How does the technology detect diseases?",
+              "question": "How do researchers look at the blood?",
               "options": [
-                "By looking for vitamins",
-                "By looking for cells",
-                "By looking for exosomes"
+                "with a computer",
+                "with a camera",
+                "with a microscope"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que a tecnologia detecta partículas chamadas exossomos."
+              "explanation_pt": "O texto diz que eles analisam o sangue com um microscópio."
             }
           ]
         },
-        "B1": {
-          "title": "New blood test detects four deadly diseases",
-          "title_pt": "Novo exame de sangue detecta quatro doenças fatais",
+        "A2": {
+          "title": "New technology finds four deadly diseases fast",
+          "title_pt": "Nova tecnologia identifica quatro doenças fatais rapidamente",
           "paragraphs": [
             [
               {
-                "en": "A new diagnostic platform can identify four different diseases using only a small blood sample.",
-                "pt": "Uma nova plataforma de diagnóstico pode identificar quatro doenças diferentes usando apenas uma pequena amostra de sangue."
+                "en": "A new tool finds four deadly diseases with a little blood in one hour.",
+                "pt": "Uma nova ferramenta identifica quatro doenças fatais usando pouco sangue em uma hora."
               },
               {
-                "en": "The technology was developed by a team of researchers at the University of Notre Dame.",
-                "pt": "A tecnologia foi desenvolvida por uma equipe de pesquisadores na Universidade de Notre Dame."
+                "en": "Hsueh-Chia Chang and his team at Notre Dame made this technology.",
+                "pt": "Hsueh-Chia Chang e sua equipe na Notre Dame desenvolveram essa tecnologia."
               },
               {
-                "en": "This platform can screen for colorectal cancer, glioblastoma, pancreatic cancer, and Alzheimer’s disease.",
-                "pt": "Esta plataforma pode fazer a triagem de câncer colorretal, glioblastoma, câncer de pâncreas e doença de Alzheimer."
+                "en": "The researchers say the tool is 90 to 99% accurate.",
+                "pt": "Os pesquisadores afirmam que a ferramenta tem precisão de 90 a 99%."
+              },
+              {
+                "en": "Chang said early testing could help patients survive more often.",
+                "pt": "Chang disse que testes precoces podem ajudar pacientes a sobreviverem com mais frequência."
               }
             ],
             [
               {
-                "en": "The researchers tested the platform using 87 plasma samples from healthy people and sick patients.",
-                "pt": "Os pesquisadores testaram a plataforma usando 87 amostras de plasma de pessoas saudáveis e pacientes doentes."
+                "en": "The tool finds exosomes, which are tiny pieces in the blood.",
+                "pt": "A ferramenta identifica exossomos, que são minúsculas partículas no sangue."
               },
               {
-                "en": "The results showed that the platform was 90 to 99% accurate for each disease type.",
-                "pt": "Os resultados mostraram que a plataforma teve entre 90% e 99% de precisão para cada tipo de doença."
+                "en": "The lab made tiny spheres called immunojanus particles.",
+                "pt": "O laboratório criou pequenas esferas chamadas partículas immunojanus."
               },
               {
-                "en": "The system works by detecting exosomes, which are tiny particles found in the human blood.",
-                "pt": "O sistema funciona detectando exossomos, que são pequenas partículas encontradas no sangue humano."
+                "en": "One half has antibodies and the other half glows.",
+                "pt": "Uma metade possui anticorpos e a outra metade brilha."
               },
               {
-                "en": "These particles carry proteins that can provide an early indication of a serious medical condition.",
-                "pt": "Essas partículas carregam proteínas que podem fornecer uma indicação precoce de uma condição médica grave."
+                "en": "The antibodies lock onto proteins on the exosomes.",
+                "pt": "Os anticorpos se fixam a proteínas nos exossomos."
               }
             ],
             [
               {
-                "en": "The team created immunojanus particles, which are tiny spheres with two different halves.",
-                "pt": "A equipe criou partículas immunojanus, que são pequenas esferas com duas metades diferentes."
+                "en": "The team looks at the blood with a microscope.",
+                "pt": "A equipe analisa o sangue com um microscópio."
               },
               {
-                "en": "One half has antibodies and the other half is fluorescent to signal the presence of disease.",
-                "pt": "Uma metade possui anticorpos e a outra metade é fluorescente para sinalizar a presença da doença."
+                "en": "The glowing half shows researchers if markers are present.",
+                "pt": "A parte que brilha mostra aos pesquisadores se há marcadores presentes."
               },
               {
-                "en": "The blood is mixed with these particles for 10 to 60 minutes before the analysis.",
-                "pt": "O sangue é misturado com essas partículas por 10 a 60 minutos antes da análise."
+                "en": "The lab made a computer program to study the movement of particles.",
+                "pt": "O laboratório desenvolveu um programa de computador para estudar o movimento das partículas."
               },
               {
-                "en": "A computer program analyzes the random movement of the particles to find disease markers.",
-                "pt": "Um programa de computador analisa o movimento aleatório das partículas para encontrar marcadores de doenças."
-              }
-            ],
-            [
-              {
-                "en": "Professor Hsueh-Chia Chang says that early screening may help patients have a better chance.",
-                "pt": "O professor Hsueh-Chia Chang diz que a triagem precoce pode ajudar os pacientes a terem uma chance melhor."
-              },
-              {
-                "en": "The researchers designed this method to be both very fast and low-cost for medical use.",
-                "pt": "Os pesquisadores projetaram este método para ser tanto muito rápido quanto de baixo custo para uso médico."
-              },
-              {
-                "en": "The study was funded by the National Institutes of Health and published in a medical journal.",
-                "pt": "O estudo foi financiado pelos Institutos Nacionais de Saúde e publicado em um periódico médico."
+                "en": "The researchers say the method is fast and cheap.",
+                "pt": "Os pesquisadores afirmam que o método é rápido e barato."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "screen",
-              "pt": "rastrear",
-              "example": "Doctors screen patients for viruses."
+              "word": "deadly",
+              "pt": "fatais",
+              "example": "Smoking can be deadly."
             },
             {
-              "word": "accurate",
-              "pt": "preciso",
-              "example": "The new clock is very accurate."
+              "word": "survive",
+              "pt": "sobreviverem",
+              "example": "Animals need food to survive."
             },
             {
-              "word": "markers",
-              "pt": "marcadores",
-              "example": "The test looks for disease markers."
+              "word": "tiny",
+              "pt": "minúsculas",
+              "example": "The ant is a tiny insect."
+            },
+            {
+              "word": "glows",
+              "pt": "brilha",
+              "example": "The moon glows at night."
+            },
+            {
+              "word": "lock onto",
+              "pt": "se fixam",
+              "example": "The key must lock onto the door."
             }
           ],
           "questions": [
             {
-              "question": "What can the new platform identify?",
+              "question": "What does the new tool find?",
               "options": [
-                "Three common colds",
-                "Five different viruses",
+                "Four new medicines",
+                "Four small animals",
                 "Four deadly diseases"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que a plataforma pode identificar quatro doenças mortais."
+              "explanation_pt": "A ferramenta identifica quatro doenças fatais."
             },
             {
-              "question": "Who developed the technology?",
+              "question": "How accurate is the tool?",
               "options": [
-                "A team of researchers",
-                "A large company",
-                "A group of doctors"
-              ],
-              "answer": 0,
-              "explanation_pt": "O texto diz que a tecnologia foi desenvolvida por uma equipe de pesquisadores."
-            },
-            {
-              "question": "How accurate was the platform?",
-              "options": [
-                "95 to 100%",
+                "70 to 80%",
                 "90 to 99%",
-                "70 to 80%"
+                "80 to 90%"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que a plataforma foi de 90 a 99% precisa."
+              "explanation_pt": "Os pesquisadores dizem que a ferramenta tem precisão de 90 a 99%."
+            },
+            {
+              "question": "What are exosomes?",
+              "options": [
+                "Large pieces of skin",
+                "Small pieces of bone",
+                "Tiny pieces in the blood"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que exossomos são minúsculas partículas no sangue."
+            }
+          ]
+        },
+        "B1": {
+          "title": "New technology can find four deadly diseases quickly",
+          "title_pt": "Nova tecnologia pode identificar quatro doenças fatais rapidamente",
+          "paragraphs": [
+            [
+              {
+                "en": "A new platform can find four deadly diseases, like cancer and Alzheimer's, using very little blood in one hour.",
+                "pt": "Uma nova plataforma pode identificar quatro doenças fatais, como câncer e Alzheimer, usando pouquíssimo sangue em apenas uma hora."
+              },
+              {
+                "en": "Researchers at the University of Notre Dame, led by Hsueh-Chia Chang, developed this technology.",
+                "pt": "Pesquisadores da Universidade de Notre Dame, liderados por Hsueh-Chia Chang, desenvolveram essa tecnologia."
+              },
+              {
+                "en": "The researchers say this platform is between 90 and 99% accurate at finding each disease.",
+                "pt": "Os pesquisadores afirmam que essa plataforma tem precisão entre 90% e 99% na identificação de cada doença."
+              },
+              {
+                "en": "Chang says that finding these diseases early can help patients survive longer.",
+                "pt": "Chang afirma que detectar essas doenças precocemente pode ajudar os pacientes a viverem por mais tempo."
+              }
+            ],
+            [
+              {
+                "en": "The platform works by finding exosomes, which are tiny pieces in the blood that carry disease proteins.",
+                "pt": "A plataforma funciona identificando exossomos, que são minúsculas partículas no sangue que carregam proteínas de doenças."
+              },
+              {
+                "en": "The Chang Lab created immunojanus particles, which are tiny spheres with two different halves.",
+                "pt": "O Laboratório Chang criou partículas de imunojânus, que são esferas minúsculas com duas metades diferentes."
+              },
+              {
+                "en": "One half of the particle has antibodies, and the other half is fluorescent, meaning it glows.",
+                "pt": "Uma metade da partícula possui anticorpos, e a outra metade é fluorescente, o que significa que ela brilha."
+              },
+              {
+                "en": "The antibodies on the particles lock onto specific proteins on the surface of the exosomes.",
+                "pt": "Os anticorpos nas partículas se fixam a proteínas específicas na superfície dos exossomos."
+              }
+            ],
+            [
+              {
+                "en": "Researchers then look at the blood mixture using a microscope.",
+                "pt": "Os pesquisadores então analisam a mistura sanguínea usando um microscópio."
+              },
+              {
+                "en": "The glowing half is important because it signals to researchers when disease markers are there.",
+                "pt": "A metade que brilha é importante porque sinaliza aos pesquisadores quando os marcadores de doenças estão presentes."
+              },
+              {
+                "en": "Chang and his lab made a computer program to study particle movement to find disease markers.",
+                "pt": "Chang e seu laboratório criaram um programa de computador para estudar o movimento das partículas a fim de encontrar marcadores de doenças."
+              },
+              {
+                "en": "The researchers say this method is fast and does not cost much money.",
+                "pt": "Os pesquisadores afirmam que esse método é rápido e de baixo custo."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "deadly",
+              "pt": "fatais",
+              "example": "Smoking can be deadly for your health."
+            },
+            {
+              "word": "survive",
+              "pt": "viver",
+              "example": "Some animals can survive without water."
+            },
+            {
+              "word": "tiny",
+              "pt": "minúsculas",
+              "example": "The baby has tiny hands."
+            },
+            {
+              "word": "glows",
+              "pt": "brilha",
+              "example": "The moon glows in the dark."
+            },
+            {
+              "word": "lock onto",
+              "pt": "se fixam",
+              "example": "The key must lock onto the mechanism."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What can the new platform find?",
+              "options": [
+                "Many different viruses",
+                "Small blood cells",
+                "Four deadly diseases"
+              ],
+              "answer": 2,
+              "explanation_pt": "A plataforma pode identificar quatro doenças fatais."
+            },
+            {
+              "question": "How accurate is this technology?",
+              "options": [
+                "Between 90 and 99%",
+                "Between 80 and 85%",
+                "Between 50 and 70%"
+              ],
+              "answer": 0,
+              "explanation_pt": "A tecnologia tem precisão entre 90% e 99%."
+            },
+            {
+              "question": "What are exosomes?",
+              "options": [
+                "Small pieces of bone",
+                "Tiny pieces in the blood",
+                "Large cells in the body"
+              ],
+              "answer": 1,
+              "explanation_pt": "Exossomos são minúsculas partículas no sangue."
             }
           ]
         }
@@ -729,340 +755,357 @@
         "license": "uso livre com crédito",
         "license_url": "https://blogs.loc.gov/?p=2"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "A poet wins a big prize",
-          "title_pt": "Um poeta ganha um grande prêmio",
+          "title": "Yusef Komunyakaa wins a poetry prize",
+          "title_pt": "Yusef Komunyakaa vence um prêmio de poesia",
           "paragraphs": [
             [
               {
-                "en": "Yusef Komunyakaa is a famous American poet.",
-                "pt": "Yusef Komunyakaa é um famoso poeta americano."
+                "en": "Yusef Komunyakaa won a poetry prize.",
+                "pt": "Yusef Komunyakaa ganhou um prêmio de poesia."
               },
               {
-                "en": "The Library of Congress gives him the award.",
-                "pt": "A Biblioteca do Congresso lhe dá o prêmio."
+                "en": "The prize gives $10,000 every two years.",
+                "pt": "O prêmio concede US$ 10.000 a cada dois anos."
               },
               {
-                "en": "He writes poems about his life and war.",
-                "pt": "Ele escreve poemas sobre sua vida e guerra."
+                "en": "The prize started in 1990.",
+                "pt": "O prêmio começou em 1990."
+              },
+              {
+                "en": "He won the Pulitzer Prize in 1994.",
+                "pt": "Ele ganhou o Prêmio Pulitzer em 1994."
               }
             ],
             [
               {
-                "en": "He talks to a big crowd at the library.",
-                "pt": "Ele fala para uma grande multidão na biblioteca."
+                "en": "His poems are about his childhood and war.",
+                "pt": "Seus poemas são sobre sua infância e a guerra."
               },
               {
-                "en": "He reads a poem about a tree and a bullet.",
-                "pt": "Ele lê um poema sobre uma árvore e uma bala."
+                "en": "He went to Vietnam in 1969.",
+                "pt": "Ele foi para o Vietnã em 1969."
               },
               {
-                "en": "The committee likes his beautiful and sad words.",
-                "pt": "O comitê gosta de suas palavras bonitas e tristes."
+                "en": "His 1988 book was about Vietnam.",
+                "pt": "Seu livro de 1988 foi sobre o Vietnã."
               },
               {
-                "en": "He also works as a teacher at many schools.",
-                "pt": "Ele também trabalha como professor em muitas escolas."
+                "en": "He taught at many universities.",
+                "pt": "Ele lecionou em várias universidades."
+              }
+            ],
+            [
+              {
+                "en": "A committee says he is a great poet.",
+                "pt": "Um comitê afirma que ele é um grande poeta."
               },
               {
-                "en": "He is a very important man in American poetry.",
-                "pt": "Ele é um homem muito importante na poesia americana."
+                "en": "The committee says his work is beautiful.",
+                "pt": "O comitê diz que sua obra é bela."
+              },
+              {
+                "en": "He talked with Dante Micheaux.",
+                "pt": "Ele conversou com Dante Micheaux."
+              },
+              {
+                "en": "He sat down and read a poem.",
+                "pt": "Ele se sentou e leu um poema."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "award",
+              "word": "prize",
               "pt": "prêmio",
-              "example": "He won a gold award."
+              "example": "He won a prize for the game."
             },
             {
-              "word": "crowd",
-              "pt": "multidão",
-              "example": "The crowd is very big."
+              "word": "every",
+              "pt": "a cada",
+              "example": "I drink water every day."
             },
             {
-              "word": "bullet",
-              "pt": "bala",
-              "example": "The bullet is small."
+              "word": "childhood",
+              "pt": "infância",
+              "example": "His childhood was very happy."
             },
             {
-              "word": "beautiful",
-              "pt": "bonito",
-              "example": "The flower is beautiful."
+              "word": "war",
+              "pt": "guerra",
+              "example": "The war was very long."
             },
             {
-              "word": "poetry",
-              "pt": "poesia",
-              "example": "I love American poetry."
+              "word": "taught",
+              "pt": "lecionou",
+              "example": "She taught English at school."
             }
           ],
           "questions": [
             {
-              "question": "Who is Yusef Komunyakaa?",
+              "question": "How much money does the prize give?",
               "options": [
-                "A famous teacher",
-                "A famous American poet",
-                "A famous soldier"
+                "$1,000",
+                "$10,000",
+                "$10,000,000"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que Yusef Komunyakaa é um famoso poeta americano."
+              "explanation_pt": "O texto diz que o prêmio concede US$ 10.000."
             },
             {
-              "question": "What does the Library of Congress give him?",
+              "question": "When did he win the Pulitzer Prize?",
               "options": [
-                "The award",
-                "A new book",
-                "A big school"
+                "In 1994",
+                "In 1990",
+                "In 1988"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que a Biblioteca do Congresso dá a ele o prêmio."
+              "explanation_pt": "O texto diz que ele ganhou o Prêmio Pulitzer em 1994."
             },
             {
-              "question": "What does he talk about at the library?",
+              "question": "What are his poems about?",
               "options": [
-                "A big crowd",
-                "A new tree",
-                "A small group"
+                "Childhood and war",
+                "Music and art",
+                "Nature and love"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que ele fala para uma grande multidão na biblioteca."
+              "explanation_pt": "O texto diz que seus poemas são sobre sua infância e a guerra."
             }
           ]
         },
         "A2": {
           "title": "Yusef Komunyakaa wins a big poetry prize",
-          "title_pt": "Yusef Komunyakaa ganha um grande prêmio de poesia",
+          "title_pt": "Yusef Komunyakaa vence um grande prêmio de poesia",
           "paragraphs": [
             [
               {
-                "en": "Yusef Komunyakaa received a special prize for his poetry.",
-                "pt": "Yusef Komunyakaa recebeu um prêmio especial por sua poesia."
+                "en": "Yusef Komunyakaa won a poetry prize for his work over fifty years.",
+                "pt": "Yusef Komunyakaa venceu um prêmio de poesia por sua obra ao longo de cinquenta anos."
               },
               {
-                "en": "The Library of Congress gave him this award last week.",
-                "pt": "A Biblioteca do Congresso deu a ele este prêmio na semana passada."
+                "en": "The prize gives $10,000 every two years.",
+                "pt": "O prêmio concede US$ 10.000 a cada dois anos."
               },
               {
-                "en": "He won the prize for his long life of work.",
-                "pt": "Ele ganhou o prêmio por sua longa vida de trabalho."
+                "en": "The prize started in 1990.",
+                "pt": "O prêmio começou em 1990."
+              },
+              {
+                "en": "He won the Pulitzer Prize in 1994 and other prizes.",
+                "pt": "Ele venceu o Prêmio Pulitzer em 1994 e outros prêmios."
               }
             ],
             [
               {
-                "en": "The poet spoke and read poems at the event.",
-                "pt": "O poeta falou e leu poemas no evento."
+                "en": "His poems are about his childhood and the Vietnam War.",
+                "pt": "Seus poemas são sobre sua infância e a Guerra do Vietnã."
               },
               {
-                "en": "He wrote about his childhood and the Vietnam War.",
-                "pt": "Ele escreveu sobre sua infância e a Guerra do Vietnã."
+                "en": "He went to Vietnam in 1969 and wrote for a newspaper.",
+                "pt": "Ele foi para o Vietnã em 1969 e escreveu para um jornal."
               },
               {
-                "en": "His books have many different styles and beautiful words.",
-                "pt": "Seus livros têm muitos estilos diferentes e palavras bonitas."
+                "en": "His famous book in 1988 was about Vietnam.",
+                "pt": "Seu livro de sucesso em 1988 era sobre o Vietnã."
               },
               {
-                "en": "He also worked as a professor at many universities.",
-                "pt": "Ele também trabalhou como professor em muitas universidades."
+                "en": "He was a professor at Princeton and New York University.",
+                "pt": "Ele foi professor em Princeton e na New York University."
               }
             ],
             [
               {
-                "en": "The prize money is ten thousand dollars for the poet.",
-                "pt": "O dinheiro do prêmio é de dez mil dólares para o poeta."
+                "en": "A committee says he is an influential poet.",
+                "pt": "Um comitê afirma que ele é um poeta influente."
               },
               {
-                "en": "The family of Rebekah Johnson Bobbitt created this prize.",
-                "pt": "A família de Rebekah Johnson Bobbitt criou este prêmio."
+                "en": "The committee said his work had a kaleidoscopic beauty.",
+                "pt": "O comitê disse que sua obra possuía uma beleza caleidoscópica."
               },
               {
-                "en": "They started the award in 1990 for American poets.",
-                "pt": "Eles começaram o prêmio em 1990 para poetas americanos."
+                "en": "He talked on stage with Dante Micheaux.",
+                "pt": "Ele conversou no palco com Dante Micheaux."
               },
               {
-                "en": "A committee chose him because his work is very influential.",
-                "pt": "Um comitê o escolheu porque seu trabalho é muito influente."
+                "en": "He sat down, read the poem's title, and talked to the crowd.",
+                "pt": "Ele se sentou, leu o título do poema e falou com o público."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "poetry",
-              "pt": "poesia",
-              "example": "I love reading poetry in the morning."
+              "word": "prize",
+              "pt": "prêmio",
+              "example": "He won a prize for his singing."
             },
             {
-              "word": "award",
-              "pt": "prêmio",
-              "example": "She received an award for her art."
+              "word": "every",
+              "pt": "a cada",
+              "example": "I go to the gym every day."
             },
             {
               "word": "childhood",
               "pt": "infância",
-              "example": "He has many photos of his childhood."
+              "example": "She has happy childhood memories."
             },
             {
-              "word": "styles",
-              "pt": "estilos",
-              "example": "The house has many different styles."
+              "word": "newspaper",
+              "pt": "jornal",
+              "example": "My father reads the newspaper."
             },
             {
-              "word": "money",
-              "pt": "dinheiro",
-              "example": "He needs some money for the bus."
+              "word": "famous",
+              "pt": "de sucesso",
+              "example": "This is a famous movie."
             }
           ],
           "questions": [
             {
-              "question": "Who received a special prize?",
+              "question": "How much money does the prize give?",
               "options": [
-                "A committee",
-                "Rebekah Johnson",
-                "Yusef Komunyakaa"
+                "$10,000,000",
+                "$1,000",
+                "$10,000"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que Yusef Komunyakaa recebeu um prêmio especial."
+              "explanation_pt": "O texto diz que o prêmio concede US$ 10.000."
             },
             {
-              "question": "When did he receive the award?",
+              "question": "When did he win the Pulitzer Prize?",
               "options": [
-                "Last week",
-                "Last month",
+                "In 1994",
+                "In 1988",
                 "In 1990"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que ele recebeu o prêmio na semana passada."
+              "explanation_pt": "O texto diz que ele venceu o Prêmio Pulitzer em 1994."
             },
             {
-              "question": "What did he write about?",
+              "question": "What are his poems about?",
               "options": [
-                "His books",
+                "Music and his job",
                 "Childhood and the Vietnam War",
-                "His family"
+                "Nature and his family"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que ele escreveu sobre sua infância e a Guerra do Vietnã."
+              "explanation_pt": "O texto diz que seus poemas são sobre sua infância e a Guerra do Vietnã."
             }
           ]
         },
         "B1": {
-          "title": "Yusef Komunyakaa receives a national poetry prize",
-          "title_pt": "Yusef Komunyakaa recebe um prêmio nacional de poesia",
+          "title": "Yusef Komunyakaa wins the 2026 Bobbitt Prize for Poetry",
+          "title_pt": "Yusef Komunyakaa vence o Prêmio Bobbitt de Poesia de 2026",
           "paragraphs": [
             [
               {
-                "en": "Yusef Komunyakaa received the 2026 Rebekah Johnson Bobbitt National Prize for Poetry.",
-                "pt": "Yusef Komunyakaa recebeu o Prêmio Nacional de Poesia Rebekah Johnson Bobbitt de 2026."
+                "en": "Yusef Komunyakaa received the 2026 Rebekah Johnson Bobbitt National Prize for Poetry for his work over fifty years.",
+                "pt": "Yusef Komunyakaa recebeu o Prêmio Nacional de Poesia Rebekah Johnson Bobbitt de 2026 por sua obra ao longo de cinquenta anos."
               },
               {
-                "en": "The award was given for his lifetime of work over the past fifty years.",
-                "pt": "O prêmio foi concedido por sua obra de uma vida ao longo dos últimos cinquenta anos."
+                "en": "The Bobbitt Prize is given every two years with $10,000, and it was created by Rebekah Johnson Bobbitt's family.",
+                "pt": "O Prêmio Bobbitt é concedido a cada dois anos no valor de US$ 10.000 e foi criado pela família de Rebekah Johnson Bobbitt."
               },
               {
-                "en": "The event took place at the Library of Congress in the Jefferson Building.",
-                "pt": "O evento ocorreu na Biblioteca do Congresso no Edifício Jefferson."
+                "en": "This prize was first given to a poet in 1990.",
+                "pt": "Este prêmio foi concedido pela primeira vez a um poeta em 1990."
               },
               {
-                "en": "Komunyakaa read several poems and spoke on stage with fellow poet Dante Micheaux.",
-                "pt": "Komunyakaa leu vários poemas e falou no palco com o colega poeta Dante Micheaux."
+                "en": "He won the 1994 Pulitzer Prize for Poetry and many other important awards in his field.",
+                "pt": "Ele venceu o Prêmio Pulitzer de Poesia em 1994 e muitos outros prêmios importantes em sua área."
               }
             ],
             [
               {
-                "en": "His books often focus on his childhood in the South during the segregation.",
-                "pt": "Seus livros frequentemente focam em sua infância no Sul durante a segregação."
+                "en": "His poems often focus on his childhood in the South during segregation, which is a time of racial separation.",
+                "pt": "Seus poemas frequentemente focam em sua infância no Sul durante a segregação, um período de separação racial."
               },
               {
-                "en": "He also wrote about his personal experiences while serving in the Vietnam War.",
-                "pt": "Ele também escreveu sobre suas experiências pessoais enquanto servia na Guerra do Vietnã."
+                "en": "He went to Vietnam in 1969, where he wrote for a military newspaper and earned a Bronze Star.",
+                "pt": "Ele foi para o Vietnã em 1969, onde escreveu para um jornal militar e recebeu uma Estrela de Bronze."
               },
               {
-                "en": "The committee praised his work for its deep attention to jazz and rhythm.",
-                "pt": "O comitê elogiou seu trabalho pela profunda atenção ao jazz e ao ritmo."
+                "en": "His breakout work, which means the work that made him famous, was \"Dien Cai Dau\" from 1988.",
+                "pt": "Seu trabalho de maior sucesso, ou seja, a obra que o tornou famoso, foi 'Dien Cai Dau', de 1988."
               },
               {
-                "en": "The committee said his writing shows a unique beauty in violent historical corners.",
-                "pt": "O comitê disse que sua escrita mostra uma beleza única em cantos históricos violentos."
+                "en": "He was also a professor at universities like Princeton and New York University, in addition to his poetry.",
+                "pt": "Além de sua poesia, ele também foi professor em universidades como Princeton e a Universidade de Nova York."
               }
             ],
             [
               {
-                "en": "The prize was created by the family of Rebekah Johnson Bobbitt.",
-                "pt": "O prêmio foi criado pela família de Rebekah Johnson Bobbitt."
+                "en": "A committee says that Komunyakaa is an influential poet because his work uses jazz and rhythm.",
+                "pt": "Um comitê afirma que Komunyakaa é um poeta influente porque sua obra utiliza jazz e ritmo."
               },
               {
-                "en": "It is given every other year to an American poet for major achievements.",
-                "pt": "Ele é concedido a cada dois anos a um poeta americano por grandes conquistas."
+                "en": "The committee wrote that his work shows history with a beautiful and colorful, or kaleidoscopic, style.",
+                "pt": "O comitê escreveu que seu trabalho retrata a história com um estilo belo e colorido, ou caleidoscópico."
               },
               {
-                "en": "Komunyakaa has also won the Pulitzer Prize for Poetry in 1994.",
-                "pt": "Komunyakaa também ganhou o Prêmio Pulitzer de Poesia em 1994."
+                "en": "He also talked on stage with another poet named Dante Micheaux.",
+                "pt": "Ele também participou de um debate no palco com outro poeta chamado Dante Micheaux."
               },
               {
-                "en": "He has had a distinguished career as a professor and a chancellor.",
-                "pt": "Ele teve uma carreira distinta como professor e chanceler."
+                "en": "When he sat before the audience, he read the title and talked to the crowd before he started.",
+                "pt": "Ao sentar-se diante do público, ele leu o título e falou com a plateia antes de começar."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "lifetime",
-              "pt": "carreira inteira",
-              "example": "She dedicated her lifetime to music."
+              "word": "over",
+              "pt": "ao longo de",
+              "example": "He worked there for over ten years."
             },
             {
-              "word": "fellow",
-              "pt": "colega",
-              "example": "He spoke with a fellow student."
+              "word": "earned",
+              "pt": "recebeu",
+              "example": "She earned a medal for her bravery."
             },
             {
-              "word": "praised",
-              "pt": "elogiou",
-              "example": "The teacher praised my essay."
+              "word": "breakout",
+              "pt": "de maior sucesso",
+              "example": "The singer had a breakout hit last year."
             },
             {
-              "word": "corners",
-              "pt": "ângulos",
-              "example": "The room has many dark corners."
-            },
-            {
-              "word": "achievements",
-              "pt": "conquistas",
-              "example": "She won many awards for her achievements."
+              "word": "rhythm",
+              "pt": "ritmo",
+              "example": "The music has a very fast rhythm."
             }
           ],
           "questions": [
             {
-              "question": "What award did Yusef Komunyakaa receive?",
+              "question": "Why did Yusef Komunyakaa receive the Bobbitt Prize?",
               "options": [
-                "Lifetime Achievement Award",
-                "National Prize for Poetry",
-                "Pulitzer Prize"
+                "For his teaching career",
+                "For his work over fifty years",
+                "For his military service"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que ele recebeu o National Prize for Poetry."
+              "explanation_pt": "O texto diz que ele recebeu o prêmio por sua obra ao longo de cinquenta anos."
             },
             {
-              "question": "Where did the event take place?",
+              "question": "What did he do in Vietnam in 1969?",
               "options": [
-                "Library of Congress",
-                "Jefferson Building",
-                "Southern Library"
+                "Wrote for a military newspaper",
+                "Taught at a university",
+                "Won a poetry prize"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que o evento ocorreu na Library of Congress."
+              "explanation_pt": "O texto afirma que ele escreveu para um jornal militar no Vietnã."
             },
             {
-              "question": "What did the committee praise his work for?",
+              "question": "What was his breakout work?",
               "options": [
-                "violent stories",
-                "attention to jazz and rhythm",
-                "historical facts"
+                "The Pulitzer Prize",
+                "Dien Cai Dau",
+                "The Bobbitt Prize"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que o comitê elogiou sua atenção ao jazz e ao ritmo."
+              "explanation_pt": "O texto identifica 'Dien Cai Dau' como o trabalho que o tornou famoso."
             }
           ]
         }
