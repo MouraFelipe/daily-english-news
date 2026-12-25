@@ -13,349 +13,353 @@
         "license": "CC BY 3.0",
         "license_url": "https://creativecommons.org/licenses/by/3.0/"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "Volunteers put Nigeria on the internet",
-          "title_pt": "Voluntários colocam a Nigéria na internet",
+          "title": "Volunteers help Nigeria online",
+          "title_pt": "Voluntários ajudam a Nigéria no ambiente digital",
           "paragraphs": [
             [
               {
-                "en": "Nigeria is not visible on the internet.",
-                "pt": "A Nigéria não é visível na internet."
+                "en": "Volunteers help with Wikipedia content.",
+                "pt": "Voluntários auxiliam com o conteúdo da Wikipédia."
               },
               {
-                "en": "Volunteers want to change this now.",
-                "pt": "Voluntários querem mudar isso agora."
+                "en": "They want Nigeria on the internet.",
+                "pt": "Eles querem dar mais visibilidade à Nigéria na internet."
               },
               {
-                "en": "They work for Wikipedia and Wikimedia Commons.",
-                "pt": "Eles trabalham para a Wikipedia e o Wikimedia Commons."
+                "en": "It is hard to find free photos.",
+                "pt": "É difícil encontrar fotos gratuitas."
+              },
+              {
+                "en": "A leader spoke about tourism sites.",
+                "pt": "Um líder falou sobre locais turísticos."
               }
             ],
             [
               {
-                "en": "The Wikimedia User Group Nigeria helps people.",
-                "pt": "O Grupo de Usuários Wikimedia Nigéria ajuda as pessoas."
+                "en": "They save culture and sites online.",
+                "pt": "Eles preservam a cultura e os locais de patrimônio online."
               },
               {
-                "en": "They take photos of many places.",
-                "pt": "Eles tiram fotos de muitos lugares."
+                "en": "The plan has contests and plaques.",
+                "pt": "O plano inclui concursos e placas."
               },
               {
-                "en": "People can use these photos for free.",
-                "pt": "As pessoas podem usar essas fotos de graça."
+                "en": "Journalists can win prizes for writing.",
+                "pt": "Jornalistas podem ganhar prêmios por escrever."
               },
               {
-                "en": "The group works with the Lagos government.",
-                "pt": "O grupo trabalha com o governo de Lagos."
-              },
-              {
-                "en": "They want to show Nigerian culture online.",
-                "pt": "Eles querem mostrar a cultura nigeriana online."
+                "en": "The community joined a contest in March.",
+                "pt": "A comunidade participou de um concurso em março."
               }
             ],
             [
               {
-                "en": "Volunteers also help people in Abuja.",
-                "pt": "Voluntários também ajudam pessoas em Abuja."
+                "en": "They had training on March 13.",
+                "pt": "Eles realizaram um treinamento em 13 de março."
               },
               {
-                "en": "They teach people to upload new photos.",
-                "pt": "Eles ensinam as pessoas a enviar novas fotos."
+                "en": "They met in Abuja to teach people.",
+                "pt": "Eles se reuniram em Abuja para ensinar as pessoas."
               },
               {
-                "en": "Now the world can see Nigeria.",
-                "pt": "Agora o mundo pode ver a Nigéria."
+                "en": "They uploaded more than 230 photos and sounds.",
+                "pt": "Eles enviaram mais de 230 fotos e arquivos de áudio."
+              },
+              {
+                "en": "The photos show life in Nigeria.",
+                "pt": "As fotos mostram o cotidiano na Nigéria."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "visible",
-              "pt": "visível",
-              "example": "The mountain is visible from here."
+              "word": "content",
+              "pt": "conteúdo",
+              "example": "The website has good content."
             },
             {
-              "word": "change",
-              "pt": "mudar",
-              "example": "I want to change my room."
-            },
-            {
-              "word": "places",
-              "pt": "lugares",
-              "example": "There are many places to visit."
-            },
-            {
-              "word": "free",
-              "pt": "grátis",
-              "example": "The water is free."
-            },
-            {
-              "word": "upload",
-              "pt": "carregar",
-              "example": "Can you upload the photo?"
-            }
-          ],
-          "questions": [
-            {
-              "question": "What do volunteers want to do?",
-              "options": [
-                "Sell Nigeria",
-                "Change Nigeria's visibility",
-                "Move Nigeria"
-              ],
-              "answer": 1,
-              "explanation_pt": "Os voluntários querem mudar a visibilidade da Nigéria na internet."
-            },
-            {
-              "question": "Who helps people?",
-              "options": [
-                "The Wikimedia User Group Nigeria",
-                "The Lagos government",
-                "The internet users"
-              ],
-              "answer": 0,
-              "explanation_pt": "O grupo Wikimedia User Group Nigeria ajuda as pessoas."
-            },
-            {
-              "question": "What do people use for free?",
-              "options": [
-                "Videos",
-                "Books",
-                "Photos"
-              ],
-              "answer": 2,
-              "explanation_pt": "As pessoas podem usar as fotos de graça."
-            }
-          ]
-        },
-        "A2": {
-          "title": "Volunteers put Nigeria on the internet",
-          "title_pt": "Voluntários colocam a Nigéria na internet",
-          "paragraphs": [
-            [
-              {
-                "en": "Volunteers in Nigeria want to show their country online.",
-                "pt": "Voluntários na Nigéria querem mostrar seu país online."
-              },
-              {
-                "en": "Many places in Africa are not on the internet.",
-                "pt": "Muitos lugares na África não estão na internet."
-              },
-              {
-                "en": "The Wikimedia User Group Nigeria helps people with this.",
-                "pt": "O Grupo de Usuários Wikimedia Nigéria ajuda as pessoas com isso."
-              },
-              {
-                "en": "They work with Wikipedia and Wikimedia Commons.",
-                "pt": "Eles trabalham com a Wikipedia e o Wikimedia Commons."
-              }
-            ],
-            [
-              {
-                "en": "Wikimedia Commons is a site for free photos.",
-                "pt": "O Wikimedia Commons é um site para fotos gratuitas."
-              },
-              {
-                "en": "People can share and use these photos for free.",
-                "pt": "As pessoas podem compartilhar e usar essas fotos de graça."
-              },
-              {
-                "en": "The group works with the Lagos State Government.",
-                "pt": "O grupo trabalha com o Governo do Estado de Lagos."
-              },
-              {
-                "en": "They want to save the culture of the state.",
-                "pt": "Eles querem preservar a cultura do estado."
-              }
-            ],
-            [
-              {
-                "en": "The project has photo contests and writing events.",
-                "pt": "O projeto tem concursos de fotos e eventos de escrita."
-              },
-              {
-                "en": "Volunteers also hold edit-a-thons to improve Wikipedia pages.",
-                "pt": "Os voluntários também realizam edit-a-thons para melhorar as páginas da Wikipedia."
-              },
-              {
-                "en": "An edit-a-thon is a meeting to change information.",
-                "pt": "Um edit-a-thon é uma reunião para alterar informações."
-              },
-              {
-                "en": "Now people around the world can see Nigeria.",
-                "pt": "Agora as pessoas ao redor do mundo podem ver a Nigéria."
-              }
-            ]
-          ],
-          "vocabulary": [
-            {
-              "word": "online",
-              "pt": "na internet",
-              "example": "I study online every day."
-            },
-            {
-              "word": "share",
-              "pt": "compartilhar",
-              "example": "Can you share your photos?"
-            },
-            {
-              "word": "save",
-              "pt": "salvar/preservar",
-              "example": "We need to save the forest."
-            },
-            {
-              "word": "contests",
-              "pt": "concursos",
-              "example": "There are many photo contests."
-            },
-            {
-              "word": "hold",
-              "pt": "realizar/promover",
-              "example": "They hold a meeting today."
-            }
-          ],
-          "questions": [
-            {
-              "question": "Who wants to show Nigeria online?",
-              "options": [
-                "Students",
-                "Tourists",
-                "Volunteers"
-              ],
-              "answer": 2,
-              "explanation_pt": "O texto diz que voluntários querem mostrar a Nigéria online."
-            },
-            {
-              "question": "What is Wikimedia Commons?",
-              "options": [
-                "A site for free photos",
-                "A news site",
-                "A social network"
-              ],
-              "answer": 0,
-              "explanation_pt": "O texto diz que o Wikimedia Commons é um site para fotos gratuitas."
-            },
-            {
-              "question": "Who does the group work with?",
-              "options": [
-                "Lagos State Government",
-                "Local schools",
-                "Private companies"
-              ],
-              "answer": 0,
-              "explanation_pt": "O texto diz que o grupo trabalha com o governo do estado de Lagos."
-            }
-          ]
-        },
-        "B1": {
-          "title": "Volunteers are putting Nigeria on the internet",
-          "title_pt": "Voluntários estão colocando a Nigéria na internet",
-          "paragraphs": [
-            [
-              {
-                "en": "The Wikimedia User Group Nigeria is a group of volunteers who manage content on Wikipedia.",
-                "pt": "O Grupo de Usuários Wikimedia da Nigéria é um grupo de voluntários que gerencia conteúdo na Wikipedia."
-              },
-              {
-                "en": "These people work to make Nigeria more visible on the internet for everyone around the world.",
-                "pt": "Essas pessoas trabalham para tornar a Nigéria mais visível na internet para todos ao redor do mundo."
-              },
-              {
-                "en": "Africa is often underrepresented online because many people do not take the time to upload photos.",
-                "pt": "A África é frequentemente sub-representada online porque muitas pessoas não dedicam tempo para enviar fotos."
-              }
-            ],
-            [
-              {
-                "en": "In Lagos, over 70 percent of tourism sites need more media attention to be known.",
-                "pt": "Em Lagos, mais de 70 por cento dos locais turísticos precisam de mais atenção da mídia para serem conhecidos."
-              },
-              {
-                "en": "The group is working with the Lagos State Government to preserve the state's culture and heritage.",
-                "pt": "O grupo está trabalhando com o Governo do Estado de Lagos para preservar a cultura e o patrimônio do estado."
-              },
-              {
-                "en": "They use Wikimedia Commons, which is a website where anyone can share photos for free.",
-                "pt": "Eles usam o Wikimedia Commons, que é um site onde qualquer pessoa pode compartilhar fotos gratuitamente."
-              },
-              {
-                "en": "This platform allows schools and researchers to use high-quality images without paying any money.",
-                "pt": "Esta plataforma permite que escolas e pesquisadores usem imagens de alta qualidade sem pagar nenhum dinheiro."
-              }
-            ],
-            [
-              {
-                "en": "The project includes photo contests and edit-a-thons, which are events where people edit Wikipedia pages.",
-                "pt": "O projeto inclui concursos de fotos e edit-a-thons, que são eventos onde as pessoas editam páginas da Wikipedia."
-              },
-              {
-                "en": "They also place plaques at tourist sites with links to the related Wikipedia pages.",
-                "pt": "Eles também colocam placas em locais turísticos com links para as páginas da Wikipedia relacionadas."
-              },
-              {
-                "en": "In Abuja, the Igala Wikimedia Community taught people how to upload photos and audio files.",
-                "pt": "Em Abuja, a Comunidade Wikimedia Igala ensinou as pessoas como enviar fotos e arquivos de áudio."
-              },
-              {
-                "en": "More than 230 files were uploaded to show everyday life and rituals in Nigeria.",
-                "pt": "Mais de 230 arquivos foram enviados para mostrar a vida cotidiana e os rituais na Nigéria."
-              }
-            ]
-          ],
-          "vocabulary": [
-            {
-              "word": "underrepresented",
-              "pt": "sub-representados",
-              "example": "Women are underrepresented in science."
-            },
-            {
-              "word": "heritage",
-              "pt": "patrimônio",
-              "example": "The city wants to protect its heritage."
-            },
-            {
-              "word": "edit-a-thons",
-              "pt": "maratonas de edição",
-              "example": "They organized an edit-a-thon for history."
+              "word": "sites",
+              "pt": "locais",
+              "example": "The sites are very old."
             },
             {
               "word": "plaques",
               "pt": "placas",
-              "example": "They put plaques on the buildings."
+              "example": "The gold plaques are on the wall."
+            },
+            {
+              "word": "prizes",
+              "pt": "prêmios",
+              "example": "Children win prizes in the game."
+            },
+            {
+              "word": "sounds",
+              "pt": "arquivos de áudio",
+              "example": "I like the sounds of the forest."
             }
           ],
           "questions": [
             {
-              "question": "Who manages content on Wikipedia in Nigeria?",
+              "question": "What do volunteers help with?",
               "options": [
-                "Students",
-                "Volunteers",
-                "Tourists"
+                "Free photos",
+                "Wikipedia content",
+                "Tourism sites"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que voluntários gerenciam o conteúdo."
+              "explanation_pt": "O texto diz que os voluntários auxiliam com o conteúdo da Wikipédia."
             },
             {
-              "question": "Why is Africa often underrepresented online?",
+              "question": "What can journalists win?",
               "options": [
-                "Internet is slow",
-                "People don't upload photos",
-                "WiFi is expensive"
-              ],
-              "answer": 1,
-              "explanation_pt": "O texto diz que muitas pessoas não tiram tempo para enviar fotos."
-            },
-            {
-              "question": "What can schools use from Wikimedia Commons?",
-              "options": [
-                "High-quality images",
-                "Video games",
-                "Free travel"
+                "Prizes",
+                "Plaques",
+                "Photos"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que escolas podem usar imagens de alta qualidade."
+              "explanation_pt": "O texto diz que jornalistas podem ganhar prêmios por escrever."
+            },
+            {
+              "question": "When was the training?",
+              "options": [
+                "March 1",
+                "March 31",
+                "March 13"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que eles realizaram um treinamento em 13 de março."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Wikipedia volunteers help Nigeria online",
+          "title_pt": "Voluntários da Wikipédia ajudam a dar visibilidade à Nigéria online",
+          "paragraphs": [
+            [
+              {
+                "en": "A group of volunteers helps organize content on Wikipedia.",
+                "pt": "Um grupo de voluntários ajuda a organizar o conteúdo da Wikipédia."
+              },
+              {
+                "en": "These volunteers want to put Nigeria on the internet.",
+                "pt": "Esses voluntários querem colocar mais informações sobre a Nigéria na internet."
+              },
+              {
+                "en": "It is hard to find free photos of Nigeria online.",
+                "pt": "É difícil encontrar fotos gratuitas da Nigéria online."
+              },
+              {
+                "en": "A leader spoke about problems with tourism sites in Lagos.",
+                "pt": "Um líder falou sobre os problemas enfrentados por pontos turísticos em Lagos."
+              }
+            ],
+            [
+              {
+                "en": "They work with the government to save culture and sites online.",
+                "pt": "Eles trabalham com o governo para documentar a cultura e os locais históricos online."
+              },
+              {
+                "en": "The plan has photo contests, edit-a-thons, and plaques at sites.",
+                "pt": "O plano inclui concursos de fotografia, maratonas de edição e placas em locais históricos."
+              },
+              {
+                "en": "The project started a writing contest for journalists.",
+                "pt": "O projeto iniciou um concurso de redação para jornalistas."
+              },
+              {
+                "en": "In March 2026, the Igala community joined a contest about African culture.",
+                "pt": "Em março de 2026, a comunidade Igala participou de um concurso sobre a cultura africana."
+              }
+            ],
+            [
+              {
+                "en": "They had a training session on March 13.",
+                "pt": "Eles realizaram uma sessão de treinamento em 13 de março."
+              },
+              {
+                "en": "They uploaded more than 230 photos and audio files.",
+                "pt": "Eles enviaram mais de 230 fotos e arquivos de áudio."
+              },
+              {
+                "en": "The winning photos showed rituals and everyday life in Nigeria.",
+                "pt": "As fotos vencedoras mostraram rituais e o cotidiano na Nigéria."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "sites",
+              "pt": "locais históricos",
+              "example": "We visited many historical sites."
+            },
+            {
+              "word": "contest",
+              "pt": "concurso",
+              "example": "She won a photography contest."
+            },
+            {
+              "word": "training",
+              "pt": "treinamento",
+              "example": "The training session was very long."
+            },
+            {
+              "word": "everyday",
+              "pt": "cotidiano",
+              "example": "He lives an everyday life."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What do the volunteers want to do?",
+              "options": [
+                "Create new cities",
+                "Build new schools",
+                "Put Nigeria on the internet"
+              ],
+              "answer": 2,
+              "explanation_pt": "Os voluntários querem colocar informações sobre a Nigéria na internet."
+            },
+            {
+              "question": "What is a problem with finding information about Nigeria?",
+              "options": [
+                "It is hard to find free photos",
+                "It is hard to find books",
+                "It is hard to find news"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que é difícil encontrar fotos gratuitas da Nigéria online."
+            },
+            {
+              "question": "What did the project start for journalists?",
+              "options": [
+                "A writing contest",
+                "A photo contest",
+                "A video contest"
+              ],
+              "answer": 0,
+              "explanation_pt": "O projeto iniciou um concurso de redação para jornalistas."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Wikipedia volunteers are making Nigeria more visible online",
+          "title_pt": "Voluntários da Wikipédia estão tornando a Nigéria mais visível na internet",
+          "paragraphs": [
+            [
+              {
+                "en": "The Wikimedia User Group Nigeria is a group of volunteers who curate, or organize, content on Wikipedia.",
+                "pt": "O Wikimedia User Group Nigeria é um grupo de voluntários que faz a curadoria, ou seja, organiza, o conteúdo da Wikipédia."
+              },
+              {
+                "en": "This group of volunteers works to put more information about Nigeria on the internet.",
+                "pt": "Este grupo de voluntários trabalha para colocar mais informações sobre a Nigéria na internet."
+              },
+              {
+                "en": "People often struggle to find clear photos of Nigeria that are free to use online.",
+                "pt": "As pessoas costumam ter dificuldade para encontrar fotos nítidas da Nigéria que sejam de uso livre na internet."
+              },
+              {
+                "en": "In Lagos, a leader of the group spoke about problems facing tourism sites.",
+                "pt": "Em Lagos, um líder do grupo falou sobre os problemas enfrentados por locais turísticos."
+              }
+            ],
+            [
+              {
+                "en": "They are working with the Lagos State Government to document heritage sites and culture online.",
+                "pt": "Eles estão trabalhando com o Governo do Estado de Lagos para documentar locais históricos e a cultura online."
+              },
+              {
+                "en": "The plan includes photo contests, edit-a-thons, which are meetings to edit pages, and plaques at sites.",
+                "pt": "O plano inclui concursos de fotografia, editatões — que são encontros para editar páginas — e placas em locais históricos."
+              },
+              {
+                "en": "The project also started a writing contest for journalists to win prizes.",
+                "pt": "O projeto também iniciou um concurso de redação para que jornalistas ganhem prêmios."
+              },
+              {
+                "en": "In March 2026, the Igala Wikimedia Community joined a contest to share African culture for free.",
+                "pt": "Em março de 2026, a Comunidade Wikimedia Igala participou de um concurso para compartilhar a cultura africana gratuitamente."
+              }
+            ],
+            [
+              {
+                "en": "They held a training session on March 13 to teach people about the Wikimedia Foundation.",
+                "pt": "Eles realizaram uma sessão de treinamento em 13 de março para ensinar as pessoas sobre a Wikimedia Foundation."
+              },
+              {
+                "en": "The next day, they held a meetup in Abuja to teach people how to upload photos.",
+                "pt": "No dia seguinte, eles realizaram um encontro em Abuja para ensinar as pessoas a fazer o upload de fotos."
+              },
+              {
+                "en": "By the end of the campaign, they had uploaded more than 230 photos and audio files to Commons.",
+                "pt": "Ao final da campanha, eles haviam enviado mais de 230 fotos e arquivos de áudio para o Commons."
+              },
+              {
+                "en": "The winning photos show rituals and everyday life in Nigeria.",
+                "pt": "As fotos vencedoras mostram rituais e o cotidiano na Nigéria."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "curate",
+              "pt": "faz a curadoria",
+              "example": "The museum will curate a new art exhibition."
+            },
+            {
+              "word": "struggle",
+              "pt": "ter dificuldade",
+              "example": "Many students struggle with difficult math problems."
+            },
+            {
+              "word": "heritage",
+              "pt": "locais históricos",
+              "example": "We must protect our national heritage."
+            },
+            {
+              "word": "plaques",
+              "pt": "placas",
+              "example": "There are bronze plaques on the old walls."
+            },
+            {
+              "word": "meetup",
+              "pt": "encontro",
+              "example": "We organized a small meetup for the club."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the main goal of the Wikimedia User Group Nigeria?",
+              "options": [
+                "To build new websites",
+                "To put more information about Nigeria online",
+                "To sell photos of Nigeria"
+              ],
+              "answer": 1,
+              "explanation_pt": "O grupo trabalha para colocar mais informações sobre a Nigéria na internet."
+            },
+            {
+              "question": "Who is the group working with to document heritage sites?",
+              "options": [
+                "The Igala Community",
+                "The Lagos State Government",
+                "The Abuja Government"
+              ],
+              "answer": 1,
+              "explanation_pt": "Eles estão trabalhando com o Governo do Estado de Lagos."
+            },
+            {
+              "question": "When did the Igala Wikimedia Community join the contest?",
+              "options": [
+                "In March 2026",
+                "In March 2025",
+                "In March 2024"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto afirma que a comunidade participou em março de 2026."
             }
           ]
         }
@@ -373,353 +377,348 @@
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "Old dogs and new breeds",
-          "title_pt": "Cães antigos e novas raças",
+          "title": "Modern dog ancestors emerged around 1,000 years ago",
+          "title_pt": "Ancestrais dos cães modernos surgiram há cerca de 1.000 anos",
           "paragraphs": [
             [
               {
-                "en": "Dogs live with humans for a long time.",
-                "pt": "Cães vivem com humanos por muito tempo."
+                "en": "New research says some dog lines began 800 years ago.",
+                "pt": "Uma nova pesquisa afirma que algumas linhagens de cães começaram há 800 anos."
               },
               {
-                "en": "Scientists study the history of dog DNA.",
-                "pt": "Cientistas estudam a história do DNA canino."
+                "en": "A team found old dog history.",
+                "pt": "Uma equipe descobriu parte da história antiga dos cães."
               },
               {
-                "en": "They want to know about modern breeds.",
-                "pt": "Eles querem saber sobre as raças modernas."
+                "en": "They studied 51 old dog genomes.",
+                "pt": "Eles estudaram 51 genomas de cães antigos."
               },
               {
-                "en": "It is hard to find old dog history.",
-                "pt": "É difícil encontrar a história antiga dos cães."
+                "en": "European dogs were one mixed group.",
+                "pt": "Os cães europeus formavam um único grupo misto."
               }
             ],
             [
               {
-                "en": "The team looks at old dog bones.",
-                "pt": "A equipe olha para ossos de cães antigos."
+                "en": "Modern breeds started in the 1800s.",
+                "pt": "As raças modernas surgiram nos anos 1800."
               },
               {
-                "en": "They find DNA from the 12th century.",
-                "pt": "Eles encontram DNA do século 12."
+                "en": "There are about 400 dog breeds now.",
+                "pt": "Atualmente, existem cerca de 400 raças de cães."
               },
               {
-                "en": "Some dog types start to change then.",
-                "pt": "Alguns tipos de cães começam a mudar então."
-              },
-              {
-                "en": "These dogs look like modern breeds today.",
-                "pt": "Esses cães se parecem com raças modernas hoje."
+                "en": "A 16th-century dog had a short-leg gene.",
+                "pt": "Um cão do século XVI possuía um gene de pernas curtas."
               }
             ],
             [
               {
-                "en": "The researchers see a dog from Germany.",
-                "pt": "Os pesquisadores veem um cão da Alemanha."
+                "en": "Trade helped spread different dogs.",
+                "pt": "O comércio ajudou a disseminar diferentes tipos de cães."
               },
               {
-                "en": "It looks like a modern Dachshund.",
-                "pt": "Ele se parece com um Dachshund moderno."
+                "en": "This prepared the way for 19th century breeding.",
+                "pt": "Isso preparou o caminho para a criação de raças no século XIX."
               },
               {
-                "en": "Trade and social networks help these dogs.",
-                "pt": "O comércio e as redes sociais ajudam esses cães."
+                "en": "Many scientists worked together.",
+                "pt": "Muitos cientistas trabalharam em conjunto."
+              },
+              {
+                "en": "More study will help us understand dog breeds.",
+                "pt": "Mais estudos ajudarão a compreender as raças de cães."
               }
             ]
           ],
           "vocabulary": [
             {
+              "word": "lines",
+              "pt": "linhagens",
+              "example": "These lines are very old."
+            },
+            {
               "word": "breeds",
               "pt": "raças",
-              "example": "I have two different breeds of cats."
+              "example": "I like many dog breeds."
             },
             {
-              "word": "bones",
-              "pt": "ossos",
-              "example": "The dog has big bones."
-            },
-            {
-              "word": "century",
-              "pt": "século",
-              "example": "The castle is from the 18th century."
-            },
-            {
-              "word": "researchers",
-              "pt": "pesquisadores",
-              "example": "The researchers study the stars."
+              "word": "short-leg",
+              "pt": "pernas curtas",
+              "example": "The dog has short-leg genes."
             },
             {
               "word": "trade",
               "pt": "comércio",
-              "example": "Trade is important for the city."
+              "example": "Trade helps different countries."
+            },
+            {
+              "word": "breeding",
+              "pt": "criação",
+              "example": "Dog breeding is a big job."
             }
           ],
           "questions": [
             {
-              "question": "Who studies dog DNA?",
+              "question": "How many old dog genomes did the team study?",
               "options": [
-                "Farmers",
-                "Artists",
-                "Scientists"
+                "40",
+                "80",
+                "51"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que cientistas estudam o DNA dos cães."
+              "explanation_pt": "O texto diz que eles estudaram 51 genomas."
             },
             {
-              "question": "What do the scientists look at?",
+              "question": "When did modern breeds start?",
               "options": [
-                "New dog toys",
-                "Old dog houses",
-                "Old dog bones"
+                "In the 1600s",
+                "In the 1900s",
+                "In the 1800s"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que a equipe olha para ossos de cães antigos."
+              "explanation_pt": "O texto afirma que as raças modernas começaram nos anos 1800."
             },
             {
-              "question": "When is the DNA from?",
+              "question": "How many dog breeds are there now?",
               "options": [
-                "The 10th century",
-                "The 12th century",
-                "The 20th century"
+                "About 100",
+                "About 400",
+                "About 500"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que eles encontram DNA do século 12."
+              "explanation_pt": "O texto diz que existem cerca de 400 raças atualmente."
             }
           ]
         },
         "A2": {
-          "title": "New history of modern dog breeds",
-          "title_pt": "Nova história das raças de cães modernas",
+          "title": "Some modern dog genetic lines started 800 years ago",
+          "title_pt": "Algumas linhagens genéticas de cães modernos começaram há 800 anos",
           "paragraphs": [
             [
               {
-                "en": "Researchers studied the DNA of 51 ancient dogs.",
-                "pt": "Pesquisadores estudaram o DNA de 51 cães antigos."
+                "en": "Researchers say modern dog lines began in the 12th century.",
+                "pt": "Pesquisadores afirmam que as linhagens de cães modernos começaram no século XII."
               },
               {
-                "en": "They found bones from Germany, Spain, and Hungary.",
-                "pt": "Eles encontraram ossos da Alemanha, Espanha e Hungria."
+                "en": "A team of researchers found a hidden part of dog history.",
+                "pt": "Uma equipe de pesquisadores descobriu uma parte oculta da história dos cães."
               },
               {
-                "en": "The team compared these old dogs to 300 modern breeds.",
-                "pt": "A equipe comparou esses cães antigos com 300 raças modernas."
+                "en": "The team studied 51 ancient dog genomes.",
+                "pt": "A equipe estudou 51 genomas de cães antigos."
               },
               {
-                "en": "They looked for the start of modern dog traits.",
-                "pt": "Eles procuraram o início das características dos cães modernos."
+                "en": "They found that European dogs were one mixed group for thousands of years.",
+                "pt": "Eles descobriram que os cães europeus foram um grupo misto por milhares de anos."
               }
             ],
             [
               {
-                "en": "European dogs lived in one big group for 4,000 years.",
-                "pt": "Cães europeus viveram em um grande grupo por 4.000 anos."
+                "en": "The authors say some dog lines became early versions of modern breeds.",
+                "pt": "Os autores afirmam que algumas linhagens de cães se tornaram versões primitivas das raças modernas."
               },
               {
-                "en": "This group stayed the same from the Bronze Age.",
-                "pt": "Esse grupo permaneceu o mesmo desde a Idade do Bronze."
+                "en": "Modern dog breeds started in the 19th century.",
+                "pt": "As raças de cães modernas surgiram no século XIX."
               },
               {
-                "en": "New dog lines started to appear around the 12th century.",
-                "pt": "Novas linhagens de cães começaram a aparecer por volta do século 12."
+                "en": "Intensive breeding created about 400 current breeds.",
+                "pt": "A criação intensiva criou cerca de 400 raças atuais."
               },
               {
-                "en": "These lines were the start of many modern breeds.",
-                "pt": "Essas linhagens foram o começo de muitas raças modernas."
+                "en": "They found an old dog skeleton with short legs like a Dachshund.",
+                "pt": "Eles encontraram um esqueleto de um cão antigo com pernas curtas, como um Dachshund."
               }
             ],
             [
               {
-                "en": "One dog skeleton had a mutation for short legs.",
-                "pt": "Um esqueleto de cão tinha uma mutação para pernas curtas."
+                "en": "They say that trade and rich people helped spread different dogs.",
+                "pt": "Eles afirmam que o comércio e as pessoas ricas ajudaram a disseminar diferentes tipos de cães."
               },
               {
-                "en": "This mutation is the same in modern Dachshunds.",
-                "pt": "Essa mutação é a mesma nos Dachshunds modernos."
+                "en": "This helped prepare the way for the breeding practices of the 19th century.",
+                "pt": "Isso ajudou a preparar o caminho para as práticas de criação do século XIX."
               },
               {
-                "en": "The dog lived in a German nunnery many years ago.",
-                "pt": "O cão viveu em um convento alemão há muitos anos."
+                "en": "The research was a collaboration between several scientists.",
+                "pt": "A pesquisa foi uma colaboração entre vários cientistas."
               },
               {
-                "en": "Trade and social networks helped these dog types spread.",
-                "pt": "O comércio e as redes sociais ajudaram a espalhar esses tipos de cães."
+                "en": "They say more sampling will help them understand dog origins.",
+                "pt": "Eles afirmam que uma amostragem maior os ajudará a entender as origens dos cães."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "ancient",
-              "pt": "antigos",
-              "example": "I saw ancient coins in a box."
+              "word": "lines",
+              "pt": "linhagens",
+              "example": "Different lines of animals exist."
             },
             {
               "word": "breeds",
               "pt": "raças",
-              "example": "There are many dog breeds."
+              "example": "I love different dog breeds."
             },
             {
-              "word": "traits",
-              "pt": "traços",
-              "example": "The cat has unique traits."
+              "word": "skeleton",
+              "pt": "esqueleto",
+              "example": "The skeleton is made of bone."
             },
             {
-              "word": "mutation",
-              "pt": "mutação",
-              "example": "The plant had a mutation."
+              "word": "trade",
+              "pt": "comércio",
+              "example": "International trade is important."
             },
             {
-              "word": "nunnery",
-              "pt": "convento",
-              "example": "The nun lived in a nunnery."
+              "word": "sampling",
+              "pt": "amostragem",
+              "example": "More sampling is needed for results."
             }
           ],
           "questions": [
             {
-              "question": "What did researchers study?",
+              "question": "When did modern dog lines begin?",
               "options": [
-                "DNA of 300 dogs",
-                "DNA of 51 cats",
-                "DNA of 51 dogs"
+                "In the 800th century",
+                "In the 19th century",
+                "In the 12th century"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que os pesquisadores estudaram o DNA de 51 cães antigos."
+              "explanation_pt": "O texto diz que as linhagens começaram no século XII."
             },
             {
-              "question": "Where did they find the bones?",
+              "question": "How many ancient dog genomes did the team study?",
               "options": [
-                "Poland and Greece",
-                "Germany, Spain, and Hungary",
-                "France and Italy"
+                "510",
+                "51",
+                "400"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que eles encontraram ossos na Alemanha, Espanha e Hungria."
+              "explanation_pt": "O texto afirma que a equipe estudou 51 genomas."
             },
             {
-              "question": "When did new dog lines start to appear?",
+              "question": "When did modern dog breeds start?",
               "options": [
-                "Around the 12th century",
-                "In the Bronze Age",
-                "Around the 20th century"
+                "In the 19th century",
+                "In the 12th century",
+                "In the 8th century"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que novas linhagens de cães começaram a aparecer por volta do século 12."
+              "explanation_pt": "O texto diz que as raças modernas surgiram no século XIX."
             }
           ]
         },
         "B1": {
-          "title": "The history of modern dog breeds",
-          "title_pt": "A história das raças de cães modernas",
+          "title": "New research shows modern dog lineages emerged 800 years ago",
+          "title_pt": "Nova pesquisa mostra que linhagens de cães modernos surgiram há 800 anos",
           "paragraphs": [
             [
               {
-                "en": "Researchers have discovered that modern dog breeds began to emerge around the 12th century.",
-                "pt": "Pesquisadores descobriram que as raças de cães modernas começaram a surgir por volta do século 12."
+                "en": "Researchers say that the genetic lines for modern dogs began around the 12th century.",
+                "pt": "Pesquisadores afirmam que as linhagens genéticas dos cães modernos começaram por volta do século XII."
               },
               {
-                "en": "The team studied 51 ancient dog genomes from Germany, Spain, and Hungary.",
-                "pt": "A equipe estudou 51 genomas de cães antigos da Alemanha, Espanha e Hungria."
+                "en": "A team of researchers including Krishna R. Veeramah discovered a hidden part of dog history.",
+                "pt": "Uma equipe de pesquisadores, incluindo Krishna R. Veeramah, descobriu uma parte oculta da história dos cães."
               },
               {
-                "en": "They compared these old samples to more than 300 modern dog breeds.",
-                "pt": "Eles compararam essas amostras antigas com mais de 300 raças de cães modernas."
+                "en": "The research team studied 51 ancient dog genomes, which are the genetic maps of dogs.",
+                "pt": "A equipe de pesquisa estudou 51 genomas de cães antigos, que são os mapas genéticos dos cães."
               },
               {
-                "en": "The study shows that European dogs belonged to one mixed genetic pool for thousands of years.",
-                "pt": "O estudo mostra que os cães europeus pertenceram a um pool genético misto por milhares de anos."
+                "en": "They found that European dogs belonged to one single, mixed genetic group for thousands of years.",
+                "pt": "Eles descobriram que os cães europeus pertenceram a um único grupo genético misto por milhares de anos."
               }
             ],
             [
               {
-                "en": "This genetic pool included many different types of dogs from the Bronze Age.",
-                "pt": "Este pool genético incluía muitos tipos diferentes de cães da Idade do Bronze."
+                "en": "The authors say that some dog lineages changed 800 years ago and became precursors, or early versions, of modern breeds.",
+                "pt": "Os autores afirmam que algumas linhagens de cães mudaram há 800 anos e se tornaram precursoras, ou versões primitivas, das raças modernas."
               },
               {
-                "en": "The researchers found clear ancestral lines for breeds like Spaniels and Dachshunds.",
-                "pt": "Os pesquisadores encontraram linhagens ancestrais claras para raças como Spaniels e Dachshunds."
+                "en": "Modern dog breeds were officially established in the 19th century.",
+                "pt": "As raças de cães modernas foram oficialmente estabelecidas no século XIX."
               },
               {
-                "en": "These lineages appeared about 800 years ago as precursors to today's popular breeds.",
-                "pt": "Essas linhagens apareceram há cerca de 800 anos como precursoras das raças populares de hoje."
+                "en": "Intensive breeding, which is careful and frequent breeding, created about 400 current breeds.",
+                "pt": "A reprodução intensiva, que consiste em cruzamentos cuidadosos e frequentes, criou cerca de 400 raças atuais."
               },
               {
-                "en": "The team was surprised that these distinct lines did not appear during the Roman period.",
-                "pt": "A equipe ficou surpresa que essas linhagens distintas não apareceram durante o período romano."
+                "en": "They found a dog skeleton from the 16th or 17th century with the same short-leg mutation as modern Dachshunds.",
+                "pt": "Eles encontraram um esqueleto de cão do século XVI ou XVII com a mesma mutação de pernas curtas dos Dachshunds modernos."
               }
             ],
             [
               {
-                "en": "One skeleton from a German nunnery showed a mutation for short legs.",
-                "pt": "Um esqueleto de um convento alemão mostrou uma mutação para pernas curtas."
+                "en": "The researchers suggest that trade and the rise of the European aristocracy helped spread different dog types.",
+                "pt": "Os pesquisadores sugerem que o comércio e a ascensão da aristocracia europeia ajudaram a disseminar diferentes tipos de cães."
               },
               {
-                "en": "This mutation matches the DNA of modern Dachshunds from the 16th century.",
-                "pt": "Essa mutação corresponde ao DNA dos Dachshunds modernos do século 16."
+                "en": "This helped create the foundations for the formal breeding practices of the 19th century.",
+                "pt": "Isso ajudou a criar as bases para as práticas formais de criação do século XIX."
               },
               {
-                "en": "The researchers believe that trade and social networks helped spread these diverse dog types.",
-                "pt": "Os pesquisadores acreditam que o comércio e as redes sociais ajudaram a espalhar esses tipos diversos de cães."
+                "en": "This research was a collaboration between several scientists, including Laura Botigué and Jeffrey Kidd.",
+                "pt": "Esta pesquisa foi uma colaboração entre vários cientistas, incluindo Laura Botigué e Jeffrey Kidd."
               },
               {
-                "en": "These historical changes laid the foundation for formal breeding practices in the 19th century.",
-                "pt": "Essas mudanças históricas lançaram a base para as práticas formais de criação no século 19."
+                "en": "The researchers say that more intensive sampling will help them understand the origins of modern dog breeds.",
+                "pt": "Os pesquisadores afirmam que uma amostragem mais intensiva os ajudará a entender as origens das raças de cães modernas."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "emerge",
-              "pt": "surgir",
-              "example": "New styles emerge every year."
-            },
-            {
-              "word": "mixed",
-              "pt": "misto",
-              "example": "I like mixed fruit salad."
+              "word": "breeds",
+              "pt": "raças",
+              "example": "There are many different dog breeds."
             },
             {
               "word": "mutation",
               "pt": "mutação",
-              "example": "The virus had a mutation."
+              "example": "A mutation can change the color of a flower."
             },
             {
-              "word": "laid",
-              "pt": "estabeleceram",
-              "example": "They laid the rules."
+              "word": "sampling",
+              "pt": "amostragem",
+              "example": "The doctor is sampling the blood for tests."
             }
           ],
           "questions": [
             {
-              "question": "When did modern dog breeds begin to emerge?",
+              "question": "When did the genetic lines for modern dogs begin?",
               "options": [
                 "Around the 12th century",
-                "During the Roman period",
+                "In the 16th century",
                 "In the 19th century"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que as raças modernas começaram a surgir por volta do século 12."
+              "explanation_pt": "O texto afirma que as linhagens começaram por volta do século XII."
             },
             {
-              "question": "Where did the team study 51 ancient dog genomes?",
+              "question": "How many ancient dog genomes did the team study?",
               "options": [
-                "France and Italy",
-                "Germany, Spain, and Hungary",
-                "England and Greece"
+                "400",
+                "51",
+                "800"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que a equipe estudou genomas de cães da Alemanha, Espanha e Hungria."
+              "explanation_pt": "A equipe estudou 51 genomas de cães antigos."
             },
             {
-              "question": "When did the lineages for Spaniels and Dachshunds appear?",
+              "question": "When were modern dog breeds officially established?",
               "options": [
-                "During the Bronze Age",
-                "In the 16th century",
-                "About 800 years ago"
+                "In the 12th century",
+                "In the 17th century",
+                "In the 19th century"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que essas linhagens apareceram há cerca de 800 anos."
+              "explanation_pt": "O texto diz que as raças modernas foram estabelecidas no século XIX."
             }
           ]
         }
@@ -737,343 +736,326 @@
         "license": "CC BY 4.0",
         "license_url": "https://creativecommons.org/licenses/by/4.0/"
       },
-      "adapted_by": "Gemma 4 12B",
+      "adapted_by": "Gemma 4 26B",
       "levels": {
         "A1": {
-          "title": "Steady income growth in the United States",
-          "title_pt": "Crescimento constante da renda nos Estados Unidos",
+          "title": "US incomes have grown steadily for 150 years",
+          "title_pt": "A renda nos EUA cresceu de forma constante por 150 anos",
           "paragraphs": [
             [
               {
-                "en": "The United States has a steady income growth.",
-                "pt": "Os Estados Unidos têm um crescimento de renda constante."
+                "en": "US incomes grew steadily for 150 years.",
+                "pt": "A renda nos EUA cresceu de forma constante por 150 anos."
               },
               {
-                "en": "The income grows about 1.7% every year.",
-                "pt": "A renda cresce cerca de 1,7% a cada ano."
+                "en": "Incomes grew 1.7% every year.",
+                "pt": "A renda cresceu 1,7% todos os anos."
               },
               {
-                "en": "This growth happens for 150 years.",
-                "pt": "Esse crescimento acontece por 150 anos."
-              },
-              {
-                "en": "Many big changes happen in this time.",
-                "pt": "Muitas grandes mudanças acontecem nesse período."
-              },
-              {
-                "en": "People work less and live longer lives.",
-                "pt": "As pessoas trabalham menos e vivem vidas mais longas."
+                "en": "Americans are 13 times richer than in 1870.",
+                "pt": "Os americanos são 13 vezes mais ricos do que em 1870."
               }
             ],
             [
               {
-                "en": "The country creates many new technologies.",
-                "pt": "O país cria muitas tecnologias novas."
+                "en": "In 1870, many people were farmers.",
+                "pt": "Em 1870, muitas pessoas eram agricultores."
               },
               {
-                "en": "Inventing new things is a difficult thing.",
-                "pt": "Inventar coisas novas é uma coisa difícil."
+                "en": "School years grew from 4 to 13.",
+                "pt": "Os anos de escolaridade subiram de 4 para 13."
               },
               {
-                "en": "The US is a technological frontier.",
-                "pt": "Os Estados Unidos são uma fronteira tecnológica."
+                "en": "People live for almost 80 years now.",
+                "pt": "As pessoas vivem quase 80 anos hoje em dia."
+              }
+            ],
+            [
+              {
+                "en": "Cars and the Internet appeared.",
+                "pt": "Carros e a internet surgiram."
               },
               {
-                "en": "Other countries grow faster because they copy.",
-                "pt": "Outros países crescem mais rápido porque eles copiam."
+                "en": "People worked fewer hours.",
+                "pt": "As pessoas trabalhavam menos horas."
               },
               {
-                "en": "The US can only grow with new ideas.",
-                "pt": "Os Estados Unidos só podem crescer com novas ideias."
+                "en": "Social spending grew from less than 1% to 20% of GDP.",
+                "pt": "Os gastos sociais cresceram de menos de 1% para 20% do PIB."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "steady",
-              "pt": "constante",
-              "example": "She has a steady job."
-            },
-            {
-              "word": "income",
+              "word": "incomes",
               "pt": "renda",
-              "example": "He has a high income."
+              "example": "Their incomes are high."
             },
             {
-              "word": "growth",
-              "pt": "crescimento",
-              "example": "The city has fast growth."
+              "word": "steadily",
+              "pt": "de forma constante",
+              "example": "The rain falls steadily."
             },
             {
-              "word": "copy",
-              "pt": "copiar",
-              "example": "Do not copy my homework."
+              "word": "farmers",
+              "pt": "agricultores",
+              "example": "The farmers work in the field."
+            },
+            {
+              "word": "school years",
+              "pt": "anos de escolaridade",
+              "example": "School years are important."
+            },
+            {
+              "word": "appeared",
+              "pt": "surgiram",
+              "example": "New stars appeared in the sky."
             }
           ],
           "questions": [
             {
-              "question": "Where is the income growth?",
+              "question": "How much did US incomes grow every year?",
               "options": [
-                "Brazil",
-                "The United States",
-                "China"
+                "1.0%",
+                "1.7%",
+                "2.7%"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que o crescimento de renda é nos Estados Unidos."
+              "explanation_pt": "O texto diz que a renda cresceu 1,7% todos os anos."
             },
             {
-              "question": "How much does the income grow every year?",
+              "question": "How much richer are Americans now than in 1870?",
               "options": [
-                "1.7%",
-                "2.5%",
-                "5.0%"
+                "13 times",
+                "10 times",
+                "20 times"
               ],
               "answer": 0,
-              "explanation_pt": "O texto diz que a renda cresce cerca de 1,7% a cada ano."
+              "explanation_pt": "O texto afirma que os americanos são 13 vezes mais ricos que em 1870."
             },
             {
-              "question": "How long does this growth happen?",
+              "question": "How many school years did people have in 1870?",
               "options": [
-                "100 years",
-                "200 years",
-                "150 years"
+                "13",
+                "8",
+                "4"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que esse crescimento acontece por 150 anos."
+              "explanation_pt": "O texto diz que os anos de escolaridade eram 4 em 1870."
             }
           ]
         },
         "A2": {
-          "title": "Steady economic growth in the United States",
-          "title_pt": "Crescimento econômico constante nos Estados Unidos",
+          "title": "US incomes grew steadily for 150 years",
+          "title_pt": "A renda nos EUA cresceu de forma constante por 150 anos",
           "paragraphs": [
             [
               {
-                "en": "The United States had steady economic growth for 150 years.",
-                "pt": "Os Estados Unidos tiveram um crescimento econômico constante por 150 anos."
+                "en": "Average incomes in the US grew steadily for 150 years.",
+                "pt": "A renda média nos EUA cresceu de forma constante por 150 anos."
               },
               {
-                "en": "Average incomes grew at a rate of 1.7% every year.",
-                "pt": "As rendas médias cresceram a uma taxa de 1,7% a cada ano."
+                "en": "Incomes grew by about 1.7% every year.",
+                "pt": "A renda cresceu cerca de 1,7% todos os anos."
               },
               {
-                "en": "The country changed a lot during this long period of time.",
-                "pt": "O país mudou muito durante este longo período de tempo."
-              },
-              {
-                "en": "Many people stopped working in agriculture and started new jobs.",
-                "pt": "Muitas pessoas pararam de trabalhar na agricultura e começaram novos empregos."
+                "en": "The average American is 13 times richer than in 1870.",
+                "pt": "O americano médio é 13 vezes mais rico do que em 1870."
               }
             ],
             [
               {
-                "en": "New inventions like electricity and cars appeared in the country.",
-                "pt": "Novas invenções como eletricidade e carros apareceram no país."
+                "en": "In 1870, half of US workers were farmers, but now it is less than 2%.",
+                "pt": "Em 1870, metade dos trabalhadores dos EUA era do setor agrícola, mas agora é menos de 2%."
               },
               {
-                "en": "People worked fewer hours and went to school for longer.",
-                "pt": "As pessoas trabalharam menos horas e foram para a escola por mais tempo."
+                "en": "School years grew from 4 to 13 years.",
+                "pt": "Os anos de escolaridade subiram de 4 para 13 anos."
               },
               {
-                "en": "The US faced world wars and many different pandemics too.",
-                "pt": "Os Estados Unidos enfrentaram guerras mundiais e muitas pandemias diferentes também."
+                "en": "People lived longer, from 40 to almost 80 years.",
+                "pt": "As pessoas passaram a viver mais, de 40 para quase 80 anos."
               }
             ],
             [
               {
-                "en": "The US had to invent new things to grow faster.",
-                "pt": "Os Estados Unidos tiveram que inventar coisas novas para crescer mais rápido."
+                "en": "New things like cars and the Internet appeared after the light bulb.",
+                "pt": "Novas coisas, como carros e a internet, surgiram após a lâmpada."
               },
               {
-                "en": "Other countries grew faster because they used existing technologies.",
-                "pt": "Outros países cresceram mais rápido porque usaram tecnologias já existentes."
+                "en": "Working hours fell from 3,100 to 1,800 hours per year.",
+                "pt": "A carga horária de trabalho caiu de 3.100 para 1.800 horas por ano."
               },
               {
-                "en": "The average American is now 13 times richer than before.",
-                "pt": "O americano médio agora é 13 vezes mais rico do que antes."
-              },
-              {
-                "en": "This growth happened despite many big changes in history.",
-                "pt": "Esse crescimento aconteceu apesar de muitas grandes mudanças na história."
+                "en": "Social spending grew from less than 1% to 20% of GDP.",
+                "pt": "Os gastos sociais cresceram de menos de 1% para 20% do PIB."
               }
             ]
           ],
           "vocabulary": [
             {
-              "word": "steady",
-              "pt": "constante",
-              "example": "The train has a steady speed."
+              "word": "incomes",
+              "pt": "renda",
+              "example": "Many families have high incomes."
             },
             {
-              "word": "average",
-              "pt": "média",
-              "example": "What is the average price?"
+              "word": "steadily",
+              "pt": "de forma constante",
+              "example": "The rain fell steadily all night."
             },
             {
-              "word": "rate",
-              "pt": "taxa",
-              "example": "The car travels at a high rate."
+              "word": "farmers",
+              "pt": "trabalhadores do setor agrícola",
+              "example": "The farmers grow corn and soy."
             },
             {
-              "word": "inventions",
-              "pt": "invenções",
-              "example": "The internet is a great invention."
+              "word": "school years",
+              "pt": "anos de escolaridade",
+              "example": "Children need more school years."
             },
             {
-              "word": "faced",
-              "pt": "enfrentou",
-              "example": "The team faced a big problem."
+              "word": "light bulb",
+              "pt": "lâmpada",
+              "example": "Turn on the light bulb, please."
             }
           ],
           "questions": [
             {
-              "question": "How long did the US have steady growth?",
+              "question": "How much did US incomes grow every year?",
               "options": [
-                "200 years",
+                "About 1.5%",
+                "About 1.3%",
+                "About 1.7%"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que a renda cresceu cerca de 1,7% todos os anos."
+            },
+            {
+              "question": "How many workers were farmers in 1870?",
+              "options": [
+                "One third",
+                "One fourth",
+                "Half"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que em 1870 metade dos trabalhadores era do setor agrícola."
+            },
+            {
+              "question": "How long did people live in 1870?",
+              "options": [
                 "50 years",
-                "150 years"
+                "45 years",
+                "40 years"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que os EUA tiveram crescimento constante por 150 anos."
-            },
-            {
-              "question": "What did many people stop doing?",
-              "options": [
-                "working in factories",
-                "working in schools",
-                "working in agriculture"
-              ],
-              "answer": 2,
-              "explanation_pt": "O texto diz que muitas pessoas pararam de trabalhar na agricultura."
-            },
-            {
-              "question": "Why did other countries grow faster?",
-              "options": [
-                "they had more people",
-                "they had more money",
-                "they used existing technologies"
-              ],
-              "answer": 2,
-              "explanation_pt": "O texto diz que outros países cresceram mais rápido porque usaram tecnologias existentes."
+              "explanation_pt": "O texto diz que as pessoas viviam de 40 para quase 80 anos."
             }
           ]
         },
         "B1": {
-          "title": "Steady economic growth in the United States",
-          "title_pt": "Crescimento econômico constante nos Estados Unidos",
+          "title": "US incomes grew steadily for 150 years",
+          "title_pt": "A renda nos EUA cresceu de forma constante por 150 anos",
           "paragraphs": [
             [
               {
-                "en": "Average incomes in the United States have grown at a steady rate for 150 years.",
-                "pt": "As rendas médias nos Estados Unidos cresceram a uma taxa constante por 150 anos."
+                "en": "The United States saw average incomes grow at a very steady rate for 150 years.",
+                "pt": "Os Estados Unidos viram a renda média crescer a um ritmo muito constante por 150 anos."
               },
               {
-                "en": "The data shows that US GDP per capita has stayed near a straight line.",
-                "pt": "Os dados mostram que o PIB per capita dos EUA permaneceu próximo a uma linha reta."
+                "en": "Incomes grew at a constant rate of about 1.7% every year.",
+                "pt": "As rendas cresceram a uma taxa constante de cerca de 1,7% ao ano."
               },
               {
-                "en": "GDP per capita is the total economic value divided by the number of people.",
-                "pt": "O PIB per capita é o valor econômico total dividido pelo número de pessoas."
-              },
-              {
-                "en": "This growth happened despite many big changes in the country during this long period.",
-                "pt": "Esse crescimento ocorreu apesar de muitas grandes mudanças no país durante esse longo período."
+                "en": "The average American is now 13 times richer than they were in 1870.",
+                "pt": "O americano médio é agora 13 vezes mais rico do que era em 1870."
               }
             ],
             [
               {
-                "en": "Workers moved from agriculture to different industries like cars and computers.",
-                "pt": "Os trabalhadores mudaram da agricultura para diferentes indústrias como carros e computadores."
+                "en": "In 1870, half of US workers were in agriculture, which is farming, but now it is less than 2%.",
+                "pt": "Em 1870, metade dos trabalhadores dos EUA estava na agricultura, mas agora esse número é inferior a 2%."
               },
               {
-                "en": "The average number of working hours per person decreased significantly over these years.",
-                "pt": "O número médio de horas de trabalho por pessoa diminuiu significativamente ao longo desses anos."
+                "en": "The average number of years in school tripled from 4 to 13 years.",
+                "pt": "A média de anos de escolaridade triplicou, passando de 4 para 13 anos."
               },
               {
-                "en": "People spent more years in school and lived much longer lives than before.",
-                "pt": "As pessoas passaram mais anos na escola e viveram vidas muito mais longas do que antes."
-              },
-              {
-                "en": "The country also faced two world wars and the Great Depression during this time.",
-                "pt": "O país também enfrentou duas guerras mundiais e a Grande Depressão durante esse tempo."
+                "en": "Life expectancy, or how long people live, doubled from 40 to almost 80 years.",
+                "pt": "A expectativa de vida, ou quanto tempo as pessoas vivem, dobrou, de 40 para quase 80 anos."
               }
             ],
             [
               {
-                "en": "The US grew at a rate of about 1.7% every single year.",
-                "pt": "Os EUA cresceram a uma taxa de cerca de 1,7% a cada ano."
+                "en": "After 1870, many new things appeared, such as electricity, cars, and the Internet.",
+                "pt": "Após 1870, muitas coisas novas surgiram, como eletricidade, carros e a internet."
               },
               {
-                "en": "This is slower than countries that adopt existing technologies to catch up quickly.",
-                "pt": "Isso é mais lento do que países que adotam tecnologias existentes para alcançar outros rapidamente."
+                "en": "Working hours per person declined from 3,100 to about 1,800 hours every year.",
+                "pt": "A carga horária de trabalho por pessoa caiu de 3.100 para cerca de 1.800 horas por ano."
               },
               {
-                "en": "The US had to invent new technologies because it was at the frontier.",
-                "pt": "Os EUA tiveram que inventar novas tecnologias porque estavam na fronteira."
-              },
-              {
-                "en": "Today, the average American is 13 times richer than in the year 1870.",
-                "pt": "Hoje, o americano médio é 13 vezes mais rico do que em 1870."
+                "en": "Social spending, which is money for public services, grew from less than 1% to 20% of GDP.",
+                "pt": "Os gastos sociais, que são os recursos para serviços públicos, cresceram de menos de 1% para 20% do PIB."
               }
             ]
           ],
           "vocabulary": [
             {
+              "word": "incomes",
+              "pt": "rendas",
+              "example": "People's incomes are rising slowly."
+            },
+            {
               "word": "steady",
               "pt": "constante",
-              "example": "The car moved at a steady speed."
+              "example": "He walked at a steady pace."
             },
             {
-              "word": "despite",
-              "pt": "apesar de",
-              "example": "He went out despite the rain."
+              "word": "tripled",
+              "pt": "triplicou",
+              "example": "The number of students tripled in one year."
             },
             {
-              "word": "significantly",
-              "pt": "significativamente",
-              "example": "The price decreased significantly."
+              "word": "life expectancy",
+              "pt": "expectativa de vida",
+              "example": "Good food can increase life expectancy."
             },
             {
-              "word": "faced",
-              "pt": "enfrentou",
-              "example": "The team faced a difficult challenge."
-            },
-            {
-              "word": "adopt",
-              "pt": "adotar",
-              "example": "They decided to adopt new rules."
+              "word": "declined",
+              "pt": "caiu",
+              "example": "The temperature declined during the night."
             }
           ],
           "questions": [
             {
-              "question": "How long have average incomes grown at a steady rate?",
+              "question": "How much did US incomes grow every year?",
               "options": [
-                "200 years",
-                "50 years",
-                "150 years"
+                "About 1.9%",
+                "About 1.3%",
+                "About 1.7%"
               ],
               "answer": 2,
-              "explanation_pt": "O texto diz que as rendas cresceram por 150 anos."
+              "explanation_pt": "O texto diz que as rendas cresceram a uma taxa constante de cerca de 1,7% ao ano."
             },
             {
-              "question": "What did workers move from?",
+              "question": "How much richer is the average American now compared to 1870?",
               "options": [
-                "factories",
-                "agriculture",
-                "schools"
+                "10 times",
+                "13 times",
+                "15 times"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que os trabalhadores saíram da agricultura."
+              "explanation_pt": "O texto afirma que o americano médio é agora 13 vezes mais rico do que em 1870."
             },
             {
-              "question": "How much did the average number of working hours change?",
+              "question": "How many years of school did the average person have in 1870?",
               "options": [
-                "increased slightly",
-                "decreased significantly",
-                "stayed the same"
+                "7 years",
+                "4 years",
+                "10 years"
               ],
               "answer": 1,
-              "explanation_pt": "O texto diz que as horas de trabalho diminuíram significativamente."
+              "explanation_pt": "O texto diz que a média de anos de escolaridade era de 4 anos em 1870."
             }
           ]
         }
