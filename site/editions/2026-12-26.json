@@ -1,0 +1,1083 @@
+{
+  "date": "2026-12-26",
+  "articles": [
+    {
+      "id": "a-human-resource-specialist-in-china-admits-men-are",
+      "category": "Society",
+      "source": {
+        "name": "Global Voices",
+        "title": "A human resource specialist in China admits men are prioritized in hiring decisions",
+        "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions",
+        "author": "Lina Ma",
+        "published": "2026-12-22",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "Women in China face job problems",
+          "title_pt": "Mulheres na China enfrentam problemas no trabalho",
+          "paragraphs": [
+            [
+              {
+                "en": "China wants more babies now.",
+                "pt": "A China quer mais bebês agora."
+              },
+              {
+                "en": "The government wants more children.",
+                "pt": "O governo quer mais crianças."
+              },
+              {
+                "en": "But many companies see a risk.",
+                "pt": "Mas muitas empresas veem um risco."
+              },
+              {
+                "en": "Employers worry about new babies.",
+                "pt": "Os empregadores se preocupam com bebês novos."
+              },
+              {
+                "en": "They fear for the work.",
+                "pt": "Eles temem pelo trabalho."
+              }
+            ],
+            [
+              {
+                "en": "Hiring women can be difficult.",
+                "pt": "Contratar mulheres pode ser difícil."
+              },
+              {
+                "en": "Some bosses prefer men today.",
+                "pt": "Alguns chefes preferem homens hoje."
+              },
+              {
+                "en": "They think women need leave.",
+                "pt": "Eles pensam que as mulheres precisam de licença."
+              },
+              {
+                "en": "They think women stay home.",
+                "pt": "Eles pensam que as mulheres ficam em casa."
+              },
+              {
+                "en": "This makes jobs hard for women.",
+                "pt": "Isso torna os empregos difíceis para as mulheres."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "risk",
+              "pt": "risco",
+              "example": "Driving fast is a risk."
+            },
+            {
+              "word": "fear",
+              "pt": "medo",
+              "example": "I fear the dark."
+            },
+            {
+              "word": "hiring",
+              "pt": "contratação",
+              "example": "Hiring is easy now."
+            },
+            {
+              "word": "leave",
+              "pt": "licença",
+              "example": "She needs a leave."
+            },
+            {
+              "word": "stay",
+              "pt": "ficar",
+              "example": "Please stay here."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does China want now?",
+              "options": [
+                "More houses",
+                "More babies",
+                "More cars"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a China quer mais bebês agora."
+            },
+            {
+              "question": "What do companies see?",
+              "options": [
+                "A gift",
+                "A profit",
+                "A risk"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que muitas empresas veem um risco."
+            },
+            {
+              "question": "Who do some bosses prefer?",
+              "options": [
+                "Women",
+                "Men",
+                "Children"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que alguns chefes preferem homens hoje."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Women face problems finding jobs in China",
+          "title_pt": "Mulheres enfrentam problemas para encontrar empregos na China",
+          "paragraphs": [
+            [
+              {
+                "en": "China wants more women to have many babies.",
+                "pt": "A China quer que mais mulheres tenham muitos bebês."
+              },
+              {
+                "en": "The government wants more children for the country.",
+                "pt": "O governo quer mais crianças para o país."
+              },
+              {
+                "en": "But many companies see women as a risk.",
+                "pt": "Mas muitas empresas veem as mulheres como um risco."
+              },
+              {
+                "en": "Employers worry about maternity leave and childcare.",
+                "pt": "Os empregadores se preocupam com a licença-maternidade e o cuidado com as crianças."
+              }
+            ],
+            [
+              {
+                "en": "A human resources worker told a story.",
+                "pt": "Um trabalhador de recursos humanos contou uma história."
+              },
+              {
+                "en": "His team chose men for many new jobs.",
+                "pt": "A equipe dele escolheu homens para muitos empregos novos."
+              },
+              {
+                "en": "They did not hire many young women.",
+                "pt": "Eles não contrataram muitas mulheres jovens."
+              },
+              {
+                "en": "The team thought women might have many babies.",
+                "pt": "A equipe pensou que as mulheres poderiam ter muitos bebês."
+              }
+            ],
+            [
+              {
+                "en": "Experts call this statistical discrimination.",
+                "pt": "Especialistas chamam isso de discriminação estatística."
+              },
+              {
+                "en": "This means judging people based on future guesses.",
+                "pt": "Isso significa julgar as pessoas com base em suposições futuras."
+              },
+              {
+                "en": "Studies show women get fewer job interviews now.",
+                "pt": "Estudos mostram que as mulheres recebem menos convites para entrevistas de emprego agora."
+              },
+              {
+                "en": "The policy makes it hard for women to work.",
+                "pt": "A política torna difícil para as mulheres trabalharem."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "maternity leave",
+              "pt": "licença-maternidade",
+              "example": "She is on maternity leave now."
+            },
+            {
+              "word": "childcare",
+              "pt": "cuidados com crianças",
+              "example": "The school offers childcare."
+            },
+            {
+              "word": "human resources",
+              "pt": "recursos humanos",
+              "example": "He works in human resources."
+            },
+            {
+              "word": "statistical discrimination",
+              "pt": "discriminação estatística",
+              "example": "The study explains statistical discrimination."
+            },
+            {
+              "word": "judging",
+              "pt": "julgando",
+              "example": "Stop judging my clothes."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does China want more women to do?",
+              "options": [
+                "Have many babies",
+                "Travel more often",
+                "Work more hours"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que a China quer que mais mulheres tenham muitos bebês."
+            },
+            {
+              "question": "Why do many companies see women as a risk?",
+              "options": [
+                "Low salary levels",
+                "Lack of experience",
+                "Maternity leave and childcare"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que os empregadores se preocupam com a licença-maternidade e o cuidado com as crianças."
+            },
+            {
+              "question": "What did the human resources team do?",
+              "options": [
+                "Refused to hire anyone",
+                "Chose men for jobs",
+                "Hired many women"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a equipe escolheu homens para muitos novos empregos."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Chinese employers may prioritize men over women",
+          "title_pt": "Empregadores chineses podem priorizar homens em vez de mulheres",
+          "paragraphs": [
+            [
+              {
+                "en": "A human resources specialist in China admitted that men are often prioritized during the hiring process.",
+                "pt": "Um especialista em recursos humanos na China admitiu que os homens são frequentemente priorizados durante o processo de contratação."
+              },
+              {
+                "en": "The specialist explained that hiring young women is seen as a risk for many Chinese companies.",
+                "pt": "O especialista explicou que contratar mulheres jovens é visto como um risco para muitas empresas chinesas."
+              },
+              {
+                "en": "Employers worry that women might take maternity leave or have less availability for their daily work.",
+                "pt": "Os empregadores temem que as mulheres possam tirar licença-maternidade ou ter menos disponibilidade para o seu trabalho diário."
+              },
+              {
+                "en": "This situation happens because women still do most of the unpaid childcare work in Chinese families.",
+                "pt": "Esta situação acontece porque as mulheres ainda realizam a maior parte do trabalho de cuidado infantil não remunerado nas famílias chinesas."
+              }
+            ],
+            [
+              {
+                "en": "China introduced a policy in 2021 to encourage families to have more children for the country.",
+                "pt": "A China introduziu uma política em 2021 para incentivar as famílias a terem mais filhos para o país."
+              },
+              {
+                "en": "However, economists call this behavior statistical discrimination because employers judge people based on future assumptions.",
+                "pt": "No entanto, os economistas chamam esse comportamento de discriminação estatística porque os empregadores julgam as pessoas com base em suposições futuras."
+              },
+              {
+                "en": "Statistical discrimination means judging someone by their group instead of their own personal skills or qualifications.",
+                "pt": "Discriminação estatística significa julgar alguém pelo seu grupo em vez das suas próprias habilidades ou qualificações pessoais."
+              },
+              {
+                "en": "Studies show that married women with children receive fewer interview callbacks than many other applicants.",
+                "pt": "Estudos mostram que mulheres casadas com filhos recebem menos retornos de entrevistas do que muitos outros candidatos."
+              }
+            ],
+            [
+              {
+                "en": "Some research suggests that employers offer short-term jobs to women of childbearing age to avoid costs.",
+                "pt": "Algumas pesquisas sugerem que os empregadores oferecem empregos de curto prazo para mulheres em idade fértil para evitar custos."
+              },
+              {
+                "en": "The government has tried to provide subsidies to make having children more affordable for all families.",
+                "pt": "O governo tentou fornecer subsídios para tornar o ter filhos mais acessível para todas as famílias."
+              },
+              {
+                "en": "Despite these new laws, the economic costs of motherhood still fall mostly on the women themselves.",
+                "pt": "Apesar dessas novas leis, os custos econômicos da maternidade ainda recaem principalmente sobre as próprias mulheres."
+              },
+              {
+                "en": "The report suggests that China needs better childcare and stronger protections to solve this difficult problem.",
+                "pt": "O relatório sugere que a China precisa de melhores cuidados infantis e proteções mais fortes para resolver este problema difícil."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "prioritized",
+              "pt": "priorizados",
+              "example": "The company prioritized safety over speed."
+            },
+            {
+              "word": "maternity leave",
+              "pt": "licença-maternidade",
+              "example": "She is on maternity leave this month."
+            },
+            {
+              "word": "unpaid",
+              "pt": "não remunerado",
+              "example": "Many people do unpaid volunteer work."
+            },
+            {
+              "word": "statistical discrimination",
+              "pt": "discriminação estatística",
+              "example": "Statistical discrimination affects many industries."
+            },
+            {
+              "word": "assumptions",
+              "pt": "suposições",
+              "example": "We should not make assumptions about others."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who is often prioritized during the hiring process in China?",
+              "options": [
+                "Women",
+                "Children",
+                "Men"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que homens são frequentemente priorizados durante o processo de contratação."
+            },
+            {
+              "question": "Why do many Chinese companies see hiring young women as a risk?",
+              "options": [
+                "High salary demands",
+                "Maternity leave and availability",
+                "Lack of skills"
+              ],
+              "answer": 1,
+              "explanation_pt": "As empresas se preocupam com a licença-maternidade e a disponibilidade das mulheres."
+            },
+            {
+              "question": "What is statistical discrimination?",
+              "options": [
+                "Judging someone by their group",
+                "Judging someone by height",
+                "Judging someone by age"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto define discriminação estatística como julgar alguém pelo seu grupo em vez de suas habilidades."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "why-some-holiday-songs-are-impossible-to-forget",
+      "category": "Science",
+      "source": {
+        "name": "Futurity",
+        "title": "Why some holiday songs are impossible to forget",
+        "url": "https://www.futurity.org/holiday-music-science-3356842-2",
+        "author": "Georgia Tech",
+        "published": "2026-12-22",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "Why we love holiday music",
+          "title_pt": "Por que amamos músicas de fim de ano",
+          "paragraphs": [
+            [
+              {
+                "en": "People listen to holiday music every December.",
+                "pt": "As pessoas ouvem músicas de fim de ano todo dezembro."
+              },
+              {
+                "en": "These songs are very familiar to us.",
+                "pt": "Essas músicas são muito familiares para nós."
+              },
+              {
+                "en": "Claire Arthur is a music expert.",
+                "pt": "Claire Arthur é uma especialista em música."
+              },
+              {
+                "en": "She says our brains like familiar sounds.",
+                "pt": "Ela diz que nossos cérebros gostam de sons familiares."
+              },
+              {
+                "en": "Holiday music brings back old memories.",
+                "pt": "Músicas de fim de ano trazem de volta memórias antigas."
+              }
+            ],
+            [
+              {
+                "en": "People remember holidays from their childhood.",
+                "pt": "As pessoas lembram de feriados da infância."
+              },
+              {
+                "en": "Music can connect different generations.",
+                "pt": "A música pode conectar diferentes gerações."
+              },
+              {
+                "en": "Families often play music during traditions.",
+                "pt": "Famílias costumam tocar música durante as tradições."
+              },
+              {
+                "en": "This makes the music feel special.",
+                "pt": "Isso faz com que a música pareça especial."
+              },
+              {
+                "en": "The brain can feel joy from anticipation.",
+                "pt": "O cérebro pode sentir alegria pela antecipação."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "expert",
+              "pt": "especialista",
+              "example": "He is a music expert."
+            },
+            {
+              "word": "brains",
+              "pt": "cérebros",
+              "example": "Our brains need sleep."
+            },
+            {
+              "word": "childhood",
+              "pt": "infância",
+              "example": "I played outside in my childhood."
+            },
+            {
+              "word": "generations",
+              "pt": "gerações",
+              "example": "Music connects different generations."
+            },
+            {
+              "word": "traditions",
+              "pt": "tradições",
+              "example": "They have many family traditions."
+            }
+          ],
+          "questions": [
+            {
+              "question": "When do people listen to holiday music?",
+              "options": [
+                "Every June",
+                "Every January",
+                "Every December"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que as pessoas ouvem música de feriado todo dezembro."
+            },
+            {
+              "question": "Who is a music expert?",
+              "options": [
+                "John Smith",
+                "Mary Jones",
+                "Claire Arthur"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto identifica Claire Arthur como uma especialista em música."
+            },
+            {
+              "question": "How can music connect different generations?",
+              "options": [
+                "By playing on radios",
+                "By playing in schools",
+                "By playing during traditions"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que as famílias tocam música durante as tradições."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Why we love holiday music",
+          "title_pt": "Por que amamos músicas de fim de ano",
+          "paragraphs": [
+            [
+              {
+                "en": "Many people listen to the same holiday songs every December.",
+                "pt": "Muitas pessoas ouvem as mesmas músicas de fim de ano todo dezembro."
+              },
+              {
+                "en": "Claire Arthur is a professor who studies how we hear music.",
+                "pt": "Claire Arthur é uma professora que estuda como ouvimos música."
+              },
+              {
+                "en": "She says our brains like music because it is familiar.",
+                "pt": "Ela diz que nossos cérebros gostam de música porque ela é familiar."
+              },
+              {
+                "en": "Holiday music returns every year and creates many memories.",
+                "pt": "As músicas de fim de ano voltam todo ano e criam muitas memórias."
+              }
+            ],
+            [
+              {
+                "en": "People remember childhood holidays when they hear these old songs.",
+                "pt": "As pessoas lembram de feriados de infância quando ouvem essas músicas antigas."
+              },
+              {
+                "en": "These songs also connect different generations of families today.",
+                "pt": "Essas músicas também conectam diferentes gerações de famílias hoje."
+              },
+              {
+                "en": "Music becomes part of traditions like decorating the Christmas tree.",
+                "pt": "A música se torna parte de tradições como decorar a árvore de Natal."
+              },
+              {
+                "en": "Shared experiences make the music feel special and very important.",
+                "pt": "Experiências compartilhadas fazem com que a música pareça especial e muito importante."
+              }
+            ],
+            [
+              {
+                "en": "The brain uses a reward system to enjoy familiar sounds.",
+                "pt": "O cérebro usa um sistema de recompensa para aproveitar sons familiares."
+              },
+              {
+                "en": "A reward system is a part of the brain that feels good.",
+                "pt": "Um sistema de recompensa é uma parte do cérebro que traz uma sensação boa."
+              },
+              {
+                "en": "Our brains release dopamine when we wait for a favorite part.",
+                "pt": "Nossos cérebros liberam dopamina quando esperamos por uma parte favorita."
+              },
+              {
+                "en": "This anticipation makes the holiday music very fun to hear.",
+                "pt": "Essa antecipação faz com que a música de fim de ano seja muito divertida de ouvir."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "returns",
+              "pt": "retorna",
+              "example": "The bus returns every hour."
+            },
+            {
+              "word": "traditions",
+              "pt": "tradições",
+              "example": "We have many family traditions."
+            },
+            {
+              "word": "reward",
+              "pt": "recompensa",
+              "example": "A gold medal is a reward."
+            },
+            {
+              "word": "release",
+              "pt": "liberar",
+              "example": "The bird will release the fish."
+            },
+            {
+              "word": "anticipation",
+              "pt": "antecipação",
+              "example": "The anticipation for the party is high."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Who studies how we hear music?",
+              "options": [
+                "A doctor",
+                "A student",
+                "Claire Arthur"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que Claire Arthur é uma professora que estuda como ouvimos música."
+            },
+            {
+              "question": "Why do our brains like music?",
+              "options": [
+                "Because it is familiar",
+                "Because it is loud",
+                "Because it is new"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que nossos cérebros gostam de música porque ela é familiar."
+            },
+            {
+              "question": "What is a reward system?",
+              "options": [
+                "A holiday tradition",
+                "A part of the brain",
+                "A type of music"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que um sistema de recompensa é uma parte do cérebro."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Why holiday music stays in our brains",
+          "title_pt": "Por que a música de Natal fica em nossos cérebros",
+          "paragraphs": [
+            [
+              {
+                "en": "Many people feel that holiday songs are very difficult to forget during December.",
+                "pt": "Muitas pessoas sentem que as músicas de Natal são muito difíceis de esquecer durante dezembro."
+              },
+              {
+                "en": "Claire Arthur explains that nostalgia and the brain's reward system create these strong memories.",
+                "pt": "Claire Arthur explica que a nostalgia e o sistema de recompensa do cérebro criam essas memórias fortes."
+              },
+              {
+                "en": "Nostalgia is a sentimental longing for experiences that happened in the past.",
+                "pt": "Nostalgia é um desejo sentimental por experiências que aconteceram no passado."
+              },
+              {
+                "en": "Holiday music is unique because it returns every year for many different people.",
+                "pt": "A música de Natal é única porque retorna todos os anos para muitas pessoas diferentes."
+              }
+            ],
+            [
+              {
+                "en": "Listeners accumulate memories of the same songs across many different stages of life.",
+                "pt": "Os ouvintes acumulam memórias das mesmas músicas em várias etapas diferentes da vida."
+              },
+              {
+                "en": "These memories often mash together to form a general impression of the holiday season.",
+                "pt": "Essas memórias geralmente se misturam para formar uma impressão geral da temporada de festas."
+              },
+              {
+                "en": "Some songs are also shared across generations because they have been popular for decades.",
+                "pt": "Algumas músicas também são compartilhadas entre gerações porque são populares há décadas."
+              },
+              {
+                "en": "Music becomes part of traditions when it is played during important family rituals.",
+                "pt": "A música se torna parte das tradições quando é tocada durante rituais familiares importantes."
+              }
+            ],
+            [
+              {
+                "en": "Arthur says that our brains like familiarity because it is easier to process.",
+                "pt": "Arthur diz que nossos cérebros gostam de familiaridade porque é mais fácil de processar."
+              },
+              {
+                "en": "However, hearing a song too many times can sometimes turn it into an annoyance.",
+                "pt": "No entanto, ouvir uma música muitas vezes pode, às vezes, transformá-la em um incômodo."
+              },
+              {
+                "en": "Brain research shows that dopamine is released when we anticipate a rewarding musical moment.",
+                "pt": "Pesquisas cerebrais mostram que a dopamina é liberada quando antecipamos um momento musical recompensador."
+              },
+              {
+                "en": "This chemical reaction happens in the moments leading up to the favorite part of a song.",
+                "pt": "Essa reação química acontece nos momentos que antecedem a parte favorita de uma música."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "nostalgia",
+              "pt": "saudade",
+              "example": "I feel nostalgia when I see old photos."
+            },
+            {
+              "word": "longing",
+              "pt": "desejo",
+              "example": "He felt a longing for his home."
+            },
+            {
+              "word": "mash",
+              "pt": "misturar",
+              "example": "The flavors mash together in this soup."
+            },
+            {
+              "word": "familiarity",
+              "pt": "familiaridade",
+              "example": "Children find comfort in familiarity."
+            },
+            {
+              "word": "anticipate",
+              "pt": "antecipar",
+              "example": "Fans anticipate the new movie."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why are holiday songs hard to forget?",
+              "options": [
+                "Because they are new",
+                "Only because they are loud",
+                "Nostalgia and reward systems"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto explica que a nostalgia e o sistema de recompensa do cérebro criam essas memórias."
+            },
+            {
+              "question": "How do listeners build memories of these songs?",
+              "options": [
+                "By listening to new genres",
+                "By listening across life stages",
+                "By listening only in December"
+              ],
+              "answer": 1,
+              "explanation_pt": "Os ouvintes acumulam memórias das mesmas músicas em diferentes fases da vida."
+            },
+            {
+              "question": "Why does our brain like familiarity?",
+              "options": [
+                "It is very exciting",
+                "It is easier to process",
+                "It makes us feel tired"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que nossos cérebros gostam de familiaridade porque é mais fácil de processar."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "five-centuries-of-migration-to-and-from-the-united-kingdom",
+      "category": "Society",
+      "source": {
+        "name": "Our World in Data",
+        "title": "Five centuries of migration to and from the United Kingdom",
+        "url": "https://ourworldindata.org/data-insights/five-centuries-of-migration-to-and-from-the-united-kingdom",
+        "author": "Edouard Mathieu",
+        "published": "2026-12-05",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "adapted_by": "Gemma 4 12B",
+      "levels": {
+        "A1": {
+          "title": "Migration in the United Kingdom",
+          "title_pt": "Migração no Reino Unido",
+          "paragraphs": [
+            [
+              {
+                "en": "Many people talk about migration in the UK.",
+                "pt": "Muitas pessoas falam sobre migração no Reino Unido."
+              },
+              {
+                "en": "More people arrive in the UK now.",
+                "pt": "Mais pessoas chegam ao Reino Unido agora."
+              }
+            ],
+            [
+              {
+                "en": "People come for work and study.",
+                "pt": "Pessoas vêm para trabalhar e estudar."
+              },
+              {
+                "en": "Many people come from outside the EU.",
+                "pt": "Muitas pessoas vêm de fora da UE."
+              },
+              {
+                "en": "The past is different from today.",
+                "pt": "O passado é diferente de hoje."
+              },
+              {
+                "en": "In the past, more people left the UK.",
+                "pt": "No passado, mais pessoas saíam do Reino Unido."
+              }
+            ],
+            [
+              {
+                "en": "The numbers change over many years.",
+                "pt": "Os números mudam ao longo de muitos anos."
+              },
+              {
+                "en": "The data shows a long history.",
+                "pt": "Os dados mostram uma longa história."
+              },
+              {
+                "en": "The UK has many new residents.",
+                "pt": "O Reino Unido tem muitos novos residentes."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "migration",
+              "pt": "migração",
+              "example": "Migration is a big topic."
+            },
+            {
+              "word": "arrive",
+              "pt": "chegar",
+              "example": "They arrive at 5 PM."
+            },
+            {
+              "word": "outside",
+              "pt": "fora de",
+              "example": "The cat is outside."
+            },
+            {
+              "word": "left",
+              "pt": "saíram",
+              "example": "They left the house."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What do people talk about?",
+              "options": [
+                "sports",
+                "music",
+                "migration"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que as pessoas falam sobre migração."
+            },
+            {
+              "question": "Why do people come to the UK?",
+              "options": [
+                "for food",
+                "for sleep",
+                "for work and study"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que as pessoas vêm para trabalhar e estudar."
+            },
+            {
+              "question": "What does the data show?",
+              "options": [
+                "a long history",
+                "a new history",
+                "a short history"
+              ],
+              "answer": 0,
+              "explanation_pt": "O texto diz que os dados mostram uma longa história."
+            }
+          ]
+        },
+        "A2": {
+          "title": "Migration history in the United Kingdom",
+          "title_pt": "Histórico de migração no Reino Unido",
+          "paragraphs": [
+            [
+              {
+                "en": "People often talk about migration in the United Kingdom today.",
+                "pt": "As pessoas falam muito sobre migração no Reino Unido hoje."
+              },
+              {
+                "en": "Net migration is the number of people moving in and out.",
+                "pt": "Migração líquida é o número de pessoas que entram e saem."
+              },
+              {
+                "en": "More people arrived in the UK during the last few decades.",
+                "pt": "Mais pessoas chegaram ao Reino Unido durante as últimas décadas."
+              },
+              {
+                "en": "However, the history of the country was different in the past.",
+                "pt": "No entanto, a história do país foi diferente no passado."
+              }
+            ],
+            [
+              {
+                "en": "Data shows that many people left the UK for a long time.",
+                "pt": "Dados mostram que muitas pessoas saíram do Reino Unido por muito tempo."
+              },
+              {
+                "en": "In the late 1800s, many people moved away from the country.",
+                "pt": "No final de 1800, muitas pessoas se mudaram para fora do país."
+              },
+              {
+                "en": "Net migration only became positive in the 1990s.",
+                "pt": "A migração líquida só se tornou positiva na década de 1990."
+              },
+              {
+                "en": "The numbers rose above 1% in 2022 and 2023.",
+                "pt": "Os números subiram acima de 1% em 2022 e 2023."
+              }
+            ],
+            [
+              {
+                "en": "Most people arrived for work or to study at universities.",
+                "pt": "A maioria das pessoas chegou para trabalhar ou estudar em universidades."
+              },
+              {
+                "en": "Many people came from outside the European Union after Brexit.",
+                "pt": "Muitas pessoas vieram de fora da União Europeia após o Brexit."
+              },
+              {
+                "en": "Humanitarian visas also increased for people from Ukraine.",
+                "pt": "Os vistos humanitários também aumentaram para pessoas da Ucrânia."
+              },
+              {
+                "en": "The numbers fell by 80% after the recent high period.",
+                "pt": "Os números caíram 80% após o período de alta recente."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "migration",
+              "pt": "migração",
+              "example": "Migration can change a city."
+            },
+            {
+              "word": "net",
+              "pt": "líquido",
+              "example": "The net profit was high."
+            },
+            {
+              "word": "rose",
+              "pt": "subiu",
+              "example": "The temperature rose today."
+            },
+            {
+              "word": "visas",
+              "pt": "vistos",
+              "example": "I need to get my visas."
+            },
+            {
+              "word": "fell",
+              "pt": "caiu",
+              "example": "The price fell last week."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is net migration?",
+              "options": [
+                "People moving to cities",
+                "People moving to work",
+                "People moving in and out"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto define migração líquida como o número de pessoas entrando e saindo."
+            },
+            {
+              "question": "When did many people leave the UK?",
+              "options": [
+                "In 2022",
+                "In the 1990s",
+                "In the late 1800s"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto diz que muitas pessoas saíram do país no final dos anos 1800."
+            },
+            {
+              "question": "Why did most people arrive?",
+              "options": [
+                "For tourism",
+                "For holidays",
+                "For work or to study"
+              ],
+              "answer": 2,
+              "explanation_pt": "O texto afirma que a maioria chegou para trabalhar ou estudar."
+            }
+          ]
+        },
+        "B1": {
+          "title": "Migration history in the United Kingdom",
+          "title_pt": "Histórico de migração no Reino Unido",
+          "paragraphs": [
+            [
+              {
+                "en": "Immigration is a very popular topic of debate in the United Kingdom today.",
+                "pt": "A imigração é um tópico de debate muito popular no Reino Unido hoje."
+              },
+              {
+                "en": "This is because net migration has been positive for many decades now.",
+                "pt": "Isso ocorre porque a migração líquida tem sido positiva por muitas décadas agora."
+              },
+              {
+                "en": "Net migration is the number of people moving in minus those leaving.",
+                "pt": "Migração líquida é o número de pessoas que entram menos as que saem."
+              },
+              {
+                "en": "However, the history of the country shows that this was not always true.",
+                "pt": "No entanto, a história do país mostra que isso nem sempre foi verdade."
+              }
+            ],
+            [
+              {
+                "en": "Data from five centuries shows that most people left the country in the past.",
+                "pt": "Dados de cinco séculos mostram que a maioria das pessoas deixou o país no passado."
+              },
+              {
+                "en": "In the late 1800s, the net outflow was almost 1% of the population.",
+                "pt": "No final do século 19, o fluxo líquido de saída foi de quase 1% da população."
+              },
+              {
+                "en": "The researchers used parish records and passenger lists to find these old numbers.",
+                "pt": "Os pesquisadores usaram registros paroquiais e listas de passageiros para encontrar esses números antigos."
+              },
+              {
+                "en": "Net migration only became consistently positive in the 1990s according to the data.",
+                "pt": "A migração líquida só se tornou consistentemente positiva na década de 1990, de acordo com os dados."
+              }
+            ],
+            [
+              {
+                "en": "The numbers rose above 1% in 2022 and 2023 before they fell quickly.",
+                "pt": "Os números subiram acima de 1% em 2022 e 2023 antes de caírem rapidamente."
+              },
+              {
+                "en": "Most of these new arrivals came on work or study visas from outside Europe.",
+                "pt": "A maioria desses novos chegados veio com vistos de trabalho ou estudo de fora da Europa."
+              },
+              {
+                "en": "These changes show how the movement of people has changed over the last centuries.",
+                "pt": "Essas mudanças mostram como o movimento de pessoas mudou ao longo dos últimos séculos."
+              }
+            ]
+          ],
+          "vocabulary": [
+            {
+              "word": "net migration",
+              "pt": "migração líquida",
+              "example": "The net migration was high this year."
+            },
+            {
+              "word": "centuries",
+              "pt": "séculos",
+              "example": "The city is many centuries old."
+            },
+            {
+              "word": "outflow",
+              "pt": "saída",
+              "example": "The outflow of money was constant."
+            },
+            {
+              "word": "parish",
+              "pt": "paróquia",
+              "example": "The old parish has a church."
+            },
+            {
+              "word": "consistently",
+              "pt": "consistentemente",
+              "example": "She works consistently every day."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Why is immigration a popular topic of debate?",
+              "options": [
+                "It is a new law",
+                "Net migration is positive",
+                "It is a very old law"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a migração líquida é positiva há muitas décadas."
+            },
+            {
+              "question": "What happened in the late 1800s?",
+              "options": [
+                "Most people stayed",
+                "Most people left",
+                "Most people moved"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a maioria das pessoas saiu do país no passado."
+            },
+            {
+              "question": "When did net migration become consistently positive?",
+              "options": [
+                "In the 2020s",
+                "In the 1990s",
+                "In the 1800s"
+              ],
+              "answer": 1,
+              "explanation_pt": "O texto diz que a migração líquida tornou-se consistentemente positiva nos anos 90."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

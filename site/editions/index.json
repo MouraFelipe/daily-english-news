@@ -1,6 +1,32 @@
 {
   "editions": [
     {
+      "date": "2026-12-26",
+      "articles": [
+        {
+          "id": "a-human-resource-specialist-in-china-admits-men-are",
+          "category": "Society",
+          "title": "Women face problems finding jobs in China",
+          "source": "Global Voices",
+          "url": "https://globalvoices.org/2026/12/22/a-human-resource-specialist-in-china-admits-men-prioritized-in-hiring-decisions"
+        },
+        {
+          "id": "why-some-holiday-songs-are-impossible-to-forget",
+          "category": "Science",
+          "title": "Why we love holiday music",
+          "source": "Futurity",
+          "url": "https://www.futurity.org/holiday-music-science-3356842-2"
+        },
+        {
+          "id": "five-centuries-of-migration-to-and-from-the-united-kingdom",
+          "category": "Society",
+          "title": "Migration history in the United Kingdom",
+          "source": "Our World in Data",
+          "url": "https://ourworldindata.org/data-insights/five-centuries-of-migration-to-and-from-the-united-kingdom"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "articles": [
         {
